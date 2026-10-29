@@ -245,21 +245,126 @@
     return cacBuoc;
   }
 
+  // =================================================================
+  // CÁCH 3: NATURAL MERGE SORT (tận dụng các đoạn đã có thứ tự sẵn)
+  // Thay vì chia theo vị trí/độ dài cố định, mỗi lượt quét tìm 2
+  // "đường chạy" (run) liên tiếp — đoạn con KHÔNG GIẢM có sẵn trong
+  // mảng — rồi trộn 2 run đó lại bằng chính hàm merge(a,l,mid,r) như
+  // 2 cách trên. Lặp lại nhiều lượt quét cho đến khi cả mảng chỉ còn
+  // đúng 1 run (đã sắp xếp xong).
+  // =================================================================
+  var codeNatural = [
+    "void merge(int a[], int left, int mid, int right) {", // 1
+    "    int b[100];",                                      // 2
+    "    int i = left, j = mid+1, k = 0;",                  // 3
+    "    while (i <= mid && j <= right) {",                 // 4
+    "        if (a[i] <= a[j]) b[k++] = a[i++];",           // 5
+    "        else b[k++] = a[j++];",                        // 6
+    "    }",                                                // 7
+    "    while (i <= mid)   b[k++] = a[i++];",              // 8
+    "    while (j <= right) b[k++] = a[j++];",              // 9
+    "    for (int t = 0; t < k; t++) a[left+t] = b[t];",    // 10
+    "}",                                                    // 11
+    "",                                                      // 12
+    "void naturalMergeSort(int a[], int n) {",              // 13
+    "    bool daXong = false;",                              // 14
+    "    while (!daXong) {",                                 // 15
+    "        daXong = true;",                                // 16
+    "        int i = 0;",                                    // 17
+    "        while (i < n) {",                                // 18
+    "            int l = i;",                                 // 19
+    "            while (i+1 < n && a[i] <= a[i+1]) i++;",    // 20
+    "            int mid = i++;",                             // 21
+    "            if (i >= n) break;",                         // 22
+    "            int r = i;",                                 // 23
+    "            while (r+1 < n && a[r] <= a[r+1]) r++;",     // 24
+    "            i = r + 1;",                                 // 25
+    "            daXong = false;",                            // 26
+    "            merge(a, l, mid, r);",                       // 27
+    "        }",                                              // 28
+    "    }",                                                  // 29
+    "}"                                                      // 30
+  ];
+
+  function taoNatural(so) {
+    var a = so.slice();
+    var n = a.length;
+    var cacBuoc = [];
+    var dem = { soSanh: 0, gan: 0 };
+    var lonNhat = 0;
+    for (var m0 = 0; m0 < n; m0++) { if (a[m0] > lonNhat) lonNhat = a[m0]; }
+
+    function ghi(dong, giaiThich, bien, vuaDoi, hinh, cauHoi) {
+      cacBuoc.push({ dong: dong, giaiThich: giaiThich, bien: bien, vuaDoi: vuaDoi,
+        dem: { soSanh: dem.soSanh, gan: dem.gan }, hinh: hinh, cauHoi: cauHoi });
+    }
+    function chup(l, r, mid, i, j, kOut, output, xong) {
+      return { a: a.slice(), max: lonNhat, l: l, r: r, mid: mid, i: i, j: j, kOut: kOut, output: output ? output.slice() : null, xong: xong };
+    }
+
+    var daXong = false;
+    var luot = 0;
+    while (!daXong) {
+      luot++;
+      daXong = true;
+      var i = 0;
+      ghi(15, "Lượt quét thứ " + luot + ": tìm từng cặp đường chạy liên tiếp từ trái sang phải để trộn.",
+          { luot: luot }, [], chup(0, n - 1, -1, -1, -1, -1, null, false), null);
+
+      while (i < n) {
+        var l = i;
+        while (i + 1 < n && a[i] <= a[i + 1]) i++;
+        var mid = i++;
+        ghi(20, "Đường chạy 1: a[" + l + ".." + mid + "] = " + a.slice(l, mid + 1).join(",") + " (đoạn không giảm có sẵn).",
+            { l: l, mid: mid }, [], chup(l, mid, -1, -1, -1, -1, null, false), null);
+
+        if (i >= n) {
+          ghi(22, "Hết mảng, không còn đường chạy thứ 2 — đoạn [" + l + "," + mid + "] giữ nguyên vị trí.",
+              { l: l, mid: mid }, [], chup(l, mid, -1, -1, -1, -1, null, false), null);
+          break;
+        }
+
+        var r = i;
+        while (r + 1 < n && a[r] <= a[r + 1]) r++;
+        i = r + 1;
+        ghi(24, "Đường chạy 2: a[" + mid + 1 + ".." + r + "] = " + a.slice(mid + 1, r + 1).join(",") + ".",
+            { r: r }, [], chup(l, r, mid, -1, -1, -1, null, false), null);
+
+        daXong = false;
+        ghi(27, "Có 2 đường chạy liên tiếp → trộn bằng merge(a, " + l + ", " + mid + ", " + r + ").",
+            { l: l, mid: mid, r: r }, [], chup(l, r, mid, -1, -1, -1, null, false), null);
+        thucHienMerge(a, l, mid, r, ghi, chup, dem);
+      }
+    }
+
+    ghi(30, "Hoàn thành sau " + luot + " lượt quét! Mảng đã được sắp xếp tăng dần: " + a.join(", ") + ".",
+        {}, [], chup(0, n - 1, -1, -1, -1, -1, null, true), null);
+
+    return cacBuoc;
+  }
+
   var lyThuyet = `
     <h2>Ý tưởng</h2>
     <p class="vi-du-doi-thuong"><b>Ví dụ đời thường:</b> giống việc gộp 2 chồng bài đã xếp sẵn theo thứ tự thành 1 chồng duy nhất — mỗi lần chỉ cần nhìn lá trên cùng của 2 chồng, lấy lá nhỏ hơn đặt xuống trước. Merge Sort chia mảng thành những đoạn nhỏ (coi như đã "sắp xếp" khi chỉ còn 1 phần tử), rồi gộp (trộn) dần các đoạn đã sắp xếp lại với nhau.</p>
 
-    <h3>Hai cách cài đặt</h3>
+    <h3>Ba cách cài đặt</h3>
     <ul>
       <li><b>Đệ quy:</b> chia đôi đoạn [l, r] liên tục (gọi lại chính <code>mergeSort</code>) cho đến khi chỉ còn 0-1 phần tử, rồi trộn ngược lên dần theo từng cặp đoạn con.</li>
       <li><b>Không đệ quy:</b> không chia bằng đệ quy, mà bắt đầu trộn các đoạn độ dài 1, rồi độ dài 2, rồi 4, 8... (nhân đôi mỗi vòng) cho đến khi độ dài đoạn ≥ n. Cho ra đúng kết quả giống hệt bản đệ quy, chỉ khác thứ tự thực hiện các lần trộn.</li>
+      <li><b>Natural:</b> không chia theo vị trí/độ dài cố định như 2 cách trên, mà <b>quét tìm các "đường chạy" (run)</b> — đoạn con không giảm có sẵn trong mảng — rồi trộn các run liền kề lại. Lặp lại nhiều lượt quét cho đến khi cả mảng chỉ còn 1 run.</li>
     </ul>
 
     <h3>Hàm merge() — trái tim của thuật toán</h3>
-    <p>Trộn 2 đoạn <b>đã có thứ tự</b> <code>[left, mid]</code> và <code>[mid+1, right]</code> thành 1 đoạn có thứ tự: dùng 2 con trỏ <code>i, j</code> chạy trên 2 đoạn, mỗi bước so sánh <code>a[i]</code> với <code>a[j]</code>, lấy số nhỏ hơn đưa vào mảng tạm <code>output</code>, rồi chép <code>output</code> trở lại mảng gốc.</p>
+    <p>Trộn 2 đoạn <b>đã có thứ tự</b> <code>[left, mid]</code> và <code>[mid+1, right]</code> thành 1 đoạn có thứ tự: dùng 2 con trỏ <code>i, j</code> chạy trên 2 đoạn, mỗi bước so sánh <code>a[i]</code> với <code>a[j]</code>, lấy số nhỏ hơn đưa vào mảng tạm <code>output</code>, rồi chép <code>output</code> trở lại mảng gốc. Cả 3 cách đều dùng chung hàm này.</p>
 
     <h3>Độ phức tạp</h3>
-    <p>Cả 2 cách đều <b>O(n log n)</b> ở mọi trường hợp (tốt nhất, trung bình, xấu nhất) — vì luôn chia đôi đều đặn, không phụ thuộc dữ liệu đầu vào như Quick Sort.</p>`;
+    <table>
+      <tr><th>Cách</th><th>Tốt nhất</th><th>Xấu nhất</th></tr>
+      <tr><td>Đệ quy</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+      <tr><td>Không đệ quy</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+      <tr><td>Natural</td><td><b>O(n)</b> (dữ liệu đã có thứ tự sẵn, chỉ 1 run)</td><td>O(n log n)</td></tr>
+    </table>
+    <p>Đệ quy và Không đệ quy luôn chia mảng một cách máy móc (theo vị trí hoặc độ dài cố định), <b>không quan tâm</b> dữ liệu đầu vào đã có thứ tự hay chưa. Natural thì ngược lại — tận dụng được các đoạn đã có sẵn thứ tự, nên với dữ liệu gần sắp xếp sẽ nhanh hơn hẳn.</p>`;
 
   window.AlgoViet.thuatToan["merge-sort"] = {
     ten: "Merge Sort",
@@ -268,7 +373,8 @@
     viDu: [12, 2, 8, 5, 1, 6, 4, 15],
     cachLam: {
       deQuy: { ten: "Đệ quy", code: codeDeQuy, tao: taoDeQuy, ve: ve },
-      khongDeQuy: { ten: "Không đệ quy", code: codeKhongDeQuy, tao: taoKhongDeQuy, ve: ve }
+      khongDeQuy: { ten: "Không đệ quy", code: codeKhongDeQuy, tao: taoKhongDeQuy, ve: ve },
+      natural: { ten: "Natural", code: codeNatural, tao: taoNatural, ve: ve }
     },
     chuThich: {
       deQuy: [
@@ -280,6 +386,13 @@
       ],
       khongDeQuy: [
         ["--tt-da-xet", "Ngoài đoạn đang trộn"],
+        ["--tt-dang-xet", "Con trỏ i (nửa trái)"],
+        ["--tt-so-sanh", "Con trỏ j (nửa phải)"],
+        ["--tt-min", "Vừa ghi vào output"],
+        ["--tt-xong", "Hoàn thành"]
+      ],
+      natural: [
+        ["--tt-da-xet", "Ngoài 2 đường chạy đang trộn"],
         ["--tt-dang-xet", "Con trỏ i (nửa trái)"],
         ["--tt-so-sanh", "Con trỏ j (nửa phải)"],
         ["--tt-min", "Vừa ghi vào output"],
