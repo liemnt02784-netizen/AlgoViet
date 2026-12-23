@@ -27,6 +27,41 @@
     );
   }
 
+  // Mỗi dòng chữ thành một khối HTML riêng: tiêu đề, mục "1.", gạch đầu dòng hoặc đoạn văn.
+  // Nhờ vậy số thứ tự được thụt lề thẳng hàng và khoảng cách giữa các dòng đều nhau.
+  function xepDong(chuoi) {
+    var cacDong = chuoi.split("\n");
+    var html = "";
+    var dangTrongMucSo = false;   // đang ở trong mục "1. ..." thì gạch đầu dòng thụt vào thêm
+
+    for (var i = 0; i < cacDong.length; i++) {
+      var dong = cacDong[i].trim();
+      if (dong === "") continue;                    // dòng trống: khoảng cách đã do CSS lo
+
+      var tieuDe = dong.match(/^#{1,4} (.+)$/);
+      var mucSo = dong.match(/^(\d+)\. (.+)$/);
+      var gach = dong.match(/^[-*•] (.+)$/);
+
+      if (/^@@KHOI\d+@@$/.test(dong)) {
+        html += dong;                               // khối code: giữ nguyên, trả lại ở bước 3
+      } else if (tieuDe) {
+        dangTrongMucSo = false;
+        html += '<div class="ai-chat-tieu-de-nho">' + tieuDe[1] + "</div>";
+      } else if (mucSo) {
+        dangTrongMucSo = true;
+        html += '<div class="ai-chat-muc-so"><b>' + mucSo[1] + ".</b><span>" + mucSo[2] + "</span></div>";
+      } else if (gach) {
+        html += '<div class="ai-chat-dong-liet-ke' + (dangTrongMucSo ? " thut-vao" : "") + '">' + gach[1] + "</div>";
+      } else if (dangTrongMucSo && /^\s/.test(cacDong[i])) {
+        html += '<p class="ai-chat-doan thut-vao">' + dong + "</p>";    // dòng viết tiếp của mục số phía trên
+      } else {
+        dangTrongMucSo = false;
+        html += '<p class="ai-chat-doan">' + dong + "</p>";
+      }
+    }
+    return html;
+  }
+
   // Hỗ trợ: ```khối code```, `code ngắn`, **chữ đậm**, ### tiêu đề, dòng bắt đầu bằng "- ", xuống dòng.
   chat.dinhDang = function (chuoi) {
     var ketQua = thoatHtml(chuoi);
@@ -42,9 +77,7 @@
     // 2. Định dạng phần chữ còn lại
     ketQua = ketQua.replace(/`([^`\n]+)`/g, "<code>$1</code>");
     ketQua = ketQua.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    ketQua = ketQua.replace(/^#{1,4} (.+)$/gm, '<strong class="ai-chat-tieu-de-nho">$1</strong>');
-    ketQua = ketQua.replace(/^[-*] (.+)$/gm, '<span class="ai-chat-dong-liet-ke">$1</span>');
-    ketQua = ketQua.replace(/\n/g, "<br>");
+    ketQua = xepDong(ketQua);
 
     // 3. Trả các khối code về đúng chỗ cũ
     ketQua = ketQua.replace(/@@KHOI(\d+)@@/g, function (toanBo, so) {

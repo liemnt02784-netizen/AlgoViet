@@ -36,12 +36,23 @@ function taoGhiChuBoiCanh(bc) {
     dong.push("Trinh phat tung buoc (tab Chay thu) dang o:");
     if (ct.cachLam) dong.push("- Cach lam: " + cat(ct.cachLam, 80));
     if (ct.duLieuNhap) dong.push("- Day so nguoi dung nhap: " + cat(ct.duLieuNhap, 200));
-    dong.push("- " + cat(ct.buoc, 40) + ". Loi giai thich tren man hinh: " + cat(ct.giaiThich, 600));
+    if (ct.buocDau) dong.push("- Buoc 1 (luc bat dau): " + cat(ct.buocDau, 500));
+    if (ct.buocTruoc) dong.push("- Buoc NGAY TRUOC (da qua): " + cat(ct.buocTruoc, 600));
+    dong.push("- BUOC DANG XEM, " + cat(ct.buoc, 40) + ". Loi giai thich tren man hinh: " + cat(ct.giaiThich, 600));
     if (ct.mangHienTai) dong.push("- Mang tai buoc nay: [" + cat(ct.mangHienTai, 300) + "]");
     if (ct.toanBoCode) dong.push("- Code C++ dang hien (so dong| noi dung):\n" + cat(ct.toanBoCode, 2500));
     if (ct.dongCode) dong.push("- Dong code dang to sang: " + cat(ct.dongCode, 200));
-    if (ct.bien) dong.push("- Gia tri bien: " + cat(ct.bien, 300));
+    if (ct.bien) dong.push("- Gia tri bien SAU khi buoc nay lam xong: " + cat(ct.bien, 300));
     if (ct.boDem) dong.push("- Bo dem: " + cat(ct.boDem, 100));
+    if (ct.buocSau) dong.push("- Buoc TIEP THEO (chua xay ra): " + cat(ct.buocSau, 600));
+    if (ct.ketQuaCuoi) dong.push("- Ket qua khi chay xong: " + cat(ct.ketQuaCuoi, 500));
+    dong.push(
+      "Khi ke 'tu ... thanh ...': gia tri TRUOC lay o 'biến sau bước đó' cua Buoc NGAY TRUOC, gia tri SAU lay o 'Gia tri bien'. " +
+        "CACH DOC SO LIEU: mang, bien, queue/stack, tong, hinh ve deu la trang thai SAU KHI buoc dang xem DA lam xong. " +
+        "Vi du loi giai thich noi 'lay 1 ra khoi queue' thi queue trong bien da KHONG con 1. " +
+        "Hoi dang co gi / gia tri bao nhieu: CHEP DUNG tu 'Gia tri bien SAU' va hinh, khong tu tinh lai. " +
+        "Hoi buoc tiep theo hay vi sao: dung dung buoc truoc / buoc tiep theo o tren, khong tu bia buoc khac."
+    );
     if (ct.cauHoiDoan) {
       dong.push(
         '- Che do "Doan buoc tiep theo" dang hoi: ' + cat(ct.cauHoiDoan, 300) +
@@ -71,6 +82,10 @@ function taoGhiChuBoiCanh(bc) {
     );
   }
 
+  dong.push(
+    "Khi so sanh voi thuat toan KHAC: chi noi khac nhau ve nguyen tac (cau truc du lieu, thu tu, do phuc tap, khi nao dung). " +
+      "KHONG tu chay tay thuat toan kia tren do thi / mang nay de lam vi du, vi rat de sai; hay bao nguoi hoc mo bai do len xem."
+  );
   dong.push(
     'Khi nguoi dung hoi "vi sao", "sao vay", "buoc tiep theo", "sai o dau"... hay tra loi dua tren DUNG so lieu o tren ' +
       "(mang, bien, dong code, code dang lam), khong tra loi chung chung."

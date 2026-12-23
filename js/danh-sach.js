@@ -61,7 +61,7 @@ window.AlgoViet.danhSach = [
       { id: "kruskal", ten: "Kruskal (cây khung nhỏ nhất)", doPhucTap: "O(E log E)", doKho: "Vừa", co: true,
         moTa: "Sắp cạnh tăng dần, lấy cạnh nào không tạo chu trình." },
       { id: "dijkstra", ten: "Dijkstra (đường ngắn nhất)", doPhucTap: "O(V²)", doKho: "Khó", co: true,
-        moTa: "Chốt dần đỉnh gần nguồn nhất, xem distance và pred cập nhật như bảng trong slide." },
+        moTa: "Chốt dần đỉnh gần nguồn nhất, xem distance và pred cập nhật." },
       { id: "floyd", ten: "Floyd-Warshall", doPhucTap: "O(V³)", doKho: "Vừa", co: true,
         moTa: "Cho từng đỉnh làm trung gian, cập nhật bảng đường ngắn nhất mọi cặp đỉnh." },
       { id: "luong-cuc-dai", ten: "Luồng cực đại", doPhucTap: "O(V·E²)", doKho: "Khó", co: true,

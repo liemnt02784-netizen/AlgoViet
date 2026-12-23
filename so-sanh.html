@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoViet - So sánh hai thuật toán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/giao-dien.css?v=23">
+  <link rel="stylesheet" href="css/do-hoa.css?v=3">
+  <link rel="stylesheet" href="css/so-sanh.css?v=1">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="index.html">Algo<span>Viet</span></a>
+    <nav class="dieu-huong">
+      <a href="index.html">Trang chủ</a>
+      <a href="so-sanh.html" class="dang-chon">So sánh</a>
+      <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
+    </nav>
+  </header>
+
+  <main class="ss-trang">
+    <div class="ss-dau">
+      <h1>So sánh hai thuật toán</h1>
+      <p>Cùng một dữ liệu, hai thuật toán chạy song song. Mỗi lần bấm, cả hai cùng đi một bước.</p>
+    </div>
+
+    <div class="the ss-dieu-khien">
+      <div class="chon-che-do" id="ss-cap"></div>
+      <div class="ss-hai-bai" id="ss-hai-bai" hidden>
+        <select class="o-nhap" id="ss-trai" aria-label="Thuật toán bên trái"></select>
+        <b>với</b>
+        <select class="o-nhap" id="ss-phai" aria-label="Thuật toán bên phải"></select>
+      </div>
+      <select class="o-nhap" id="ss-mau" aria-label="Dữ liệu mẫu"></select>
+      <div class="trinh-phat">
+        <button class="nut" id="ss-dau" title="Về đầu" aria-label="Về đầu"><svg class="icon-net" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+        <button class="nut" id="ss-lui" title="Lùi một bước (←)">◀ Lùi</button>
+        <button class="nut nut-chinh" id="ss-phat">▶ Phát</button>
+        <button class="nut" id="ss-tien" title="Tiến một bước (→)">Tiến ▶</button>
+        <button class="nut" id="ss-cuoi" title="Đến cuối" aria-label="Đến cuối"><svg class="icon-net" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+        <input class="thanh-tien-do" id="ss-tien-do" type="range" min="0" value="0" aria-label="Tiến độ">
+        <div class="toc-do">
+          <label for="ss-toc-do">Tốc độ</label>
+          <select id="ss-toc-do">
+            <option value="1800">Chậm</option>
+            <option value="1100" selected>Vừa</option>
+            <option value="550">Nhanh</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-hai">
+      <div class="the">
+        <div class="ss-ten"><h2 id="ss-ten-0"></h2><span class="ss-buoc" id="ss-buoc-0"></span></div>
+        <p class="ss-giai-thich" id="ss-giai-thich-0"></p>
+        <div class="chu-thich" id="ss-chu-thich-0"></div>
+        <div class="ss-hinh" id="ss-hinh-0"></div>
+      </div>
+      <div class="the">
+        <div class="ss-ten"><h2 id="ss-ten-1"></h2><span class="ss-buoc" id="ss-buoc-1"></span></div>
+        <p class="ss-giai-thich" id="ss-giai-thich-1"></p>
+        <div class="chu-thich" id="ss-chu-thich-1"></div>
+        <div class="ss-hinh" id="ss-hinh-1"></div>
+      </div>
+    </div>
+
+    <div class="the ss-ket ly-thuyet">
+      <h2>Khác nhau ở đâu</h2>
+      <p class="ss-ket-luan" id="ss-ket-luan" aria-live="polite"></p>
+      <table id="ss-bang"></table>
+    </div>
+  </main>
+
+  <!-- Dùng lại đúng các file thuật toán của trang học -->
+  <script src="js/icon.js?v=2"></script>
+  <script src="js/do-hoa.js?v=1"></script>
+  <script src="js/do-thi-mau.js?v=2"></script>
+  <script src="js/thuat-toan/bfs.js"></script>
+  <script src="js/thuat-toan/dfs.js"></script>
+  <script src="js/thuat-toan/prim.js"></script>
+  <script src="js/thuat-toan/kruskal.js"></script>
+  <script src="js/thuat-toan/dijkstra.js?v=2"></script>
+  <script src="js/thuat-toan/insertion-sort.js"></script>
+  <script src="js/thuat-toan/shell-sort.js"></script>
+  <script src="js/thuat-toan/heap-sort.js"></script>
+  <script src="js/thuat-toan/radix-sort.js"></script>
+  <script src="js/thuat-toan/quick-sort.js"></script>
+  <script src="js/thuat-toan/merge-sort.js"></script>
+  <script src="js/chay-song-song.js?v=1"></script>
+  <script src="js/dropdown.js?v=2"></script>
+</body>
+</html>

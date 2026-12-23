@@ -12,7 +12,7 @@
   function tang(sel) {
     if (sel._dd) return;
     var goc = document.createElement("div");
-    goc.className = "dd" + (sel.id === "toc-do" ? " dd-nho" : "");
+    goc.className = "dd" + (sel.id === "toc-do" || sel.id === "ss-toc-do" ? " dd-nho" : "");
     var nut = document.createElement("button");
     nut.type = "button";
     nut.className = "dd-nut";

@@ -43,6 +43,22 @@
     return the.body.textContent.replace(/[ \t]*\n\s*/g, "\n").trim();
   }
 
+  // Màu trên hình -> chữ, ví dụ "đang xử lý: 1; đang chờ: 3, 5; đã xong: 4"
+  var NGHIA_MAU = { dang: "đang xử lý", cho: "đang chờ", xong: "đã xong", nguon: "đỉnh bắt đầu", cay: "đã chọn", xet: "đang xét", bo: "đã bỏ" };
+  function gomTheoMau(bang) {
+    var nhom = {}, s = "";
+    for (var ten in bang) {
+      var nghia = NGHIA_MAU[bang[ten]];
+      if (nghia) nhom[nghia] = (nhom[nghia] ? nhom[nghia] + ", " : "") + ten;
+    }
+    for (var n in nhom) s += n + ": " + nhom[n] + "; ";
+    return s;
+  }
+  function taTrangThai(tt) {
+    var dinh = gomTheoMau(tt.dinh || {}), canh = gomTheoMau(tt.canh || {});
+    return (dinh ? "\nMàu các đỉnh: " + dinh : "") + (canh ? "\nMàu các cạnh: " + canh : "");
+  }
+
   // Các cạnh của đồ thị: "A-B = 4; B>C = 2" (dấu > là cạnh một chiều)
   function taDoThi(g, tt) {
     var s = g.coHuong ? "Đồ thị có hướng, các cạnh: " : "Đồ thị vô hướng, các cạnh: ";
@@ -50,6 +66,15 @@
       var c = g.canh[i];
       s += c[0] + (g.coHuong ? ">" : "-") + c[1] + (c[2] !== undefined ? " = " + c[2] : "") + "; ";
     }
+    // Kể thêm theo từng đỉnh, để AI khỏi phải tự dò danh sách cạnh rồi nhầm
+    s += "\nMỗi đỉnh nối với: ";
+    for (var ten in g.dinh) {
+      var ke = AlgoViet.doThi.ke(g, ten);
+      var dsKe = "";
+      for (var k = 0; k < ke.length; k++) dsKe += (k ? ", " : "") + ke[k][0];
+      s += ten + " -> {" + dsKe + "}; ";
+    }
+    if (tt) s += taTrangThai(tt);
     if (tt && tt.phu) {
       var phu = "";
       for (var v in tt.phu) phu += v + ": " + tt.phu[v] + "; ";
@@ -82,6 +107,22 @@
     return s;
   }
 
+  // Bảng biến: { i: 1, x: 2 } -> "i = 1, x = 2"
+  function taBien(bang) {
+    var bien = "";
+    for (var ten in bang) {
+      if (bien) bien += ", ";
+      bien += ten + " = " + bang[ten];
+    }
+    return bien;
+  }
+
+  // Tóm tắt một bước khác (bước trước, bước sau...) thành một dòng chữ
+  function taBuoc(b) {
+    if (!b) return "";
+    return b.giaiThich + (taBien(b.bien) ? " (biến sau bước đó: " + taBien(b.bien) + ")" : "");
+  }
+
   // ---------- Tab "Chạy thử": đọc thẳng bước đang hiện trong trình phát (js/trinh-phat.js) ----------
   function layPhanChayThu() {
     var TP = AlgoViet.TrinhPhat;
@@ -91,12 +132,7 @@
     var hinh = b.hinh || {};
     var mang = hinh.a || hinh.mang; // phần lớn thuật toán lưu mảng ở hinh.a, Radix Sort lưu ở hinh.mang
 
-    // Bảng biến: { i: 1, x: 2 } -> "i = 1, x = 2"
-    var bien = "";
-    for (var ten in b.bien) {
-      if (bien) bien += ", ";
-      bien += ten + " = " + b.bien[ten];
-    }
+    var bien = taBien(b.bien);
 
     var nutCach = document.querySelector("#chon-cach .dang-chon");
     var theDemGan = lay("dem-gan");
@@ -114,6 +150,15 @@
       bien: bien,
       boDem: b.dem.soSanh + " phép so sánh, " + b.dem.gan + " " + nhanDemGan,
     };
+
+    // Gửi kèm bước đầu, bước trước, bước sau, kết quả cuối: có số liệu thật thì AI không phải đoán.
+    // Đang bật "Đoán bước tiếp theo" thì không gửi bước sau và kết quả, để AI không lỡ nói đáp án.
+    ketQua.buocDau = TP.vt > 1 ? taBuoc(TP.buoc[0]) : "";
+    ketQua.buocTruoc = TP.vt > 0 ? taBuoc(TP.buoc[TP.vt - 1]) : "";
+    if (!TP.cheDoDoan) {
+      ketQua.buocSau = taBuoc(TP.buoc[TP.vt + 1]);
+      ketQua.ketQuaCuoi = TP.buoc[TP.buoc.length - 1].giaiThich;
+    }
 
     // Chế độ "Đoán bước tiếp theo" đang hỏi người dùng
     var hopCauHoi = lay("cau-hoi");

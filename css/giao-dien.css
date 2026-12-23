@@ -635,3 +635,7 @@ mark, .huy-hieu { background: var(--xanh-nhat); }
   .trang-chu .noi-dung-chu { padding: 14px 16px 40px; }
   .loc-nhom { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 }
+
+/* Ẩn thanh cuộn của cả trang. Vẫn cuộn được bằng chuột, bàn di, phím mũi tên và cảm ứng. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }

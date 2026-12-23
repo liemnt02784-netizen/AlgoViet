@@ -1,0 +1,45 @@
+/* CHẾ ĐỘ TRÌNH CHIẾU: chỉ có tác dụng khi body có lớp "trinh-chieu" (js/trinh-chieu.js) */
+
+#nut-trinh-chieu { white-space: nowrap; }
+@media (max-width: 900px) { #nut-trinh-chieu { display: none; } }   /* điện thoại: không cần */
+
+/* 1. Ẩn những thứ không cần khi chiếu */
+.trinh-chieu .thanh-tren, .trinh-chieu .thanh-ben, .trinh-chieu .tab,
+.trinh-chieu #tab-chay > .the:first-child, .trinh-chieu .goi-y-phim,
+.trinh-chieu #nut-ai-code, .trinh-chieu #khu-bien .ghi-chu-nho,
+.trinh-chieu #ai-chat-khung, .trinh-chieu #ai-chat-nut-mo, .trinh-chieu #ai-chat-goi-y { display: none !important; }
+body.trinh-chieu { padding-right: 0 !important; }
+
+/* 2. Hình bên trái, code và biến bên phải, vừa một màn hình */
+.trinh-chieu .bo-cuc { display: block; min-height: 0; }
+.trinh-chieu .noi-dung { max-width: none; padding: 14px 24px 20px; }
+.trinh-chieu .dau-trang { margin-bottom: 12px; }
+.trinh-chieu .dau-trang h1 { font-size: 32px; }
+.trinh-chieu #nut-trinh-chieu { margin-left: auto; }
+.trinh-chieu #tab-chay { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.trinh-chieu #tab-chay > * { margin-top: 0 !important; }
+.trinh-chieu .hang { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.trinh-chieu .the { padding: 14px 18px; }
+.trinh-chieu .hang .the + .the { margin-top: 0; }
+.trinh-chieu .dh svg { max-height: calc(100vh - 450px); min-height: 250px; }
+.trinh-chieu .san-khau:has(.dh) { border: 0; box-shadow: none; background: none; padding: 0 6px 6px 0; min-height: 0; }
+
+/* Lời giải thích và nút bấm nằm trên hình, để hình có dài thì vẫn luôn thấy chữ */
+.trinh-chieu #tab-chay > .the:nth-child(2) { display: flex; flex-direction: column; gap: 10px; }
+.trinh-chieu .giai-thich { order: -3; margin-top: 0; min-height: 92px; }
+.trinh-chieu .cau-hoi { order: -2; margin-top: 0; }
+.trinh-chieu .trinh-phat { order: -1; margin-top: 0; }
+
+/* 3. Chữ to cho người ngồi xa */
+.trinh-chieu .chu-thich { font-size: 16px; margin-bottom: 8px; }
+.trinh-chieu .giai-thich p { font-size: 21px; line-height: 1.45; }
+.trinh-chieu .so-buoc { font-size: 17px; }
+.trinh-chieu .code { font-size: 16.5px; line-height: 1.55; }
+.trinh-chieu .code div { white-space: pre-wrap; }
+.trinh-chieu .bang-bien { font-size: 20px; }
+.trinh-chieu .bang-bien td { padding: 4px; }
+.trinh-chieu .dh-tieu { font-size: 14px; }
+.trinh-chieu .dh-ten { font-size: 18px; }
+.trinh-chieu .dh-nhan text { font-size: 15px; }
+.trinh-chieu .trinh-phat { gap: 10px; }
+.trinh-chieu .thanh-tien-do { flex-basis: 60px; min-width: 60px; }

@@ -1,0 +1,36 @@
+/* TRANG SO SÁNH HAI THUẬT TOÁN (so-sanh.html) */
+.ss-trang { max-width: 1400px; margin: 0 auto; padding: 18px 24px 48px; }
+.ss-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+.ss-dau h1 { margin: 0; font-size: 26px; color: var(--xanh-dam); }
+.ss-dau p { margin: 0; color: #4B5563; }
+.ss-dieu-khien { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.ss-dieu-khien .chon-che-do { flex-wrap: wrap; max-width: 100%; border: 2px solid var(--den); }
+.ss-dieu-khien .chon-che-do button { font-weight: 600; }
+.ss-dieu-khien .trinh-phat { margin-top: 0; flex: 1 1 100%; }
+.ss-hai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 16px; align-items: start; }
+.ss-hai .the { margin-top: 0; padding: 12px 16px 16px; }
+.ss-ten { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ss-ten h2 { margin: 0; font-size: 22px; }
+.ss-buoc { font-size: 14px; font-weight: 700; padding: 2px 10px; border: 2px solid var(--den); border-radius: 8px; background: var(--xanh-nhat); }
+.ss-buoc.xong { background: var(--xanh); color: #fff; }
+.ss-giai-thich { min-height: 3em; line-height: 1.5; margin: 4px 0; }   /* chừa sẵn 2 dòng để hình không nhảy */
+.ss-hai .chu-thich { margin-bottom: 8px; }
+.ss-hai .dh svg { max-height: 290px; }
+.ss-hai .dh-o { height: 30px; min-width: 32px; }
+.ss-dieu-khien .trinh-phat { gap: 10px; }
+.ss-dieu-khien .thanh-tien-do { flex-basis: 60px; min-width: 60px; }
+.ss-dieu-khien .dd { min-width: 0; }
+.ss-ket { margin-top: 20px; }
+.ss-ket-luan { margin: 0 0 12px; font-size: 17px; color: var(--chu-phu); }
+.ss-ket-luan.co-ket-qua { color: var(--xanh-dam); font-weight: 700; }
+.ss-hai-bai { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ss-hai-bai .dd { width: 170px; }
+/* Cột của nhóm Sắp xếp: thu nhỏ để 10 số vừa nửa màn hình */
+.ss-hai .day-cot { gap: 6px; height: 270px; }
+.ss-hai .cot-o { width: 42px; }
+.ss-hai .san-khau, .ss-hai .ss-hinh { overflow-x: auto; }
+@media (max-width: 800px) {
+  .ss-trang { padding: 14px 16px 40px; }
+  .ss-hai { grid-template-columns: minmax(0, 1fr); }
+  .ss-giai-thich { min-height: 0; }
+}

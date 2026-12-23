@@ -42,7 +42,7 @@
       for (var i = 0; i < bang.length; i++) {
         h += "<tr><td>" + bang[i].buoc + "</td><td><b>" + bang[i].chon + "</b></td><td style=\"text-align:left\">" + bang[i].dist + "</td><td>" + bang[i].pred + "</td></tr>";
       }
-      return DH.khoi("Bảng giống slide", h + "</table>");
+      return DH.khoi("Bảng từng bước", h + "</table>");
     }
     function ghi(dong, giaiThich, bien, vuaDoi, cauHoi) {
       for (var i = 0; i < ds.length; i++) tt.phu[ds[i]] = chu(ds[i]);

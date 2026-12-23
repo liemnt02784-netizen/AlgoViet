@@ -9,7 +9,7 @@
   // ---------- Icon nét mảnh (vẽ bằng SVG, đổi màu theo màu chữ của nút) ----------
   var DUONG_VE_ICON = {
     moi: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
-    phongTo: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+    phongTo: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>',
     thuNho: '<path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/>',
     dong: '<path d="M18 6 6 18"/><path d="M6 6l12 12"/>',
     gui: '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
@@ -53,6 +53,7 @@
     khung.hidden = true;
     khung.setAttribute("aria-label", "Trợ lý AI AlgoViet");
     khung.innerHTML =
+      '<div id="ai-chat-keo" title="Kéo để đổi độ rộng"></div>' +
       '<header class="ai-chat-dau">' +
       '  <div class="ai-chat-dau-hinh">' + chat.svgMascot() + "</div>" +
       '  <div class="ai-chat-dau-chu">' +
@@ -60,7 +61,7 @@
       '    <span><i class="ai-chat-cham-xanh"></i>Hỏi về thuật toán trên trang</span>' +
       "  </div>" +
       '  <button type="button" class="ai-chat-nut-icon" id="ai-chat-nut-moi" title="Cuộc trò chuyện mới">' + chat.icon("moi") + "</button>" +
-      '  <button type="button" class="ai-chat-nut-icon" id="ai-chat-nut-phong-to" title="Phóng to">' + chat.icon("phongTo") + "</button>" +
+      '  <button type="button" class="ai-chat-nut-icon" id="ai-chat-nut-phong-to" title="Ghim sang bên phải">' + chat.icon("phongTo") + "</button>" +
       '  <button type="button" class="ai-chat-nut-icon" id="ai-chat-nut-dong" title="Đóng (Esc)">' + chat.icon("dong") + "</button>" +
       "</header>" +
       '<div id="ai-chat-noi-dung" aria-live="polite"></div>' +
@@ -131,8 +132,9 @@
       nut.textContent = cau[i];
       hop.appendChild(nut);
     }
+    var oCuoi = chat.dangOCuoi();
     document.getElementById("ai-chat-noi-dung").appendChild(hop);
-    chat.cuonXuongCuoi();
+    if (oCuoi) chat.cuonXuongCuoi();
   };
 
   // 3 chấm nhảy trong lúc chờ AI trả lời
@@ -148,6 +150,12 @@
   chat.cuonXuongCuoi = function () {
     var khungNoiDung = document.getElementById("ai-chat-noi-dung");
     khungNoiDung.scrollTop = khungNoiDung.scrollHeight;
+  };
+
+  // Người dùng đang xem ở cuối (cách đáy dưới 40 điểm) hay đã cuộn lên đọc lại phần trên?
+  chat.dangOCuoi = function () {
+    var khungNoiDung = document.getElementById("ai-chat-noi-dung");
+    return khungNoiDung.scrollHeight - khungNoiDung.scrollTop - khungNoiDung.clientHeight < 40;
   };
 
   // ---------- Màn hình chào (khi chưa có tin nhắn nào) ----------

@@ -31,14 +31,17 @@
 
     var boiCanh = chat.layBoiCanh();
 
-    // Có thêm chữ: vẽ lại phần đã nhận
+    // Có thêm chữ: vẽ lại phần đã nhận.
+    // Chỉ tự cuộn theo khi người dùng đang ở cuối; họ cuộn lên đọc thì để yên, không kéo xuống.
     function coChu(daNhan) {
+      var oCuoi = chat.dangOCuoi();
       chat.tatDangGo(oTraLoi);
       oTraLoi.innerHTML = chat.dinhDang(daNhan);
-      chat.cuonXuongCuoi();
+      if (oCuoi) chat.cuonXuongCuoi();
     }
 
     chat.guiLenServer(cauHoi, boiCanh, cheDo, coChu, function (loi, traLoi) {
+      var oCuoi = chat.dangOCuoi();
       chat.tatDangGo(oTraLoi);
       if (loi) {
         // Không có AI thì trả lời bằng dữ liệu có sẵn trên trang, và nói rõ là không phải AI
@@ -46,9 +49,10 @@
         oTraLoi.innerHTML = chat.dinhDang(chat.traLoiNgoaiTuyen(cauHoi, boiCanh, cheDo, loi));
       } else {
         oTraLoi.innerHTML = chat.dinhDang(traLoi);
+        chat.catTin(cauHoi, traLoi);
         chat.hienCauTiep(cheDo);
       }
-      chat.cuonXuongCuoi();
+      if (oCuoi) chat.cuonXuongCuoi();
       dangGui = false;
       capNhatNutGui();
       lay("ai-chat-input").focus();
@@ -73,6 +77,7 @@
     khung.hidden = !khung.hidden;
     lay("ai-chat-nut-mo").classList.toggle("dang-mo", !khung.hidden);
     lay("ai-chat-goi-y").hidden = true;
+    capNhatCotBen();
     if (!khung.hidden) {
       chat.capNhatThanhBoiCanh();
       // Chưa hỏi gì thì vẽ lại màn hình chào để câu gợi ý khớp với tab đang mở
@@ -81,18 +86,110 @@
     }
   }
 
+  // Nút phóng to: ghim khung chat thành cột bên phải, bấm lần nữa thì trở về khung nhỏ
   function phongToThuNho() {
     var khung = lay("ai-chat-khung");
     var nut = lay("ai-chat-nut-phong-to");
     var dangPhongTo = khung.classList.toggle("phong-to");
     nut.innerHTML = chat.icon(dangPhongTo ? "thuNho" : "phongTo");
-    nut.title = dangPhongTo ? "Thu nhỏ" : "Phóng to";
+    nut.title = dangPhongTo ? "Thu về khung nhỏ" : "Ghim sang bên phải";
+    capNhatCotBen();
     chat.cuonXuongCuoi();
+  }
+
+  // Cột bên phải đang mở thì báo cho <body> biết để CSS thu hẹp trang lại, chừa chỗ cho cột
+  function capNhatCotBen() {
+    var khung = lay("ai-chat-khung");
+    document.body.classList.toggle("chat-ben", !khung.hidden && khung.classList.contains("phong-to"));
+    catTrangThai();
+  }
+
+  function catTrangThai() {
+    var khung = lay("ai-chat-khung");
+    chat.catKhung(!khung.hidden, khung.classList.contains("phong-to"), rongChat);
+  }
+
+  // Vừa chuyển sang trang khác: dựng lại khung chat y như lúc rời trang trước
+  function dungLaiKhung() {
+    var tin = chat.layTin();
+    if (tin.length > 0) {
+      chat.anManHinhChao();
+      for (var i = 0; i < tin.length; i++) {
+        chat.themTinNhan("nguoi", tin[i].hoi);
+        chat.themTinNhan("ai", tin[i].dap);
+      }
+      // Tin cũ chỉ để đọc lại, không gửi cho AI nữa, tránh AI lẫn bài trước với bài đang mở
+      var vach = document.createElement("div");
+      vach.className = "ai-chat-vach";
+      vach.textContent = "Ở trên là câu hỏi từ trang trước";
+      lay("ai-chat-noi-dung").appendChild(vach);
+    }
+
+    var cu = chat.layKhung();
+    if (!cu) return;
+    datDoRong(cu.rong || rongChat);
+    var dangMo = cu.mo && window.innerWidth > 900;   // điện thoại: khung che hết trang nên không tự mở
+    if (cu.ghim) phongToThuNho();
+    if (dangMo) {
+      moDongKhung();
+      lay("ai-chat-input").blur();                   // không giành con trỏ, để phím mũi tên vẫn điều khiển bài
+      chat.cuonXuongCuoi();
+    }
+  }
+
+  // ---------- Tách cuộn: chuột nằm trong khung chat thì trang web đứng yên ----------
+  function chanCuonLay(e) {
+    if (e.ctrlKey) return;   // Ctrl + lăn chuột là phóng to trang, để trình duyệt tự làm
+    var vungCuon = e.target.closest("#ai-chat-noi-dung, #ai-chat-input");
+    // Đang ở thanh đầu, chân khung, hoặc nội dung còn ngắn chưa cần cuộn: chặn để trang không chạy theo
+    if (!vungCuon || vungCuon.scrollHeight <= vungCuon.clientHeight) e.preventDefault();
+  }
+
+  // ---------- Kéo mép trái để đổi độ rộng cột ----------
+  var RONG_NHO_NHAT = 320;
+  var rongChat = 420;
+
+  function datDoRong(rong) {
+    var lonNhat = Math.round(window.innerWidth * 0.5);   // tối đa nửa màn hình
+    if (rong > lonNhat) rong = lonNhat;
+    if (rong < RONG_NHO_NHAT) rong = RONG_NHO_NHAT;
+    rongChat = rong;
+    document.documentElement.style.setProperty("--rong-chat", rong + "px");
+  }
+
+  function ganThanhKeo() {
+    var thanh = lay("ai-chat-keo");
+    var dangKeo = false;
+
+    thanh.addEventListener("pointerdown", function (e) {
+      dangKeo = true;
+      thanh.setPointerCapture(e.pointerId);   // chuột chạy ra ngoài thanh vẫn nhận được
+      document.body.classList.add("dang-keo-chat");
+      e.preventDefault();
+    });
+    thanh.addEventListener("pointermove", function (e) {
+      if (dangKeo) datDoRong(document.documentElement.clientWidth - e.clientX);
+    });
+    function thaRa() {
+      dangKeo = false;
+      document.body.classList.remove("dang-keo-chat");
+    }
+    thanh.addEventListener("pointerup", function (e) {
+      if (!dangKeo) return;
+      thaRa();
+      catTrangThai();
+      // Kéo gần sát mép phải nghĩa là muốn tắt luôn
+      if (document.documentElement.clientWidth - e.clientX < 150) moDongKhung();
+    });
+    thanh.addEventListener("pointercancel", thaRa);
+    window.addEventListener("resize", function () { datDoRong(rongChat); });
+    datDoRong(rongChat);
   }
 
   function cuocTroChuyenMoi() {
     if (dangGui) return;
     chat.xoaLichSu();
+    chat.xoaTin();
     chat.hienManHinhChao();
     lay("ai-chat-input").focus();
   }
@@ -155,6 +252,8 @@
     lay("ai-chat-nut-mo").addEventListener("click", moDongKhung);
     lay("ai-chat-nut-dong").addEventListener("click", moDongKhung);
     lay("ai-chat-nut-phong-to").addEventListener("click", phongToThuNho);
+    ganThanhKeo();
+    lay("ai-chat-khung").addEventListener("wheel", chanCuonLay, { passive: false });   // passive: false thì mới chặn được
     lay("ai-chat-nut-moi").addEventListener("click", cuocTroChuyenMoi);
     lay("ai-chat-noi-dung").addEventListener("click", xuLyBamTrongNoiDung);
     document.querySelector(".ai-chat-che-do").addEventListener("click", function (e) {
@@ -211,6 +310,8 @@
     for (var i = 0; i < cacKhuVuc.length; i++) {
       if (lay(cacKhuVuc[i])) theoDoi.observe(lay(cacKhuVuc[i]), { attributes: true, attributeFilter: ["hidden"] });
     }
+
+    dungLaiKhung();
   }
 
   if (document.readyState === "loading") {

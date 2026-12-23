@@ -6,15 +6,17 @@
   <title>AlgoViet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/giao-dien.css?v=22">
+  <link rel="stylesheet" href="css/giao-dien.css?v=23">
   <link rel="stylesheet" href="css/do-hoa.css?v=3">
-  <link rel="stylesheet" href="css/ai-chat.css?v=6">
+  <link rel="stylesheet" href="css/ai-chat.css?v=11">
+  <link rel="stylesheet" href="css/trinh-chieu.css?v=1">
 </head>
 <body>
   <header class="thanh-tren">
     <a class="logo" href="index.html">Algo<span>Viet</span></a>
     <nav class="dieu-huong">
       <a href="index.html">Trang chủ</a>
+      <a href="so-sanh.html">So sánh</a>
       <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
     </nav>
     <button class="nut-huong-dan" id="nut-huong-dan" title="Xem hướng dẫn sử dụng" aria-label="Hướng dẫn">? <span>Hướng dẫn</span></button>
@@ -33,6 +35,7 @@
           <button data-tab="luyen-tap">Luyện tập</button>
           <button data-tab="ly-thuyet">Ý tưởng &amp; lý thuyết</button>
         </div>
+        <button class="nut" id="nut-trinh-chieu" title="Ẩn menu, phóng to hình và chữ để chiếu lên màn hình lớn">Trình chiếu</button>
       </div>
 
       <!-- ================= TAB CHAY THU ================= -->
@@ -187,7 +190,7 @@
   </div>
 
   <script src="js/icon.js?v=2"></script>
-  <script src="js/danh-sach.js?v=5"></script>
+  <script src="js/danh-sach.js?v=6"></script>
   <script src="js/do-hoa.js?v=1"></script>
   <script src="js/do-thi-mau.js?v=2"></script>
   <script src="js/thuat-toan/tim-min.js"></script>
@@ -201,7 +204,7 @@
   <script src="js/thuat-toan/bfs.js"></script>
   <script src="js/thuat-toan/prim.js"></script>
   <script src="js/thuat-toan/kruskal.js"></script>
-  <script src="js/thuat-toan/dijkstra.js"></script>
+  <script src="js/thuat-toan/dijkstra.js?v=2"></script>
   <script src="js/thuat-toan/floyd.js?v=2"></script>
   <script src="js/thuat-toan/luong-cuc-dai.js"></script>
   <script src="js/thuat-toan/avl.js"></script>
@@ -211,16 +214,18 @@
   <script src="js/trinh-phat.js?v=2"></script>
   <script src="js/luyen-tap.js?v=3"></script>
   <script src="js/tu-viet.js?v=5"></script>
-  <script src="js/dropdown.js?v=1"></script>
+  <script src="js/dropdown.js?v=2"></script>
   <script src="js/app.js?v=4"></script>
+  <script src="js/trinh-chieu.js?v=1"></script>
   <script src="js/huong-dan.js?v=2"></script>
   <!-- Trợ lý AI: mỗi file 1 component, khoi-dong.js phải nạp cuối -->
   <script src="js/ai-chat/mascot.js?v=7"></script>
-  <script src="js/ai-chat/dinh-dang.js?v=7"></script>
-  <script src="js/ai-chat/boi-canh.js?v=7"></script>
+  <script src="js/ai-chat/dinh-dang.js?v=9"></script>
+  <script src="js/ai-chat/boi-canh.js?v=8"></script>
   <script src="js/ai-chat/goi-server.js?v=7"></script>
   <script src="js/ai-chat/ngoai-tuyen.js?v=7"></script>
-  <script src="js/ai-chat/giao-dien.js?v=7"></script>
-  <script src="js/ai-chat/khoi-dong.js?v=7"></script>
+  <script src="js/ai-chat/giao-dien.js?v=9"></script>
+  <script src="js/ai-chat/ghi-nho.js?v=1"></script>
+  <script src="js/ai-chat/khoi-dong.js?v=12"></script>
 </body>
 </html>
