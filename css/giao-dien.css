@@ -606,22 +606,29 @@ mark, .huy-hieu { background: var(--xanh-nhat); }
 /* Icon nét vẽ dùng chung (js/icon.js) */
 .icon-net { width: 1.25em; height: 1.25em; vertical-align: -0.25em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- trang chu gon: thay duoc nhieu bai nhat ngay khi mo trang ---------- */
-.trang-chu .mo-dau-trong { max-width: 1640px; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; text-align: left; }
-.trang-chu .mo-dau h1 { font-size: 26px; margin: 0; }
+/* ---------- trang chu: moi chu de 1 hang, ten chu de ben trai, the ben phai ---------- */
+.trang-chu .mo-dau-trong { max-width: 1240px; padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; text-align: left; }
+.trang-chu .mo-dau h1 { font-size: 30px; margin: 0; }
 .trang-chu .o-tim { flex: 0 1 380px; }
 .trang-chu .o-tim input { padding: 9px 16px; }
-.trang-chu .noi-dung-chu { max-width: 1640px; padding: 14px 24px 48px; }
-.trang-chu .luoi-the { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.trang-chu .the-thuat-toan { padding: 12px 14px; }
-.trang-chu .hinh-the { margin-bottom: 8px; }
-.trang-chu .the-thuat-toan p { margin-bottom: 8px; }
+.trang-chu .noi-dung-chu { max-width: 1240px; padding: 22px 24px 56px; }
+.trang-chu .luoi-the { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.trang-chu .the-thuat-toan { padding: 14px 16px; }
+.chu-de { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; padding: 32px 0; }
+.chu-de + .chu-de { border-top: 2px solid var(--vien); }
+.chu-de-dau h2 { font-size: 23px; line-height: 1.25; margin: 0 0 8px; color: var(--xanh-dam); }
+.chu-de-dau p { font-size: 15px; line-height: 1.5; color: #4B5563; margin: 0 0 16px; }
 .trang-chu .cach-hoc { margin: 32px 0 0; }
-.loc-nhom { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.loc-nhom { display: flex; flex-wrap: wrap; gap: 10px; }
 .loc-nhom button { font: 600 14px var(--font); color: var(--den); background: #fff; border: 2px solid var(--den); border-radius: 999px; padding: 5px 14px; cursor: pointer; white-space: nowrap; }
 .loc-nhom button:hover { background: var(--xanh-nhat); }
 .loc-nhom button[aria-pressed="true"] { background: var(--xanh); color: #fff; }
 .loc-nhom small { font-size: 12px; opacity: .75; }
+@media (max-width: 1000px) {
+  .chu-de { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .chu-de-dau p { margin-bottom: 10px; }
+  .trang-chu .luoi-the { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+}
 @media (max-width: 700px) {
   .trang-chu .mo-dau-trong { flex-direction: column; align-items: stretch; padding: 14px 16px; }
   .trang-chu .mo-dau h1 { font-size: 22px; }

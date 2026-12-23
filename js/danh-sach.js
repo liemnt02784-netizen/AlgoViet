@@ -8,14 +8,14 @@ window.AlgoViet = window.AlgoViet || { thuatToan: {} };
 
 window.AlgoViet.danhSach = [
   {
-    nhom: "Tìm kiếm và so sánh", hinh: "cot",
+    nhom: "Tìm kiếm và so sánh", gioiThieu: "Bài mở đầu, làm quen với cách xem từng bước.", hinh: "cot",
     muc: [
       { id: "tim-min", ten: "Tìm số nhỏ nhất", doPhucTap: "O(n)", doKho: "Dễ", co: true,
         moTa: "So sánh tuần tự hoặc chia cặp đấu loại để tìm phần tử nhỏ nhất." },
     ],
   },
   {
-    nhom: "Sắp xếp", hinh: "cot",
+    nhom: "Sắp xếp", gioiThieu: "Sáu cách xếp một dãy số, từ đơn giản tới nhanh.", hinh: "cot",
     muc: [
       { id: "insertion-sort", ten: "Insertion Sort", doPhucTap: "O(n²)", doKho: "Dễ", co: true,
         moTa: "Chèn từng phần tử vào đúng chỗ, như xếp bài trên tay." },
@@ -32,7 +32,7 @@ window.AlgoViet.danhSach = [
     ],
   },
   {
-    nhom: "Tham lam và gán việc", hinh: "luoi",
+    nhom: "Tham lam và gán việc", gioiThieu: "Chọn cái tốt nhất lúc này, và khi nào cách đó sai.", hinh: "luoi",
     muc: [
       { id: "tham-lam", ten: "Tham lam", doPhucTap: "O(n log n)", doKho: "Vừa", co: true,
         moTa: "Đổi tiền, chọn hoạt động, ba lô: luôn lấy lựa chọn tốt nhất lúc này. Xem khi nào đúng, khi nào sai." },
@@ -41,7 +41,7 @@ window.AlgoViet.danhSach = [
     ],
   },
   {
-    nhom: "Cây cân bằng", hinh: "cay",
+    nhom: "Cây cân bằng", gioiThieu: "Giữ cây luôn thấp để tìm kiếm nhanh.", hinh: "cay",
     muc: [
       { id: "avl", ten: "Cây AVL", doPhucTap: "O(log n)", doKho: "Khó", co: true,
         moTa: "Chèn rồi xoay (LL, RR, LR, RL) để cây luôn cân đối. Xem các nút trượt sang chỗ mới khi xoay." },
@@ -50,7 +50,7 @@ window.AlgoViet.danhSach = [
     ],
   },
   {
-    nhom: "Đồ thị", hinh: "do-thi",
+    nhom: "Đồ thị", gioiThieu: "Duyệt, nối mạng, tìm đường và luồng.", hinh: "do-thi",
     muc: [
       { id: "dfs", ten: "DFS (chiều sâu)", doPhucTap: "O(V²)", doKho: "Vừa", co: true,
         moTa: "Đi sâu hết một đường rồi quay lại, dùng ngăn xếp (stack). Xem stack đầy và vơi từng bước." },

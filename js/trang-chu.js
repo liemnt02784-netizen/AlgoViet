@@ -7,6 +7,7 @@
   var AV = window.AlgoViet;
   var khung = document.getElementById("danh-sach-nhom");
   var khungLoc = document.getElementById("loc-nhom");
+  var SO_BAI_XEM_TRUOC = 3;   // ở mục "Tất cả", mỗi chủ đề chỉ hiện 3 bài đầu cho thoáng
   var nhomChon = -1;     // chủ đề đang lọc (vị trí trong AV.danhSach), -1 = tất cả
 
   // Địa chỉ gọn hơn: ".../index.html" hiện thành ".../" (chỉ khi chạy qua máy chủ web)
@@ -26,7 +27,7 @@
   function ve(tuKhoa) {
     var k = boDau(tuKhoa || "");
     var tong = 0;          // tổng số thuật toán tìm thấy
-    var html = '<div class="luoi-the">';   // một lưới liền nhau để không hụt chỗ trống cuối mỗi chủ đề
+    var html = "";
 
     for (var g = 0; g < AV.danhSach.length; g++) {
       if (nhomChon !== -1 && nhomChon !== g) continue;   // đang lọc chủ đề khác
@@ -40,8 +41,18 @@
         if (!k || vanBan.indexOf(k) !== -1) muc.push(thuatToan);
       }
       tong += muc.length;
+      if (muc.length === 0) continue;    // chủ đề không có bài nào khớp thì bỏ qua
 
-      for (var j = 0; j < muc.length; j++) {
+      // Đang xem tất cả và không tìm kiếm: chỉ hiện vài bài đầu, còn lại bấm nút để xem
+      var soHien = muc.length;
+      if (nhomChon === -1 && !k && soHien > SO_BAI_XEM_TRUOC) soHien = SO_BAI_XEM_TRUOC;
+
+      html += '<section class="chu-de"><div class="chu-de-dau"><h2>' + nhom.nhom + "</h2><p>" + nhom.gioiThieu + "</p>";
+      if (soHien < muc.length) {
+        html += '<button type="button" class="nut nut-xem-het" data-nhom="' + g + '">Xem cả ' + muc.length + " bài</button>";
+      }
+      html += '</div><div class="luoi-the">';
+      for (var j = 0; j < soHien; j++) {
         var t = muc[j];
         var lop = t.co ? "" : "chua-co";
         var thuocTinh = t.co ? 'href="' + "hoc.html?thuat-toan=" + t.id + '"' : 'aria-disabled="true"';
@@ -55,9 +66,19 @@
                   '<div class="nhan-the"><span class="huy-hieu">' + t.doPhucTap + '</span><span class="do-kho">' + t.doKho + "</span>" + nhanCuoi + "</div>" +
                 "</a>";
       }
+      html += "</div></section>";
     }
 
-    khung.innerHTML = html + "</div>";
+    khung.innerHTML = html;
+
+    // Nút "Xem cả ... bài": giống như bấm nút lọc của chủ đề đó
+    var nutXem = khung.querySelectorAll(".nut-xem-het");
+    for (var x = 0; x < nutXem.length; x++) {
+      nutXem[x].onclick = function () {
+        chonNhom(Number(this.dataset.nhom));     // this = nút vừa bấm
+        window.scrollTo(0, 0);
+      };
+    }
     document.getElementById("khong-thay").hidden = tong > 0;   // không thấy gì thì hiện thông báo
   }
 
@@ -72,14 +93,18 @@
 
     var cacNut = khungLoc.querySelectorAll("button");
     for (var i = 0; i < cacNut.length; i++) {
-      cacNut[i].onclick = function () {
-        nhomChon = Number(this.dataset.nhom);     // this = nút vừa bấm
-        for (var j = 0; j < cacNut.length; j++) {
-          cacNut[j].setAttribute("aria-pressed", cacNut[j] === this ? "true" : "false");
-        }
-        ve(document.getElementById("tim").value);
-      };
+      cacNut[i].onclick = function () { chonNhom(Number(this.dataset.nhom)); };
     }
+  }
+
+  // Lọc theo một chủ đề (-1 = tất cả) và tô nút đang chọn
+  function chonNhom(viTri) {
+    nhomChon = viTri;
+    var cacNut = khungLoc.querySelectorAll("button");
+    for (var i = 0; i < cacNut.length; i++) {
+      cacNut[i].setAttribute("aria-pressed", Number(cacNut[i].dataset.nhom) === viTri ? "true" : "false");
+    }
+    ve(document.getElementById("tim").value);
   }
 
   function nutLoc(viTri, ten, soBai) {
