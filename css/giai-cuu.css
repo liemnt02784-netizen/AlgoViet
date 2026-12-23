@@ -260,9 +260,9 @@
 .gc-canh-nen .gc-than-cay { stroke: #A9A29A; stroke-width: 3; }
 .gc-canh-nen .gc-tan-cay { fill: #A8D5B2; }
 .gc-dien .gc-canh-nen .gc-dat { fill: #E3F1FC; }
-.gc-canh-nen .gc-doi-1 { fill: #E4F3E9; }
-.gc-canh-nen .gc-doi-2 { fill: #D8EDDF; }
-.gc-canh-nen .gc-doi-3 { fill: #CBE6D4; }
+.gc-canh-nen .gc-ngon-doi-1 { fill: #E4F3E9; }
+.gc-canh-nen .gc-ngon-doi-2 { fill: #D8EDDF; }
+.gc-canh-nen .gc-ngon-doi-3 { fill: #CBE6D4; }
 .gc-nuoc .gc-canh-nen .gc-dat { fill: #F5F0EA; }
 .gc-canh-nen .gc-nut-dat { stroke: #DDD2C5; stroke-width: 2.5; }
 .gc-canh-nen .gc-ho-can { fill: #E9DFD3; }
