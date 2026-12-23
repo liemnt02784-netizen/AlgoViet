@@ -1,0 +1,15 @@
+{
+  "name": "algoviet-ai-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend nho chi de giau OpenRouter API key cho chatbot AI cua AlgoViet. Chi chay local.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

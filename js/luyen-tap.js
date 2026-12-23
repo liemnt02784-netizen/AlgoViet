@@ -2,6 +2,7 @@
 // LUYỆN TẬP
 //   A. Điền vào chỗ trống: người dùng điền code, web CHẠY THẬT code đó rồi chấm
 //   B. Sắp xếp dòng code: kéo thả (hoặc bấm mũi tên) cho đúng thứ tự
+//   C. Tự viết code: nằm riêng ở js/tu-viet.js
 // =====================================================================
 (function () {   // (hàm bọc ngoài chạy ngay: để tên biến trong file không đụng file khác)
 
@@ -88,7 +89,7 @@
       soGoiY++;
       o.focus();
       var so = Number(o.dataset.o);
-      $("kq-dien").innerHTML = '<div class="kq goi-y">💡 <b>Gợi ý cho ô ' + (so + 1) + ":</b> " + bt.oTrong[so].goiY + "</div>";
+      $("kq-dien").innerHTML = '<div class="kq goi-y">' + AlgoViet.icon("bong-den") + ' <b>Gợi ý cho ô ' + (so + 1) + ":</b> " + bt.oTrong[so].goiY + "</div>";
     };
 
     // Nút Xem đáp án: điền sẵn đáp án mẫu vào các ô
@@ -162,7 +163,7 @@
       if (sai.length === 0) {
         for (var e = 0; e < ds.length; e++) ds[e].classList.add("o-dung");
         var ghiGoiY = soGoiY ? " (đã dùng " + soGoiY + " gợi ý)" : "";
-        $("kq-dien").innerHTML = '<div class="kq dung">🎉 <b>Chính xác!</b> Code của bạn chạy đúng cả ' + tong + "/" + tong +
+        $("kq-dien").innerHTML = '<div class="kq dung">' + AlgoViet.icon("dung") + ' <b>Chính xác!</b> Code của bạn chạy đúng cả ' + tong + "/" + tong +
                                  " bộ dữ liệu" + ghiGoiY + ".</div>" + bangTest(kq.ketQua);
         return;
       }
@@ -414,7 +415,7 @@
         else if (saiDau === -1) saiDau = k;
       }
       if (soDung === dung.length) {
-        $("kq-sap-xep").innerHTML = '<div class="kq dung">🎉 <b>Chính xác!</b> Cả ' + dung.length + " dòng đều đúng thứ tự.</div>";
+        $("kq-sap-xep").innerHTML = '<div class="kq dung">' + AlgoViet.icon("dung") + ' <b>Chính xác!</b> Cả ' + dung.length + " dòng đều đúng thứ tự.</div>";
       } else {
         $("kq-sap-xep").innerHTML = '<div class="kq sai">Đúng vị trí ' + soDung + "/" + dung.length + " dòng. Dòng " + (saiDau + 1) +
           ' là dòng đầu tiên chưa đúng chỗ. Gợi ý: đọc từ trên xuống, hỏi "máy cần làm gì trước?" (khai báo, rồi lặp, rồi trả kết quả).</div>';
@@ -452,17 +453,21 @@
       var coDien = !!(TT.luyenTap && TT.luyenTap.dienCho);   // thuật toán này có bài điền chỗ trống không?
       if (coDien) khoiTaoDien(TT.luyenTap.dienCho);
       khoiTaoSapXep(TT);
+      window.AlgoViet.tuViet.khoiTao();   // C. Tự viết code (js/tu-viet.js), tự ẩn nút nếu thuật toán chưa hỗ trợ
       $("nut-bt-dien").hidden = !coDien;
 
-      // Chọn hiện bài nào: "dien" hoặc "sap-xep"
+      // Chọn hiện bài nào: "dien", "sap-xep" hoặc "tu-viet"
       function chon(loai) {
         $("bt-dien").hidden = (loai !== "dien");
         $("bt-sap-xep").hidden = (loai !== "sap-xep");
+        $("bt-tu-viet").hidden = (loai !== "tu-viet");
         $("nut-bt-dien").classList.toggle("dang-chon", loai === "dien");
         $("nut-bt-sap-xep").classList.toggle("dang-chon", loai === "sap-xep");
+        $("nut-bt-tu-viet").classList.toggle("dang-chon", loai === "tu-viet");
       }
       $("nut-bt-dien").onclick = function () { chon("dien"); };
       $("nut-bt-sap-xep").onclick = function () { chon("sap-xep"); };
+      $("nut-bt-tu-viet").onclick = function () { chon("tu-viet"); };
       chon(coDien ? "dien" : "sap-xep");
     }
   };

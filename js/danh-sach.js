@@ -12,10 +12,6 @@ window.AlgoViet.danhSach = [
     muc: [
       { id: "tim-min", ten: "Tìm số nhỏ nhất", doPhucTap: "O(n)", doKho: "Dễ", co: true,
         moTa: "So sánh tuần tự hoặc chia cặp đấu loại để tìm phần tử nhỏ nhất." },
-      { id: "top-k", ten: "Top-K phần tử lớn nhất", doPhucTap: "O(n·k)", doKho: "Vừa",
-        moTa: "Ba cách: sắp xếp, chọn k lần và chèn dần vào nhóm top-k." },
-      { id: "tim-kiem-tuan-tu", ten: "Tìm kiếm tuần tự", doPhucTap: "O(n)", doKho: "Dễ",
-        moTa: "Duyệt từng phần tử, xem trường hợp tốt nhất, xấu nhất, trung bình." },
     ],
   },
   {
@@ -36,32 +32,40 @@ window.AlgoViet.danhSach = [
     ],
   },
   {
-    nhom: "Đệ quy", hinh: "cay",
+    nhom: "Tham lam và gán việc", hinh: "luoi",
     muc: [
-      { id: "fibonacci", ten: "Fibonacci", doPhucTap: "O(2ⁿ) và O(n)", doKho: "Vừa",
-        moTa: "Cây gọi hàm đệ quy cho thấy vì sao tính lại nhiều lần, so với vòng lặp." },
-      { id: "uscln", ten: "USCLN Euclid", doPhucTap: "O(log n)", doKho: "Dễ",
-        moTa: "Chia lấy dư liên tiếp, xem từng lời gọi đệ quy xếp chồng." },
+      { id: "tham-lam", ten: "Tham lam", doPhucTap: "O(n log n)", doKho: "Vừa", co: true,
+        moTa: "Đổi tiền, chọn hoạt động, ba lô: luôn lấy lựa chọn tốt nhất lúc này. Xem khi nào đúng, khi nào sai." },
+      { id: "hungarian", ten: "Hungarian (gán việc)", doPhucTap: "O(n³)", doKho: "Khó", co: true,
+        moTa: "Giao n việc cho n người với tổng chi phí nhỏ nhất: trừ hàng, trừ cột, gạch số 0." },
     ],
   },
   {
-    nhom: "Đa thức và ma trận", hinh: "luoi",
+    nhom: "Cây cân bằng", hinh: "cay",
     muc: [
-      { id: "horner", ten: "Đa thức và Horner", doPhucTap: "O(n)", doKho: "Dễ", co: true,
-        moTa: "Tính giá trị đa thức, so sánh số phép nhân 2n − 1 với n." },
-      { id: "nhan-ma-tran", ten: "Nhân ma trận", doPhucTap: "O(n³)", doKho: "Vừa", co: true,
-        moTa: "Hàng nhân cột, điền dần từng ô của ma trận kết quả." },
-      { id: "strassen", ten: "Strassen", doPhucTap: "O(n^2,81)", doKho: "Khó", co: true,
-        moTa: "Chia khối, 7 phép nhân thay cho 8." },
-      { id: "gauss-jordan", ten: "Gauss-Jordan", doPhucTap: "O(n³)", doKho: "Vừa",
-        moTa: "Giải hệ phương trình bằng biến đổi hàng, từng bước một." },
+      { id: "avl", ten: "Cây AVL", doPhucTap: "O(log n)", doKho: "Khó", co: true,
+        moTa: "Chèn rồi xoay (LL, RR, LR, RL) để cây luôn cân đối. Xem các nút trượt sang chỗ mới khi xoay." },
+      { id: "cay-do-den", ten: "Cây đỏ đen", doPhucTap: "O(log n)", doKho: "Khó", co: true,
+        moTa: "Cân bằng bằng màu: chú đỏ thì đổi màu, chú đen thì xoay." },
     ],
   },
   {
-    nhom: "Độ phức tạp", hinh: "duong-cong",
+    nhom: "Đồ thị", hinh: "do-thi",
     muc: [
-      { id: "dem-vong-lap", ten: "Đếm vòng lặp", doPhucTap: "O(1) đến O(n³)", doKho: "Dễ",
-        moTa: "Đếm số lần câu lệnh chạy và suy ra độ phức tạp O()." },
+      { id: "dfs", ten: "DFS (chiều sâu)", doPhucTap: "O(V²)", doKho: "Vừa", co: true,
+        moTa: "Đi sâu hết một đường rồi quay lại, dùng ngăn xếp (stack). Xem stack đầy và vơi từng bước." },
+      { id: "bfs", ten: "BFS (chiều rộng)", doPhucTap: "O(V²)", doKho: "Vừa", co: true,
+        moTa: "Lan ra từng lớp như sóng nước, dùng hàng đợi (queue)." },
+      { id: "prim", ten: "Prim (cây khung nhỏ nhất)", doPhucTap: "O(V²)", doKho: "Vừa", co: true,
+        moTa: "Cây mọc dần từ một đỉnh, mỗi lần nuốt thêm đỉnh gần nhất." },
+      { id: "kruskal", ten: "Kruskal (cây khung nhỏ nhất)", doPhucTap: "O(E log E)", doKho: "Vừa", co: true,
+        moTa: "Sắp cạnh tăng dần, lấy cạnh nào không tạo chu trình." },
+      { id: "dijkstra", ten: "Dijkstra (đường ngắn nhất)", doPhucTap: "O(V²)", doKho: "Khó", co: true,
+        moTa: "Chốt dần đỉnh gần nguồn nhất, xem distance và pred cập nhật như bảng trong slide." },
+      { id: "floyd", ten: "Floyd-Warshall", doPhucTap: "O(V³)", doKho: "Vừa", co: true,
+        moTa: "Cho từng đỉnh làm trung gian, cập nhật bảng đường ngắn nhất mọi cặp đỉnh." },
+      { id: "luong-cuc-dai", ten: "Luồng cực đại", doPhucTap: "O(V·E²)", doKho: "Khó", co: true,
+        moTa: "Ford-Fulkerson: tìm đường còn chỗ trống bằng BFS, bơm thêm, cập nhật cạnh ngược, lặp đến khi hết đường." },
     ],
   },
 ];
@@ -71,6 +75,7 @@ window.AlgoViet.hinhNhom = {
   cot: '<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="18" width="10" height="20" rx="2" fill="#CBD5E1"/><rect x="18" y="26" width="10" height="12" rx="2" fill="#F59E0B"/><rect x="32" y="6" width="10" height="32" rx="2" fill="#CBD5E1"/><rect x="46" y="14" width="10" height="24" rx="2" fill="#1565C0"/></svg>',
   cay: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 8 L16 22 M32 8 L48 22 M16 22 L9 34 M16 22 L23 34" stroke="#90A4BE" stroke-width="2"/><circle cx="32" cy="8" r="5" fill="#1565C0"/><circle cx="16" cy="22" r="5" fill="#F59E0B"/><circle cx="48" cy="22" r="5" fill="#CBD5E1"/><circle cx="9" cy="34" r="4" fill="#CBD5E1"/><circle cx="23" cy="34" r="4" fill="#CBD5E1"/></svg>',
   luoi: '<svg viewBox="0 0 64 40" aria-hidden="true"><g fill="#CBD5E1"><rect x="10" y="4" width="10" height="9" rx="2"/><rect x="23" y="4" width="10" height="9" rx="2"/><rect x="36" y="4" width="10" height="9" rx="2"/><rect x="10" y="16" width="10" height="9" rx="2"/><rect x="36" y="16" width="10" height="9" rx="2"/><rect x="10" y="28" width="10" height="9" rx="2"/><rect x="23" y="28" width="10" height="9" rx="2"/></g><rect x="23" y="16" width="10" height="9" rx="2" fill="#1565C0"/><rect x="36" y="28" width="10" height="9" rx="2" fill="#16A34A"/></svg>',
+  "do-thi": '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M12 10 L32 8 L52 14 M12 10 L20 30 M32 8 L20 30 M32 8 L46 32 M52 14 L46 32" stroke="#90A4BE" stroke-width="2" fill="none"/><circle cx="12" cy="10" r="5" fill="#1565C0"/><circle cx="32" cy="8" r="5" fill="#F59E0B"/><circle cx="52" cy="14" r="5" fill="#CBD5E1"/><circle cx="20" cy="30" r="5" fill="#CBD5E1"/><circle cx="46" cy="32" r="5" fill="#16A34A"/></svg>',
   "duong-cong": '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 36 H58 M6 36 V4" stroke="#90A4BE" stroke-width="2"/><path d="M8 34 L56 26" stroke="#16A34A" stroke-width="2.5" fill="none"/><path d="M8 34 Q40 32 52 6" stroke="#1565C0" stroke-width="2.5" fill="none"/><path d="M8 34 Q24 33 30 4" stroke="#F59E0B" stroke-width="2.5" fill="none"/></svg>',
 };
 
@@ -86,7 +91,7 @@ window.AlgoViet.veThanhBen = function (khung, idDangChon) {
       var muc = nhom.muc[m];
       if (muc.co) {
         var lop = (muc.id === idDangChon) ? "dang-chon" : "";
-        html += '<a href="hoc.html?tt=' + muc.id + '" class="' + lop + '">' + muc.ten + "</a>";
+        html += '<a href="' + "hoc.html?thuat-toan=" + muc.id + '" class="' + lop + '">' + muc.ten + "</a>";
       } else {
         html += '<a class="sap-co" aria-disabled="true">' + muc.ten + " <small>sắp có</small></a>";
       }

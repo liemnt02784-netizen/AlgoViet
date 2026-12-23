@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoViet - Trò chơi thuật toán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/giao-dien.css?v=19">
+  <link rel="stylesheet" href="css/giai-cuu.css?v=18">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="index.html">Algo<span>Viet</span></a>
+    <nav class="dieu-huong" style="display:flex">
+      <a href="index.html">Trang chủ</a>
+      <a href="index.html#thuat-toan">Tất cả thuật toán</a>
+      <a href="tro-choi.html" class="dang-chon tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
+    </nav>
+  </header>
+
+  <main class="gc-trang">
+    <h1>Giải cứu thành phố</h1>
+    <p class="gc-gioi-thieu">Chọn thuật toán cho tình huống thật, rồi xem quyết định của bạn dẫn tới đâu.</p>
+
+    <div id="giai-cuu"></div>
+  </main>
+
+  <!-- Giải cứu thành phố: thuật toán -> tình huống -> vẽ -> luật chơi -->
+  <script src="js/icon.js?v=2"></script>
+  <script src="js/giai-cuu/thuat-toan.js?v=17"></script>
+  <script src="js/giai-cuu/tinh-huong.js?v=17"></script>
+  <script src="js/giai-cuu/so-sanh.js?v=17"></script>
+  <script src="js/giai-cuu/canh-ve.js?v=17"></script>
+  <script src="js/giai-cuu/choi.js?v=18"></script>
+  <script>AlgoViet.giaiCuu.gan(document.getElementById("giai-cuu"));</script>
+</body>
+</html>

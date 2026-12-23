@@ -2,7 +2,7 @@
 // APP.JS: NỐI GIAO DIỆN VỚI THUẬT TOÁN VÀ TRÌNH PHÁT
 //
 // Việc của file này:
-//   1. Xem địa chỉ trang (hoc.html?tt=insertion-sort) để biết đang học thuật toán nào
+//   1. Xem địa chỉ trang (hoc.html?thuat-toan=insertion-sort) để biết đang học thuật toán nào
 //   2. Điền tên, lý thuyết, thanh bên... của thuật toán đó lên trang
 //   3. Gắn hành động cho các nút (Chạy, Ví dụ mẫu, Phát, Lùi, Tiến, các tab...)
 // =====================================================================
@@ -15,8 +15,9 @@
   var AV = window.AlgoViet;                 // đối tượng chung chứa mọi thứ của AlgoViet
   var TP = AV.TrinhPhat;                    // trình phát từng bước
 
-  // 1. Đọc tham số "tt" trong địa chỉ. Không có hoặc sai thì dùng "tim-min".
-  var id = new URLSearchParams(location.search).get("tt") || "tim-min";
+  // 1. Đọc tham số "thuat-toan" trong địa chỉ ("tt" là tên cũ, giữ để link đã gửi vẫn mở được). Không có hoặc sai thì dùng "tim-min".
+  var thamSo = new URLSearchParams(location.search);
+  var id = thamSo.get("thuat-toan") || thamSo.get("tt") || "tim-min";
   var TT = AV.thuatToan[id] || AV.thuatToan["tim-min"];   // TT = thuật toán đang học
 
   // 2. Điền thông tin của thuật toán lên trang
@@ -63,7 +64,85 @@
       ("Dãy số (" + soMin + " đến " + soMax + ", tối đa " + soLuongMax + " số)");
   }
 
+  // ---------------------------------------------------------------
+  // Dữ liệu vào KHÔNG phải dãy số (đồ thị, ma trận...): thuật toán khai "dauVao":
+  //   { nhan: "Đồ thị mẫu", mau: [ { ten: "Slide trang 9", du: <dữ liệu đưa cho tao()> }, ... ] }
+  // Khi đó ô nhập số được thay bằng một ô chọn mẫu. Mỗi cách làm cũng có thể khai
+  // dauVao riêng (Tham lam: đổi tiền / chọn hoạt động / ba lô cần dữ liệu khác nhau).
+  // ---------------------------------------------------------------
+  function layDauVao() {
+    return TT.cachLam[cachDangChon].dauVao || TT.dauVao || null;
+  }
+
+  function capNhatDauVao() {
+    var dv = layDauVao();
+    $("du-lieu").closest(".nhom").hidden = !!dv;
+    $("nut-ngau-nhien").hidden = !!dv;
+    $("nhom-mau").hidden = !dv;
+    if (!dv) return;
+    $("nhan-mau").textContent = dv.nhan || "Dữ liệu mẫu";
+    var html = "";
+    for (var k = 0; k < dv.mau.length; k++) {
+      html += '<option value="' + k + '">' + dv.mau[k].ten + "</option>";
+    }
+    if (dv.tuNhap) html += '<option value="tuy">Đồ thị của bạn (tự nhập)...</option>';
+    $("chon-mau").innerHTML = html;
+    capNhatTuNhap();
+  }
+
+  // ---------------------------------------------------------------
+  // Đồ thị tự nhập (chỉ các trang đồ thị khai dauVao.tuNhap). Nội dung được nhớ trong
+  // localStorage để dùng chung cho mọi trang đồ thị.
+  //   dauVao.tuNhap = { truong: [ ["bd", "Bắt đầu"], ... ], coHuong: false }
+  // ---------------------------------------------------------------
+  var KHOA_NHO = "algoviet-do-thi-tu-nhap";
+
+  function docNho() {
+    try { return JSON.parse(localStorage.getItem(KHOA_NHO)) || {}; } catch (e) { return {}; }
+  }
+  function ghiNho() {
+    var o = docNho();
+    o.canh = $("nhap-canh").value;
+    try { localStorage.setItem(KHOA_NHO, JSON.stringify(o)); } catch (e) { /* bỏ qua */ }
+  }
+
+  function capNhatTuNhap() {
+    var dv = layDauVao();
+    var bat = !!(dv && dv.tuNhap) && $("chon-mau").value === "tuy";
+    $("khung-tu-nhap").hidden = !bat;
+    if (!bat) return;
+    if ($("nhap-canh").value === "") $("nhap-canh").value = docNho().canh || "A B 4\nA C 2\nB C 1\nB D 5\nC D 8\nC E 10\nD E 2";
+    $("co-huong").checked = !!dv.tuNhap.coHuong;
+    var h = "";
+    for (var k = 0; k < dv.tuNhap.truong.length; k++) {
+      var t = dv.tuNhap.truong[k];
+      h += '<label class="tu-nhap-truong">' + t[1] + ' <input class="o-nhap" id="tn-' + t[0] + '" type="text" size="5" autocomplete="off"></label>';
+    }
+    $("truong-tu-nhap").innerHTML = h;
+  }
+
+  function docTuNhap(dv) {
+    var chu = $("nhap-canh").value, kq = AV.doThi.tuNhap(chu, $("co-huong").checked);
+    if (kq.loi) return { loi: kq.loi };
+    ghiNho();
+    var du = { g: "TUY" }, truong = dv.tuNhap.truong;
+    for (var k = 0; k < truong.length; k++) {
+      var ma = truong[k][0], giaTri = $("tn-" + ma).value.trim();
+      if (giaTri === "") {
+        // để trống: đỉnh đầu tiên cho điểm bắt đầu/nguồn, đỉnh cuối cho đích t; "dich" của Dijkstra để trống = mọi đỉnh
+        if (ma === "dich") continue;
+        giaTri = (ma === "t") ? kq.dinh[kq.dinh.length - 1] : kq.dinh[0];
+      }
+      if (kq.dinh.indexOf(giaTri) < 0) return { loi: 'Đỉnh "' + giaTri + '" không có trong đồ thị. Các đỉnh: ' + kq.dinh.join(", ") + "." };
+      du[ma] = giaTri;
+    }
+    return { so: du };
+  }
+
   function docDuLieu() {
+    var dv = layDauVao();
+    if (dv && $("chon-mau").value === "tuy") return docTuNhap(dv);
+    if (dv) return { so: dv.mau[Number($("chon-mau").value)].du };
     var chu = $("du-lieu").value.trim();
     if (!chu) return { loi: "Hãy nhập dãy số, ví dụ: " + TT.viDu.join(" ") };
 
@@ -119,6 +198,7 @@
       cacNut[k].setAttribute("aria-pressed", laNutNay);
     }
     cachDangChon = this.dataset.cach;
+    capNhatDauVao();
     chay();
   }
   var nutCach = document.querySelectorAll("#chon-cach button");
@@ -137,8 +217,13 @@
 
   $("nut-mau").onclick = function () {
     $("du-lieu").value = TT.viDu.join(" ");
+    $("chon-mau").value = 0;
     chay();
   };
+  $("chon-mau").onchange = function () { capNhatTuNhap(); chay(); };
+  $("nhap-canh").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.ctrlKey) chay();
+  });
 
   $("nut-ngau-nhien").onclick = function () {
     var n = 5 + Math.floor(Math.random() * 4);           // 5 đến 8 số
@@ -236,6 +321,7 @@
   // Khi mở trang: điền ví dụ mẫu và chạy luôn
   // ---------------------------------------------------------------
   $("du-lieu").value = TT.viDu.join(" ");
+  capNhatDauVao();
   chay();
   AV.luyenTap.khoiTao(TT);
 })();

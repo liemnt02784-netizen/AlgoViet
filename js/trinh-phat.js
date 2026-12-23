@@ -153,7 +153,8 @@
       var q = TrinhPhat.buoc[vtBuoc].cauHoi;
       var hop = $("cau-hoi");
       hop.hidden = false;
-      hop.querySelector(".tieu-de").textContent = "❓ " + q.tieuDe;
+      hop.querySelector(".tieu-de").textContent = " " + q.tieuDe;
+    hop.querySelector(".tieu-de").insertAdjacentHTML("afterbegin", AlgoViet.icon("hoi"));
 
       var phanHoi = hop.querySelector(".phan-hoi");
       phanHoi.textContent = "";

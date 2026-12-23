@@ -11,7 +11,7 @@
   //   tieuDe   : tiêu đề của thẻ giải thích
   //   noiDung  : nội dung giải thích
   var CAC_BUOC = [
-    { chon: null, tieuDe: "Chào bạn đến với AlgoViet 👋",
+    { chon: null, tieuDe: "Chào bạn đến với AlgoViet",
       noiDung: "Mình sẽ chỉ nhanh cách dùng trang này trong khoảng 1 phút. Bấm Tiếp để bắt đầu, hoặc Bỏ qua nếu bạn đã biết." },
     { chon: "#chon-cach", tieuDe: "1. Chọn cách làm",
       noiDung: "Một bài toán có thể có nhiều cách giải. Bấm để đổi cách, rồi so sánh số phép tính của từng cách." },

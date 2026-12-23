@@ -1,0 +1,250 @@
+/* =====================================================================
+   Trợ lý AI AlgoViet - giao diện khung chat (đi kèm js/ai-chat/*.js)
+   Dùng lại biến màu trong giao-dien.css (--xanh, --xanh-dam, --vien...)
+   1. Nút mở + đám mây chào   2. Mascot      3. Khung      4. Thanh đầu
+   5. Tin nhắn + code         6. Màn hình chào             7. Ô soạn
+   8. Phóng to + điện thoại
+   ===================================================================== */
+
+/* ---------- 1. Nút mở + đám mây chào ---------- */
+#ai-chat-nut-mo {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 18px 5px 5px; border: none; border-radius: 999px;
+  background: var(--xanh-dam); color: #fff;
+  font-family: var(--font); font-size: 14px; font-weight: 600;
+  box-shadow: 0 10px 28px rgba(13, 59, 102, .30), 0 2px 6px rgba(13, 59, 102, .18);
+  cursor: pointer; transition: transform .18s ease, background .18s ease;
+}
+#ai-chat-nut-mo:hover { transform: translateY(-2px); background: var(--xanh); }
+#ai-chat-nut-mo .mascot-svg { width: 40px; height: 40px; padding: 4px; background: #fff; border-radius: 50%; }
+#ai-chat-nut-mo.dang-mo { background: var(--xanh); }
+
+#ai-chat-goi-y {
+  position: fixed; right: 20px; bottom: 82px; z-index: 59;
+  max-width: 230px; padding: 11px 34px 11px 14px;
+  background: #fff; color: var(--chu); border: 1px solid var(--vien); border-radius: 14px;
+  font-family: var(--font); font-size: 13px; line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(13, 59, 102, .14); cursor: pointer;
+  animation: ai-chat-hien-len .35s ease .8s both;
+}
+#ai-chat-goi-y[hidden] { display: none; }
+#ai-chat-goi-y b { color: var(--xanh-dam); }
+#ai-chat-goi-y::after {
+  content: ""; position: absolute; bottom: -6px; right: 34px; width: 11px; height: 11px; background: #fff;
+  border-right: 1px solid var(--vien); border-bottom: 1px solid var(--vien); transform: rotate(45deg);
+}
+#ai-chat-goi-y-dong {
+  position: absolute; top: 7px; right: 7px; display: grid; place-items: center;
+  width: 20px; height: 20px; border: none; border-radius: 6px; background: none; color: var(--chu-phu); cursor: pointer;
+}
+#ai-chat-goi-y-dong:hover { background: var(--nen-phu); }
+
+/* ---------- 2. Mascot: chớp mắt + con ngươi theo chuột ---------- */
+.mascot-svg { display: block; overflow: visible; }
+.mascot-con-nguoi { transition: transform .08s linear; }
+.mascot-mat { transform-box: fill-box; transform-origin: center; animation: mascot-chop-mat 5s infinite; }
+@keyframes mascot-chop-mat {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(.1); }
+}
+
+/* ---------- 3. Khung ---------- */
+#ai-chat-khung {
+  position: fixed; right: 20px; bottom: 82px; z-index: 60;
+  width: 400px; height: 600px; max-width: calc(100vw - 32px); max-height: calc(100vh - 110px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; color: var(--chu); border: 1px solid var(--vien); border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(13, 59, 102, .20), 0 4px 14px rgba(13, 59, 102, .08);
+  font-family: var(--font);
+  transform-origin: bottom right; animation: ai-chat-mo .22s cubic-bezier(.2, .8, .2, 1);
+}
+#ai-chat-khung[hidden] { display: none; }
+@keyframes ai-chat-mo { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes ai-chat-hien-len { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 4. Thanh đầu ---------- */
+.ai-chat-dau {
+  display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 16px;
+  border-bottom: 1px solid #EDF2F8;
+}
+.ai-chat-dau-hinh { flex: none; width: 36px; height: 36px; }
+.ai-chat-dau-hinh .mascot-svg { width: 100%; height: 100%; }
+.ai-chat-dau-chu { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.ai-chat-dau-chu b { font-size: 15px; color: var(--xanh-dam); }
+.ai-chat-dau-chu span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--chu-phu); }
+.ai-chat-cham-xanh {
+  flex: none; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--tt-xong); box-shadow: 0 0 0 3px rgba(22, 163, 74, .15);
+}
+.ai-chat-nut-icon {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+  border: none; border-radius: 9px; background: none; color: var(--chu-phu); cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.ai-chat-nut-icon:hover { background: var(--nen-phu); color: var(--xanh-dam); }
+
+/* ---------- 5. Tin nhắn ---------- */
+#ai-chat-noi-dung {
+  flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 20px;
+  padding: 20px 18px 10px;
+}
+#ai-chat-noi-dung::-webkit-scrollbar { width: 6px; }
+#ai-chat-noi-dung::-webkit-scrollbar-thumb { background: #D3DEEA; border-radius: 999px; }
+
+.ai-chat-tn { display: flex; gap: 10px; animation: ai-chat-hien-len .25s ease; }
+.ai-chat-tn-noi-dung { min-width: 0; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+
+/* Tin của AI: không có bong bóng, chữ nằm thẳng trên nền trắng cho dễ đọc */
+.ai-chat-tn-hinh { flex: none; width: 28px; height: 28px; }
+.ai-chat-tn-hinh .mascot-svg { width: 100%; height: 100%; }
+.ai-chat-tn-ai .ai-chat-tn-noi-dung { flex: 1; padding-top: 2px; }
+
+/* Tin của người dùng: bong bóng xanh nhạt bên phải */
+.ai-chat-tn-nguoi { justify-content: flex-end; }
+.ai-chat-tn-nguoi .ai-chat-tn-noi-dung {
+  max-width: 85%; padding: 9px 14px; border-radius: 18px 18px 4px 18px;
+  background: var(--xanh-nhat); color: var(--xanh-dam);
+}
+
+.ai-chat-tn-noi-dung strong { color: var(--xanh-dam); }
+.ai-chat-tieu-de-nho { display: inline-block; margin-top: 4px; font-size: 14.5px; }
+.ai-chat-dong-liet-ke { display: inline-block; position: relative; padding-left: 16px; }
+.ai-chat-dong-liet-ke::before {
+  content: ""; position: absolute; left: 4px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--xanh);
+}
+
+.ai-chat-tn-noi-dung code {
+  font-family: var(--font-code); font-size: 12.5px; padding: 1px 5px; border-radius: 5px;
+  background: var(--nen-phu); border: 1px solid #E3EBF4; color: var(--xanh-dam);
+}
+.ai-chat-code { margin: 10px 0; border-radius: 12px; overflow: hidden; background: #0F1E2E; }
+.ai-chat-code-dau {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 6px 5px 12px; background: #172A3F; color: #93A9C0;
+  font-family: var(--font-code); font-size: 11.5px;
+}
+.ai-chat-nut-chep {
+  display: flex; align-items: center; gap: 5px; padding: 4px 8px; border: none; border-radius: 6px;
+  background: none; color: inherit; font-family: var(--font); font-size: 11.5px; cursor: pointer;
+}
+.ai-chat-nut-chep:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.ai-chat-tn-noi-dung code { font-variant-ligatures: none; } /* để "j--", ">=" hiện đúng như gõ trong Dev-C++ */
+.ai-chat-code pre { margin: 0; padding: 12px 14px; overflow-x: auto; color: #E3F0FB; font-family: var(--font-code); font-size: 12.5px; line-height: 1.6; }
+.ai-chat-code pre code { padding: 0; border: none; background: none; color: inherit; }
+
+.ai-chat-loi {
+  padding: 9px 12px !important; border: 1px solid #FECACA; border-radius: 12px;
+  background: #FEF2F2; color: #991B1B;
+}
+.ai-chat-loi code { background: #fff; border-color: #FECACA; color: #991B1B; }
+
+/* 3 chấm nhảy khi đang chờ */
+.ai-chat-dang-go { display: flex; gap: 5px; align-items: center; height: 26px; }
+.ai-chat-dang-go span {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--xanh);
+  animation: ai-chat-nhay 1.2s infinite ease-in-out;
+}
+.ai-chat-dang-go span:nth-child(2) { animation-delay: .15s; }
+.ai-chat-dang-go span:nth-child(3) { animation-delay: .3s; }
+@keyframes ai-chat-nhay {
+  0%, 60%, 100% { opacity: .25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+/* ---------- 6. Màn hình chào ---------- */
+.ai-chat-chao { margin: auto 0; padding: 6px 4px; text-align: center; animation: ai-chat-hien-len .3s ease; }
+.ai-chat-chao-hinh { width: 76px; height: 76px; margin: 0 auto 14px; animation: ai-chat-lo-lung 3.2s ease-in-out infinite; }
+.ai-chat-chao-hinh .mascot-svg { width: 100%; height: 100%; }
+@keyframes ai-chat-lo-lung { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.ai-chat-chao h3 { margin: 0 0 6px; font-size: 17px; color: var(--xanh-dam); }
+.ai-chat-chao p { max-width: 300px; margin: 0 auto 20px; font-size: 13px; line-height: 1.55; color: var(--chu-phu); }
+.ai-chat-ds-chip { display: flex; flex-direction: column; gap: 8px; }
+.ai-chat-chip {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+  border: 1px solid var(--vien); border-radius: 12px; background: #fff; color: var(--chu);
+  font-family: var(--font); font-size: 13px; font-weight: 500; text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.ai-chat-chip:hover { border-color: var(--xanh); background: var(--nen-phu); color: var(--xanh-dam); }
+.ai-chat-chip-icon {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px;
+  background: var(--xanh-nhat); color: var(--xanh);
+}
+
+/* ---------- 7. Ô soạn ---------- */
+.ai-chat-chan { padding: 8px 14px 10px; }
+#ai-chat-boi-canh {
+  display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%;
+  margin-bottom: 8px; padding: 4px 10px; border: 1px solid #E3EBF4; border-radius: 999px;
+  background: var(--nen-phu); color: var(--chu-phu); font-size: 11.5px;
+}
+#ai-chat-boi-canh[hidden] { display: none; }
+#ai-chat-boi-canh svg { flex: none; color: var(--xanh); }
+#ai-chat-boi-canh span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#ai-chat-boi-canh b { color: var(--xanh-dam); font-weight: 600; }
+#ai-chat-boi-canh em { font-style: normal; }
+
+.ai-chat-o-soan {
+  display: flex; align-items: flex-end; gap: 8px; padding: 7px 7px 7px 14px;
+  border: 1px solid var(--vien); border-radius: 16px; background: #fff;
+  box-shadow: 0 1px 3px rgba(13, 59, 102, .05);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ai-chat-o-soan:focus-within { border-color: var(--xanh); box-shadow: 0 0 0 4px var(--xanh-nhat); }
+#ai-chat-input {
+  flex: 1; min-height: 34px; max-height: 140px; padding: 7px 0; border: none; outline: none; resize: none;
+  background: none; color: var(--chu); font-family: var(--font); font-size: 14px; line-height: 1.45;
+}
+#ai-chat-nut-gui {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  border: none; border-radius: 10px; background: var(--xanh); color: #fff; cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+#ai-chat-nut-gui:hover:not(:disabled) { background: var(--xanh-dam); }
+#ai-chat-nut-gui:active:not(:disabled) { transform: scale(.92); }
+#ai-chat-nut-gui:disabled { background: #C9D8E8; cursor: default; }
+.ai-chat-ghi-chu { margin: 7px 0 0; text-align: center; font-size: 11px; color: #9CA3AF; }
+.ai-chat-ghi-chu kbd {
+  padding: 0 4px; border: 1px solid #E5E7EB; border-radius: 4px; background: #F9FAFB;
+  font-family: var(--font); font-size: 10.5px;
+}
+
+/* ---------- 8. Phóng to + điện thoại ---------- */
+#ai-chat-khung.phong-to {
+  top: 24px; bottom: 24px; left: 50%; right: auto;
+  width: min(860px, calc(100vw - 48px)); height: auto; max-width: none; max-height: none;
+  transform: translateX(-50%); animation: none;
+  box-shadow: 0 0 0 100vmax rgba(13, 27, 42, .35), 0 24px 64px rgba(13, 59, 102, .25);
+}
+#ai-chat-khung.phong-to #ai-chat-noi-dung { padding: 28px 10%; }
+#ai-chat-khung.phong-to .ai-chat-chan { padding: 8px 10% 14px; }
+#ai-chat-khung.phong-to .ai-chat-tn-noi-dung { font-size: 15px; }
+#ai-chat-khung.phong-to .ai-chat-ds-chip { display: grid; grid-template-columns: 1fr 1fr; max-width: 560px; margin: 0 auto; }
+
+@media (max-width: 520px) {
+  #ai-chat-khung, #ai-chat-khung.phong-to {
+    top: auto; left: 8px; right: 8px; bottom: 76px; width: auto; height: calc(100vh - 96px);
+    max-width: none; transform: none;
+  }
+  #ai-chat-nut-mo span { display: none; }
+  #ai-chat-nut-mo { padding: 5px; }
+}
+
+/* Icon mascot nhỏ trên các nút "AI ..." ngoài khung chat (hoc.html) */
+.icon-ai {
+  display: inline-block; width: 20px; height: 20px; margin-right: 7px;
+  vertical-align: -5px; flex: none;
+}
+.icon-ai .mascot-svg { width: 100%; height: 100%; }
+
+/* ---------- 9. Đổi cách trả lời + câu bấm nhanh + chế độ ngoại tuyến ---------- */
+.ai-chat-che-do { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 8px; border: 2px solid #111827; border-radius: 10px; overflow: hidden; }
+.ai-chat-che-do button { padding: 7px 6px; border: none; background: #fff; color: #111827; font: 600 12.5px var(--font); cursor: pointer; }
+.ai-chat-che-do button + button { border-left: 2px solid #111827; }
+.ai-chat-che-do button.dang-chon { background: var(--xanh); color: #fff; }
+.ai-chat-che-do button:focus-visible { outline: 3px solid #90C2F5; outline-offset: -3px; }
+.ai-chat-cau-tiep { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.ai-chat-cau-tiep .ai-chat-chip { width: auto; padding: 6px 11px; font-size: 12.5px; border-radius: 999px; }
+.ai-chat-ngoai-tuyen { padding: 10px 12px !important; border: 2px dashed #94A3B8; border-radius: 10px; background: #F8FAFC; }
+.ai-chat-che-do[hidden] { display: none; }
