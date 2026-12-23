@@ -582,7 +582,6 @@ mark, .huy-hieu { background: var(--xanh-nhat); }
   .thanh-tren:has(.nut-menu) .dieu-huong a:not(.tab-tro-choi) { display: none; }  /* trang học: đã có nút Thuật toán */
 }
 @media (max-width: 480px) {
-  .dieu-huong a:first-child { display: none; }                      /* logo đã là link về trang chủ */
   .thanh-tren:has(.nut-menu) .tab-tro-choi span { display: none; }  /* trang học: chỉ còn icon */
 }
 @media (max-width: 480px) {
@@ -634,5 +633,5 @@ mark, .huy-hieu { background: var(--xanh-nhat); }
   .trang-chu .mo-dau h1 { font-size: 22px; }
   .trang-chu .o-tim { flex: none; }
   .trang-chu .noi-dung-chu { padding: 14px 16px 40px; }
-  .loc-nhom { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .loc-nhom { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 }
