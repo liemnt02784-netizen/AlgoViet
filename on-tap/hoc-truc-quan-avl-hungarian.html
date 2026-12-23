@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học trực quan trước khi làm trắc nghiệm</title>
+<meta name="claude:search" content="Trang học trực quan các thuật toán ôn thi: cây AVL (chèn và xoay LL, RR, LR, RL), cây đỏ đen (đổi màu và xoay), khái niệm đồ thị, luồng cực đại Ford-Fulkerson, Hungarian, DFS, BFS, Prim, Kruskal, Dijkstra, Floyd-Warshall và thuật toán tham lam. Người học bấm Tiếp hoặc Lùi để xem từng bước trên hình đồ thị, cây hoặc ma trận, kèm stack, queue và bảng giống slide. Nền trắng, chữ xanh dương.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#fff;--fg:#1a2433;--dim:#5a6678;--line:#dbe3ee;--xanh:#1565C0;--xanh-nhat:#eaf2fc;--do:#c0392b;--do-nhat:#fdecea;--la:#1b7f45;--la-nhat:#e6f5ec;--vang:#d4a017;--vang-nhat:#fff6d6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'Be Vietnam Pro',Arial,sans-serif;overflow-x:clip}
+header{border-bottom:1px solid var(--line);padding:14px 16px}
+header .trong{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;line-height:1.1;color:var(--xanh)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;border:1.5px solid var(--line);background:#fff;color:var(--fg);border-radius:10px;padding:9px 16px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--xanh);border-color:var(--xanh);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.thanh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.thanh .nhan{font-size:14px;color:var(--dim);margin-right:2px}
+.chip{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;min-height:40px}
+.chip:hover,.chip:focus-visible{border-color:var(--xanh);outline:none}
+.chip.dang{background:var(--xanh-nhat);border-color:var(--xanh);color:var(--xanh);font-weight:600}
+input[type=text],textarea{font:15px/1.4 'JetBrains Mono',Consolas,monospace;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--fg);background:#fff}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--xanh);outline-offset:1px}
+button.chinh{font:inherit;font-weight:600;background:var(--xanh);color:#fff;border:none;border-radius:9px;padding:9px 16px;cursor:pointer;min-height:42px}
+button.phu{font:inherit;font-weight:600;background:#fff;color:var(--xanh);border:1.5px solid var(--xanh);border-radius:9px;padding:8px 14px;cursor:pointer;min-height:42px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.luoi{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.luoi{grid-template-columns:minmax(0,1fr)}}
+.the{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.khung-ve{width:100%;height:auto;display:block;min-height:240px}
+.dk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dk .so{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:auto}
+.buoc-ten{font-size:13px;font-weight:600;color:var(--xanh);background:var(--xanh-nhat);display:inline-block;border-radius:999px;padding:3px 11px;margin-bottom:8px}
+.mo-ta{font-size:16px;line-height:1.6;margin:0}
+.mo-ta b{color:var(--xanh)}
+.mo-ta .do{color:var(--do);font-weight:600}
+pre.code{font:13px/1.6 'JetBrains Mono',Consolas,monospace;background:#f6f8fb;border-radius:10px;padding:10px 0;margin:12px 0 0;overflow-x:auto}
+pre.code span{display:block;padding:0 12px;white-space:pre}
+pre.code span.sang{background:var(--vang-nhat);box-shadow:inset 3px 0 0 var(--vang)}
+.chu-giai{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--dim);margin-top:10px}
+.chu-giai i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid}
+.ghi-nho{margin-top:14px;font-size:14.5px;line-height:1.6}
+.ghi-nho table{border-collapse:collapse;width:100%;font-size:14px}
+.ghi-nho td,.ghi-nho th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ghi-nho th{background:var(--xanh-nhat)}
+/* SVG */
+.ve .canh{stroke:#9db7d6;stroke-width:2.2}
+.ve .nut{fill:#fff;stroke:var(--xanh);stroke-width:2.2}
+.ve .nut.moi{fill:var(--vang-nhat);stroke:var(--vang);stroke-width:3}
+.ve .nut.lech{fill:var(--do-nhat);stroke:var(--do);stroke-width:3}
+.ve .nut.duong{stroke:var(--vang);stroke-width:3}
+.ve .ten{font:600 15px 'Be Vietnam Pro',Arial,sans-serif;text-anchor:middle;fill:var(--fg)}
+.ve .bf{font:600 11.5px Arial,sans-serif;fill:var(--dim)}
+.ve .bf.lech{fill:var(--do)}
+.ve .vai{font:700 13px Arial,sans-serif;text-anchor:middle}
+/* Bảng Hungarian */
+.bang-wrap{overflow-x:auto}
+table.mt{border-collapse:separate;border-spacing:0;margin:4px auto;font-variant-numeric:tabular-nums}
+table.mt td,table.mt th{width:54px;height:44px;text-align:center;font-size:17px;border-bottom:1px solid var(--line)}
+table.mt th{font-size:14px;color:var(--dim);font-weight:600}
+table.mt td.o{position:relative}
+table.mt td.phu1{background:#e3eefb}
+table.mt td.phu2{background:#c6dbf6;font-weight:700}
+table.mt td.khong{color:var(--xanh);font-weight:700}
+table.mt td.tru{color:var(--do);font-weight:700}
+table.mt td.cong{color:var(--la);font-weight:700}
+table.mt td.chon span{display:inline-flex;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--do);align-items:center;justify-content:center}
+table.mt td.le{color:var(--do);font-size:14px;font-weight:600;width:auto;padding:0 8px}
+table.mt th.gach,table.mt td.gach-h{color:var(--xanh)}
+.ma-tran-nhap{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:6px}
+.ma-tran-nhap textarea{width:220px;height:96px}
+.loi{color:var(--do);font-size:14px}
+.gioi-thieu{background:var(--xanh-nhat);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15.5px;line-height:1.6}
+.tieu{font-size:13px;font-weight:600;color:var(--dim);margin:12px 0 6px}
+.cot-ds{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:inline-flex;flex-direction:column;border:2px solid var(--xanh);border-top:none;border-radius:0 0 8px 8px;padding:4px;gap:4px;min-width:56px}
+.stack span,.queue span,.hop span{display:flex;align-items:center;justify-content:center;min-width:40px;height:34px;padding:0 8px;border-radius:7px;background:var(--vang-nhat);border:1.5px solid var(--vang);font-weight:700}
+.stack span.dinh-st,.queue span.dinh-st{background:#e67e22;border-color:#e67e22;color:#fff}
+.queue{display:flex;flex-wrap:wrap;gap:4px;border:2px solid var(--xanh);border-left:none;border-right:none;padding:4px 0}
+.hop{display:flex;flex-wrap:wrap;gap:4px}
+.hop span{background:var(--xanh);border-color:var(--xanh);color:#fff}
+table.bang-nho{border-collapse:collapse;width:100%;font-size:14px}
+table.bang-nho td,table.bang-nho th{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+table.bang-nho th{background:var(--xanh-nhat)}
+table.bang-nho tr:last-child td{background:#fffbea}
+.ds-canh{display:flex;flex-wrap:wrap;gap:4px}
+.ds-canh span{font:600 13px 'JetBrains Mono',Consolas,monospace;border:1.5px solid var(--line);border-radius:6px;padding:3px 6px}
+.ds-canh span.lay{background:var(--xanh);border-color:var(--xanh);color:#fff}
+.ds-canh span.bo{color:var(--do);border-color:var(--do);text-decoration:line-through}
+.ds-canh span.dang-xet{outline:3px solid #e67e22;outline-offset:1px}
+table.mt.nho td,table.mt.nho th{width:46px;height:38px;font-size:16px}
+table.mt td.cap-nhat{background:#ffe680;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="trong">
+  <h1>Học trực quan</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="avl" aria-selected="true">Cây AVL</button>
+    <button role="tab" data-tab="doden" aria-selected="false">Cây đỏ đen</button>
+    <button role="tab" data-tab="hungarian" aria-selected="false">Hungarian</button>
+    <button role="tab" data-tab="khainiem" aria-selected="false">Đồ thị: khái niệm</button>
+    <button role="tab" data-tab="dfs" aria-selected="false">DFS</button>
+    <button role="tab" data-tab="bfs" aria-selected="false">BFS</button>
+    <button role="tab" data-tab="prim" aria-selected="false">MST: Prim</button>
+    <button role="tab" data-tab="kruskal" aria-selected="false">MST: Kruskal</button>
+    <button role="tab" data-tab="dijkstra" aria-selected="false">Dijkstra</button>
+    <button role="tab" data-tab="floyd" aria-selected="false">Floyd</button>
+    <button role="tab" data-tab="luong" aria-selected="false">Luồng cực đại</button>
+    <button role="tab" data-tab="thamlam" aria-selected="false">Tham lam</button>
+  </div>
+</div></header>
+
+<main>
+<!-- ======================= AVL ======================= -->
+<section id="phan-avl">
+  <div class="thanh">
+    <span class="nhan">Ví dụ:</span>
+    <button class="chip" data-day="30,20,10">LL: 30 20 10</button>
+    <button class="chip" data-day="10,20,30">RR: 10 20 30</button>
+    <button class="chip" data-day="30,10,20">LR: 30 10 20</button>
+    <button class="chip" data-day="10,30,20">RL: 10 30 20</button>
+    <button class="chip" data-day="40,20,60,10,30,25">40 20 60 10 30 25</button>
+    <button class="chip" data-day="1,2,3,4,5,6,7">1 → 7</button>
+    <button class="chip" data-day="15,10,20,5,12,3">15 10 20 5 12 3</button>
+  </div>
+  <div class="thanh">
+    <span class="nhan">Tự nhập dãy chèn:</span>
+    <input type="text" id="o-day" value="40,20,60,10,30,25" aria-label="Dãy số chèn vào cây AVL" style="width:240px">
+    <button class="chinh" id="nut-chay-avl">Chạy</button>
+    <span class="loi" id="loi-avl"></span>
+  </div>
+  <div class="luoi">
+    <div class="the">
+      <svg class="khung-ve ve" id="ve-avl" viewBox="0 0 600 330" role="img" aria-label="Cây AVL"></svg>
+      <div class="chu-giai">
+        <span><i style="border-color:#d4a017;background:#fff6d6"></i>nút vừa chèn</span>
+        <span><i style="border-color:#c0392b;background:#fdecea"></i>nút mất cân bằng (|bf| = 2)</span>
+        <span>số nhỏ cạnh nút = bf = cao trái − cao phải</span>
+        <span><b style="color:#c0392b">r</b> gốc lệch · <b style="color:#1565C0">p</b> con của r · <b style="color:#1b7f45">x</b> cháu</span>
+      </div>
+      <div class="dk">
+        <button class="phu" id="avl-dau">⏮ Đầu</button>
+        <button class="phu" id="avl-lui">◀ Lùi</button>
+        <button class="chinh" id="avl-tiep">Tiếp ▶</button>
+        <span class="so" id="avl-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="avl-ten"></span>
+      <p class="mo-ta" id="avl-mota"></p>
+      <pre class="code" id="avl-code"></pre>
+    </div>
+  </div>
+  <div class="the ghi-nho">
+    <b>Mẹo nhận dạng 4 trường hợp</b> (nhìn đường đi từ nút lệch r xuống nút vừa chèn, 2 bước đầu):
+    <table>
+      <tr><th>Đường đi</th><th>Tên</th><th>Cách xoay</th><th>Ai lên làm gốc</th></tr>
+      <tr><td>trái → trái (thẳng)</td><td>LL</td><td>1 lần: xoay PHẢI tại r</td><td>p (con trái)</td></tr>
+      <tr><td>phải → phải (thẳng)</td><td>RR</td><td>1 lần: xoay TRÁI tại r</td><td>p (con phải)</td></tr>
+      <tr><td>trái → phải (gấp khúc)</td><td>LR</td><td>2 lần: xoay trái tại p, rồi xoay phải tại r</td><td>x (cháu)</td></tr>
+      <tr><td>phải → trái (gấp khúc)</td><td>RL</td><td>2 lần: xoay phải tại p, rồi xoay trái tại r</td><td>x (cháu)</td></tr>
+    </table>
+    Đường thẳng thì xoay 1 lần, đường gấp khúc thì xoay 2 lần (lần đầu \"kéo thẳng\" nó ra).
+  </div>
+</section>
+
+<!-- ======================= HUNGARIAN ======================= -->
+<section id="phan-hung" hidden>
+  <div class="thanh">
+    <span class="nhan">Ví dụ:</span>
+    <button class="chip" data-mt="slide">Slide (Alex, Ben, Jean, Davinia)</button>
+    <button class="chip" data-mt="9 2 7;6 4 3;5 8 1">3×3: 9 2 7 / 6 4 3 / 5 8 1</button>
+    <button class="chip" data-mt="10 19 8;10 18 7;13 16 9">3×3: 10 19 8 / …</button>
+    <button class="chip" data-mt="3 8 5;6 4 7;2 5 9">3×3: 3 8 5 / …</button>
+  </div>
+  <div class="thanh ma-tran-nhap">
+    <span class="nhan">Tự nhập ma trận (mỗi hàng 1 dòng):</span>
+    <textarea id="o-mt" aria-label="Ma trận chi phí">80 40 50 46
+40 70 20 25
+30 10 20 30
+35 20 25 30</textarea>
+    <button class="chinh" id="nut-chay-hung">Chạy</button>
+    <span class="loi" id="loi-hung"></span>
+  </div>
+  <div class="luoi">
+    <div class="the">
+      <div class="bang-wrap" id="bang-hung"></div>
+      <div class="chu-giai">
+        <span><i style="border-color:#c6dbf6;background:#e3eefb"></i>ô bị gạch 1 lần</span>
+        <span><i style="border-color:#9cbfec;background:#c6dbf6"></i>ô bị gạch 2 lần (giao)</span>
+        <span><b style="color:#c0392b">đỏ</b> = vừa trừ · <b style="color:#1b7f45">xanh lá</b> = vừa cộng</span>
+      </div>
+      <div class="dk">
+        <button class="phu" id="hung-dau">⏮ Đầu</button>
+        <button class="phu" id="hung-lui">◀ Lùi</button>
+        <button class="chinh" id="hung-tiep">Tiếp ▶</button>
+        <span class="so" id="hung-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="hung-ten"></span>
+      <p class="mo-ta" id="hung-mota"></p>
+    </div>
+  </div>
+  <div class="the ghi-nho">
+    <b>Tóm tắt 6 bước</b> (theo slide):
+    <table>
+      <tr><th>Bước</th><th>Làm gì</th></tr>
+      <tr><td>1</td><td>Mỗi hàng trừ đi số nhỏ nhất của hàng đó</td></tr>
+      <tr><td>2</td><td>Mỗi cột trừ đi số nhỏ nhất của cột đó</td></tr>
+      <tr><td>3</td><td>Gạch hết số 0 bằng ÍT đường nhất. Số đường = n → sang bước 6; &lt; n → bước 4</td></tr>
+      <tr><td>4</td><td>min = số nhỏ nhất CHƯA bị gạch. Chưa gạch: −min. Gạch 2 lần: +min. Gạch 1 lần: giữ nguyên</td></tr>
+      <tr><td>5</td><td>Quay lại bước 3</td></tr>
+      <tr><td>6</td><td>Chọn số 0: hàng nào chỉ có 1 số 0 chọn trước, gạch hàng và cột của nó. Cộng chi phí ở ma trận GỐC</td></tr>
+    </table>
+  </div>
+</section>
+<!-- ======================= ĐỒ THỊ ======================= -->
+<section id="phan-dothi" hidden>
+  <div class="gioi-thieu" id="dt-gioi-thieu"></div>
+  <div class="thanh"><span class="nhan">Đồ thị:</span><span id="dt-vi-du" style="display:contents"></span></div>
+  <div class="luoi">
+    <div class="the">
+      <div id="dt-ve"></div>
+      <div class="chu-giai">
+        <span><i style="border-color:#e67e22;background:#e67e22"></i>đang xử lý / đỉnh trung gian k</span>
+        <span><i style="border-color:#d4a017;background:#fff6d6"></i>đang chờ (trong stack/queue)</span>
+        <span><i style="border-color:#1565C0;background:#1565C0"></i>đã xong / đã vào cây</span>
+        <span><b style="color:#1565C0">━</b> cạnh đã chọn · <b style="color:#e67e22">━</b> đang xét · <b style="color:#c0392b">╍</b> bị bỏ</span>
+      </div>
+      <div class="dk">
+        <button class="phu" id="dt-dau">⏮ Đầu</button>
+        <button class="phu" id="dt-lui">◀ Lùi</button>
+        <button class="chinh" id="dt-tiep">Tiếp ▶</button>
+        <span class="so" id="dt-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="dt-ten"></span>
+      <p class="mo-ta" id="dt-mota"></p>
+      <div id="dt-bang"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= THAM LAM ======================= -->
+<section id="phan-thamlam" hidden>
+  <div class="gioi-thieu"><b>Thuật toán tham lam (greedy)</b>: mỗi bước chọn cái <b>tốt nhất ngay lúc đó</b>, chọn rồi <b>không quay lại</b>. Chạy nhanh, nhưng <b>không phải lúc nào cũng ra đáp án tốt nhất</b>. Prim, Kruskal, Dijkstra cũng là tham lam và luôn đúng (Dijkstra cần trọng số không âm).</div>
+  <div class="thanh"><span class="nhan">Bài:</span><span id="tl-vi-du" style="display:contents"></span></div>
+  <div class="luoi">
+    <div class="the">
+      <div id="tl-ve"></div>
+      <div class="dk">
+        <button class="phu" id="tl-dau">⏮ Đầu</button>
+        <button class="phu" id="tl-lui">◀ Lùi</button>
+        <button class="chinh" id="tl-tiep">Tiếp ▶</button>
+        <span class="so" id="tl-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="tl-ten"></span>
+      <p class="mo-ta" id="tl-mota"></p>
+    </div>
+  </div>
+</section>
+<!-- ======================= CÂY ĐỎ ĐEN ======================= -->
+<section id="phan-doden" hidden>
+  <div class="gioi-thieu"><b>Cây đỏ đen</b> cũng là cây BST tự cân bằng, giống AVL nhưng dùng <b>màu</b> thay cho hệ số bf. 5 luật:
+  <br>1. Mỗi nút màu đỏ hoặc đen. &nbsp; 2. Gốc màu <b>đen</b>. &nbsp; 3. Lá NULL (NIL) coi là đen.
+  <br>4. Nút đỏ thì <b>2 con phải đen</b> (không có 2 đỏ liền nhau). &nbsp; 5. Mọi đường từ một nút xuống NULL có <b>số nút đen bằng nhau</b>.
+  <br>Nhờ vậy đường dài nhất không quá 2 lần đường ngắn nhất, cao tối đa 2·log₂(n+1), tìm / chèn / xóa đều O(log n).</div>
+  <div class="thanh">
+    <span class="nhan">Ví dụ:</span>
+    <button class="chip" data-day="10,20,30">10 20 30</button>
+    <button class="chip" data-day="30,10,20">30 10 20</button>
+    <button class="chip" data-day="10,5,20,15">Chú đỏ: 10 5 20 15</button>
+    <button class="chip" data-day="1,2,3,4,5,6,7">1 → 7</button>
+    <button class="chip" data-day="40,20,60,10,30,25">40 20 60 10 30 25</button>
+  </div>
+  <div class="thanh">
+    <span class="nhan">Tự nhập dãy chèn:</span>
+    <input type="text" id="o-rb" value="10,20,30" aria-label="Dãy số chèn vào cây đỏ đen" style="width:240px">
+    <button class="chinh" id="nut-chay-rb">Chạy</button>
+    <span class="loi" id="loi-rb"></span>
+  </div>
+  <div class="luoi">
+    <div class="the">
+      <svg class="khung-ve ve" id="ve-rb" viewBox="0 0 600 330" role="img" aria-label="Cây đỏ đen"></svg>
+      <div class="chu-giai">
+        <span><i style="border-color:#c0392b;background:#c0392b"></i>nút đỏ</span>
+        <span><i style="border-color:#1a2433;background:#1a2433"></i>nút đen</span>
+        <span>N = nút đang xét · P = cha · G = ông · U = chú (anh em của cha)</span>
+      </div>
+      <div class="dk">
+        <button class="phu" id="rb-dau">⏮ Đầu</button>
+        <button class="phu" id="rb-lui">◀ Lùi</button>
+        <button class="chinh" id="rb-tiep">Tiếp ▶</button>
+        <span class="so" id="rb-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="rb-ten"></span>
+      <p class="mo-ta" id="rb-mota"></p>
+    </div>
+  </div>
+  <div class="the ghi-nho">
+    <b>Chèn: nút mới luôn tô ĐỎ, rồi nhìn cha và chú</b>
+    <table>
+      <tr><th>Tình huống</th><th>Làm gì</th></tr>
+      <tr><td>Nút mới là gốc</td><td>Tô đen</td></tr>
+      <tr><td>Cha đen</td><td>Không làm gì</td></tr>
+      <tr><td>Cha đỏ, <b>chú đỏ</b></td><td><b>Đổi màu</b>: cha, chú → đen; ông → đỏ. Xét tiếp từ ông</td></tr>
+      <tr><td>Cha đỏ, chú đen, <b>thẳng</b></td><td><b>Xoay 1 lần</b> tại ông, rồi cha → đen, ông → đỏ</td></tr>
+      <tr><td>Cha đỏ, chú đen, <b>gấp khúc</b></td><td>Xoay tại cha cho thẳng, rồi làm như dòng trên</td></tr>
+    </table>
+    Nhớ: <b>chú đỏ thì đổi màu, chú đen thì xoay</b>.<br>
+    So với AVL: AVL cân bằng chặt hơn nên tìm nhanh hơn; cây đỏ đen xoay ít hơn khi chèn/xóa (dùng trong std::map của C++).
+  </div>
+</section>
+
+<!-- ======================= KHÁI NIỆM ĐỒ THỊ ======================= -->
+<section id="phan-khainiem" hidden>
+  <div class="thanh"><span class="nhan">Khái niệm:</span><span id="kn-muc" style="display:contents"></span></div>
+  <div class="luoi">
+    <div class="the">
+      <div id="kn-ve"></div>
+      <div class="dk">
+        <button class="phu" id="kn-dau">⏮ Đầu</button>
+        <button class="phu" id="kn-lui">◀ Lùi</button>
+        <button class="chinh" id="kn-tiep">Tiếp ▶</button>
+        <span class="so" id="kn-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="kn-ten"></span>
+      <p class="mo-ta" id="kn-mota"></p>
+      <div id="kn-them"></div>
+    </div>
+  </div>
+</section>
+<!-- ======================= LUỒNG CỰC ĐẠI ======================= -->
+<section id="phan-luong" hidden>
+  <div class="gioi-thieu"><b>Luồng cực đại</b>: bơm được <b>nhiều nhất bao nhiêu</b> từ nguồn <b>s</b> đến đích <b>t</b>, biết mỗi cạnh có sức chứa c. Hai luật: luồng trên cạnh <b>không vượt sức chứa</b>, và ở đỉnh giữa thì <b>vào = ra</b>.
+  <br><b>Ford-Fulkerson</b>: bắt đầu luồng 0. Lặp lại: tìm 1 đường từ s đến t còn "chỗ trống" (bằng BFS), bơm thêm bằng <b>cạnh nghẽn nhất</b> trên đường đó, cho tới khi hết đường.</div>
+  <div class="thanh"><span class="nhan">Đồ thị:</span><span id="lu-vi-du" style="display:contents"></span></div>
+  <div class="luoi">
+    <div class="the">
+      <div id="lu-ve"></div>
+      <div class="chu-giai">
+        <span><b style="color:#1a2433">━</b> số trên cạnh = <b>rGraph</b> (chỗ còn trống)</span>
+        <span><b style="color:#9aa8bd">╍</b> cạnh ngược (có thể hoàn lại luồng)</span>
+        <span><b style="color:#e67e22">━</b> đường tăng luồng</span>
+      </div>
+      <div class="dk">
+        <button class="phu" id="lu-dau">⏮ Đầu</button>
+        <button class="phu" id="lu-lui">◀ Lùi</button>
+        <button class="chinh" id="lu-tiep">Tiếp ▶</button>
+        <span class="so" id="lu-so"></span>
+      </div>
+    </div>
+    <div class="the">
+      <span class="buoc-ten" id="lu-ten"></span>
+      <p class="mo-ta" id="lu-mota"></p>
+      <div id="lu-bang"></div>
+    </div>
+  </div>
+  <div class="the ghi-nho">
+    <b>3 thứ cần nhớ</b>
+    <table>
+      <tr><th>Khái niệm</th><th>Ý nghĩa</th></tr>
+      <tr><td>rGraph[u][v]</td><td>Chỗ <b>còn trống</b> trên cạnh u → v. Ban đầu bằng sức chứa</td></tr>
+      <tr><td>path_flow</td><td>Lượng bơm thêm = <b>cạnh nhỏ nhất</b> trên đường (cạnh nghẽn, như nút cổ chai)</td></tr>
+      <tr><td>Cạnh ngược</td><td>Bơm f qua u → v thì <b>rGraph[u][v] −= f</b> và <b>rGraph[v][u] += f</b>. Cạnh ngược cho phép <b>rút bớt</b> luồng đã bơm nếu sau này thấy đường khác tốt hơn</td></tr>
+    </table>
+    <b>Độ phức tạp:</b> chọn đường tùy ý O(E·|f*|). Dùng BFS (<b>Edmonds-Karp</b>) thì O(V·E²). Làm bằng ma trận kề thì O(V³·E).
+    <br><b>Định lý max-flow min-cut:</b> luồng cực đại = sức chứa của <b>lát cắt nhỏ nhất</b> (chia đỉnh thành S chứa s và T chứa t, cộng sức chứa các cạnh đi từ S sang T). Bước cuối của mỗi bài có minh họa.
+  </div>
+</section>
+</main>
+
+<script>
+{
+// =====================================================================
+// PHẦN 1: CÂY AVL
+// =====================================================================
+function taoNut(x) { return {k: x, l: null, r: null, h: 1}; }
+function cao(n) { return n ? n.h : 0; }
+function capNhat(n) { n.h = 1 + Math.max(cao(n.l), cao(n.r)); }
+function bf(n) { return cao(n.l) - cao(n.r); }
+function sao(n) { if (!n) return null; var m = taoNut(n.k); m.h = n.h; m.l = sao(n.l); m.r = sao(n.r); return m; }
+function xoayPhai(r) { var p = r.l; r.l = p.r; p.r = r; capNhat(r); capNhat(p); return p; }
+function xoayTrai(r) { var p = r.r; r.r = p.l; p.l = r; capNhat(r); capNhat(p); return p; }
+
+var CODE_PHAI = ["NODE* RotateRight(NODE*& r) {", "    NODE* p = r->left;", "    r->left  = p->right;", "    p->right = r;", "    UpdateHeight(r);", "    UpdateHeight(p);", "    return p;", "}"];
+var CODE_TRAI = ["NODE* RotateLeft(NODE*& r) {", "    NODE* p = r->right;", "    r->right = p->left;", "    p->left  = r;", "    UpdateHeight(r);", "    UpdateHeight(p);", "    return p;", "}"];
+var CODE_LR = ["NODE* RotateLeftRight(NODE*& r) {", "    r->left = RotateLeft(r->left);", "    return RotateRight(r);", "}"];
+var CODE_RL = ["NODE* RotateRightLeft(NODE*& r) {", "    r->right = RotateRight(r->right);", "    return RotateLeft(r);", "}"];
+var CODE_CHEN = ["NODE* Insert(NODE* r, int x) {", "    if (r == NULL) return new node x;", "    if (x < r->data) r->left  = Insert(r->left, x);", "    else             r->right = Insert(r->right, x);", "    UpdateHeight(r);", "    int bf = h(r->left) - h(r->right);", "    if (bf >  1 && x < r->left->data)  return RotateRight(r);      // LL", "    if (bf < -1 && x > r->right->data) return RotateLeft(r);       // RR", "    if (bf >  1)                       return RotateLeftRight(r);  // LR", "    if (bf < -1)                       return RotateRightLeft(r);  // RL", "    return r;", "}"];
+
+var buocAVL = [], viTriAVL = 0;
+
+// Tạo danh sách bước khi chèn lần lượt các số trong dãy
+function taoBuocAVL(day) {
+  var goc = null, ds = [];
+  function chup(ten, moTa, code, sang, them) {
+    var b = {cay: sao(goc), ten: ten, moTa: moTa, code: code || [], sang: sang || [], moi: null, vai: {}, hienBf: true};
+    for (var k in them) b[k] = them[k];
+    ds.push(b);
+  }
+  chup("Bắt đầu", "Cây rỗng. Bấm <b>Tiếp</b> để chèn lần lượt: " + day.join(", ") + ".", [], [], {hienBf: false});
+  for (var t = 0; t < day.length; t++) {
+    var x = day[t];
+    // 1) Chèn như BST, ghi lại đường đi
+    var duong = [], cha = null, n = goc, moTaDuong = [];
+    while (n) {
+      duong.push(n);
+      if (x === n.k) break;
+      moTaDuong.push(x + (x < n.k ? " &lt; " : " &gt; ") + n.k + " → đi " + (x < n.k ? "trái" : "phải"));
+      cha = n; n = x < n.k ? n.l : n.r;
+    }
+    if (n) { chup("Chèn " + x, "Số " + x + " đã có trong cây, bỏ qua.", CODE_CHEN, [0]); continue; }
+    var moi = taoNut(x);
+    if (!cha) goc = moi; else if (x < cha.k) cha.l = moi; else cha.r = moi;
+    for (var i = duong.length - 1; i >= 0; i--) capNhat(duong[i]);
+    chup("Chèn " + x, (moTaDuong.length ? moTaDuong.join("; ") + ". " : "Cây đang rỗng. ") +
+      "Đặt <b>" + x + "</b> vào vị trí trống (giống BST). Sau đó đi ngược lên, cập nhật chiều cao và tính bf từng nút.",
+      CODE_CHEN, [1, 2, 3, 4, 5], {moi: x});
+    // 2) Tìm nút mất cân bằng thấp nhất trên đường đi
+    var r = null, viTriR = -1;
+    for (var i = duong.length - 1; i >= 0; i--) { var b = bf(duong[i]); if (b > 1 || b < -1) { r = duong[i]; viTriR = i; break; } }
+    if (!r) {
+      chup("Kiểm tra " + x, "Mọi nút đều có bf thuộc {−1, 0, +1} → cây <b>vẫn cân bằng</b>, không cần xoay.", CODE_CHEN, [10], {moi: x});
+      continue;
+    }
+    var chaR = viTriR > 0 ? duong[viTriR - 1] : null;
+    var b = bf(r), loai, p, xx;
+    if (b > 1) { p = r.l; loai = x < p.k ? "LL" : "LR"; xx = x < p.k ? p.l : p.r; }
+    else { p = r.r; loai = x > p.k ? "RR" : "RL"; xx = x > p.k ? p.r : p.l; }
+    var vai = {}; vai[r.k] = "r"; vai[p.k] = "p"; if (xx) vai[xx.k] = "x";
+    var giaiThich = {
+      LL: "Đi từ r xuống nút mới: <b>trái → trái</b> (đường thẳng) → trường hợp <b>LL</b> → xoay PHẢI 1 lần tại r.",
+      RR: "Đi từ r xuống nút mới: <b>phải → phải</b> (đường thẳng) → trường hợp <b>RR</b> → xoay TRÁI 1 lần tại r.",
+      LR: "Đi từ r xuống nút mới: <b>trái → phải</b> (gấp khúc) → trường hợp <b>LR</b> → xoay 2 lần: trái tại p, rồi phải tại r.",
+      RL: "Đi từ r xuống nút mới: <b>phải → trái</b> (gấp khúc) → trường hợp <b>RL</b> → xoay 2 lần: phải tại p, rồi trái tại r."
+    };
+    var dongCase = {LL: 6, RR: 7, LR: 8, RL: 9};
+    chup("Phát hiện lệch", "Nút <span class=\"do\">" + r.k + "</span> có bf = " + (b > 0 ? "+" + b : b) + " → <span class=\"do\">mất cân bằng</span>" +
+      (b > 0 ? " (bên trái cao hơn 2)" : " (bên phải cao hơn 2)") + ". Đặt tên: r = " + r.k + ", p = " + p.k + (xx ? ", x = " + xx.k : "") + ". " + giaiThich[loai],
+      CODE_CHEN, [dongCase[loai]], {moi: x, vai: vai});
+    // 3) Xoay, mỗi lần xoay là 1 bước
+    function gan(nutMoi) { if (!chaR) goc = nutMoi; else if (chaR.l === r) chaR.l = nutMoi; else chaR.r = nutMoi; }
+    if (loai === "LL") {
+      var conPhaiP = p.r ? p.r.k : null;
+      gan(xoayPhai(r));
+      chup("Xoay phải tại " + r.k, "p = " + p.k + " lên làm gốc mới; r = " + r.k + " xuống làm con PHẢI của p" +
+        (conPhaiP !== null ? "; cây con phải cũ của p (" + conPhaiP + ") chuyển sang làm con TRÁI của r" : "") + ". Cây cân bằng lại.",
+        CODE_PHAI, [1, 2, 3, 6], {moi: x, vai: vai});
+    } else if (loai === "RR") {
+      var conTraiP = p.l ? p.l.k : null;
+      gan(xoayTrai(r));
+      chup("Xoay trái tại " + r.k, "p = " + p.k + " lên làm gốc mới; r = " + r.k + " xuống làm con TRÁI của p" +
+        (conTraiP !== null ? "; cây con trái cũ của p (" + conTraiP + ") chuyển sang làm con PHẢI của r" : "") + ". Cây cân bằng lại.",
+        CODE_TRAI, [1, 2, 3, 6], {moi: x, vai: vai});
+    } else if (loai === "LR") {
+      r.l = xoayTrai(p);
+      chup("Lần 1: xoay trái tại " + p.k, "Xoay trái tại p = " + p.k + ": x = " + xx.k + " lên thay p. Giờ đường đi từ r thành <b>trái → trái</b> (thẳng), giống LL.",
+        CODE_LR, [1], {moi: x, vai: vai});
+      gan(xoayPhai(r));
+      chup("Lần 2: xoay phải tại " + r.k, "Xoay phải tại r = " + r.k + ": x = " + xx.k + " lên làm gốc, p = " + p.k + " bên trái, r = " + r.k + " bên phải. Cây cân bằng lại.",
+        CODE_LR, [2], {moi: x, vai: vai});
+    } else {
+      r.r = xoayPhai(p);
+      chup("Lần 1: xoay phải tại " + p.k, "Xoay phải tại p = " + p.k + ": x = " + xx.k + " lên thay p. Giờ đường đi từ r thành <b>phải → phải</b> (thẳng), giống RR.",
+        CODE_RL, [1], {moi: x, vai: vai});
+      gan(xoayTrai(r));
+      chup("Lần 2: xoay trái tại " + r.k, "Xoay trái tại r = " + r.k + ": x = " + xx.k + " lên làm gốc, r = " + r.k + " bên trái, p = " + p.k + " bên phải. Cây cân bằng lại.",
+        CODE_RL, [2], {moi: x, vai: vai});
+    }
+  }
+  var cuoi = ds[ds.length - 1];
+  ds.push({cay: sao(goc), ten: "Kết quả", moTa: "Chèn xong. Tiền thứ tự (gốc – trái – phải): <b>" + tienThuTu(goc).join(" ") + "</b>. Chiều cao cây: " + cao(goc) + ".", code: [], sang: [], moi: null, vai: {}, hienBf: true});
+  return ds;
+}
+function tienThuTu(n) { return n ? [n.k].concat(tienThuTu(n.l), tienThuTu(n.r)) : []; }
+
+// Bố cục: x theo trung thứ tự, y theo độ sâu
+function boCuc(goc) {
+  var vt = {}, stt = 0, sau = 0, canh = [];
+  function duyet(n, d) {
+    if (!n) return;
+    duyet(n.l, d + 1);
+    vt[n.k] = {x: stt++, y: d}; sau = Math.max(sau, d);
+    duyet(n.r, d + 1);
+    if (n.l) canh.push([n.k, n.l.k]);
+    if (n.r) canh.push([n.k, n.r.k]);
+  }
+  duyet(goc, 0);
+  // đổi sang toạ độ pixel trong khung 600 x 330
+  var W = 600, R = 20, rong = Math.max(stt - 1, 1), buocX = Math.min(70, (W - 80) / rong), buocY = Math.min(70, 270 / Math.max(sau, 1));
+  var le = (W - buocX * (stt - 1)) / 2;
+  for (var k in vt) { vt[k].px = le + vt[k].x * buocX; vt[k].py = 35 + vt[k].y * buocY; }
+  return {vt: vt, canh: canh};
+}
+function bfMap(goc) { var m = {}; (function d(n) { if (!n) return; m[n.k] = bf(n); d(n.l); d(n.r); })(goc); return m; }
+
+var bocCucCu = null, hoatHinh = 0;
+function veAVL(buoc, cu) {
+  var moi = boCuc(buoc.cay), bfs = bfMap(buoc.cay), svg = document.getElementById("ve-avl");
+  var batDau = performance.now(), thoiGian = (cu && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? 650 : 0;
+  var maHH = ++hoatHinh;
+  function khung(t) {
+    if (maHH !== hoatHinh) return;
+    var a = thoiGian ? Math.min(1, (t - batDau) / thoiGian) : 1;
+    a = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
+    function P(k) {
+      var B = moi.vt[k];
+      if (!cu || !cu.vt[k]) return [B.px, B.py];
+      var A = cu.vt[k];
+      return [A.px + (B.px - A.px) * a, A.py + (B.py - A.py) * a];
+    }
+    var s = "";
+    for (var i = 0; i < moi.canh.length; i++) {
+      var p1 = P(moi.canh[i][0]), p2 = P(moi.canh[i][1]);
+      s += '<line class="canh" x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '"/>';
+    }
+    for (var k in moi.vt) {
+      var q = P(k), b = bfs[k], lech = b > 1 || b < -1, so = Number(k);
+      var lop = lech ? "nut lech" : (so === buoc.moi ? "nut moi" : "nut");
+      s += '<circle class="' + lop + '" cx="' + q[0] + '" cy="' + q[1] + '" r="20"/>';
+      s += '<text class="ten" x="' + q[0] + '" y="' + (q[1] + 5) + '">' + k + '</text>';
+      if (buoc.hienBf) s += '<text class="bf' + (lech ? " lech" : "") + '" x="' + (q[0] + 21) + '" y="' + (q[1] - 15) + '">' + (b > 0 ? "+" + b : b) + '</text>';
+      var v = buoc.vai[so];
+      if (v) s += '<text class="vai" fill="' + (v === "r" ? "#c0392b" : v === "p" ? "#1565C0" : "#1b7f45") + '" x="' + (q[0] - 25) + '" y="' + (q[1] - 14) + '">' + v + '</text>';
+    }
+    svg.innerHTML = s;
+    if (a < 1) requestAnimationFrame(khung);
+  }
+  requestAnimationFrame(khung);
+  return moi;
+}
+
+function hienBuocAVL(coHoatHinh) {
+  var b = buocAVL[viTriAVL];
+  bocCucCu = veAVL(b, coHoatHinh ? bocCucCu : null);
+  document.getElementById("avl-ten").textContent = b.ten;
+  document.getElementById("avl-mota").innerHTML = b.moTa;
+  var code = document.getElementById("avl-code");
+  code.hidden = b.code.length === 0;
+  code.innerHTML = "";
+  for (var i = 0; i < b.code.length; i++) {
+    var sp = document.createElement("span");
+    sp.textContent = b.code[i];
+    if (b.sang.indexOf(i) >= 0) sp.className = "sang";
+    code.appendChild(sp);
+  }
+  document.getElementById("avl-so").textContent = "Bước " + (viTriAVL + 1) + "/" + buocAVL.length;
+  document.getElementById("avl-lui").disabled = viTriAVL === 0;
+  document.getElementById("avl-dau").disabled = viTriAVL === 0;
+  document.getElementById("avl-tiep").disabled = viTriAVL === buocAVL.length - 1;
+}
+
+function chayAVL(chuoi) {
+  var phan = chuoi.split(/[\s,;]+/), day = [];
+  for (var i = 0; i < phan.length; i++) {
+    if (phan[i] === "") continue;
+    var so = Number(phan[i]);
+    if (!isFinite(so) || Math.floor(so) !== so) { document.getElementById("loi-avl").textContent = "Chỉ nhập số nguyên, cách nhau bởi dấu phẩy."; return; }
+    day.push(so);
+  }
+  if (day.length === 0 || day.length > 15) { document.getElementById("loi-avl").textContent = "Nhập từ 1 đến 15 số."; return; }
+  document.getElementById("loi-avl").textContent = "";
+  document.getElementById("o-day").value = day.join(",");
+  var chips = document.querySelectorAll("#phan-avl .chip");
+  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("dang", chips[i].getAttribute("data-day") === day.join(","));
+  buocAVL = taoBuocAVL(day); viTriAVL = 0; bocCucCu = null;
+  hienBuocAVL(false);
+}
+
+// =====================================================================
+// PHẦN 2: HUNGARIAN
+// =====================================================================
+var TEN_SLIDE = ["Alex", "Ben", "Jean", "Davinia"];
+var buocHung = [], viTriHung = 0, tenHang = null;
+
+// Ghép cặp lớn nhất trên các ô 0 (thuật toán Kuhn), trả về cot[i] = cột ghép với hàng i (-1 nếu không)
+function ghepCap(M) {
+  var n = M.length, hangCuaCot = [], cotCuaHang = [];
+  for (var j = 0; j < n; j++) hangCuaCot[j] = -1;
+  for (var i = 0; i < n; i++) cotCuaHang[i] = -1;
+  function thu(i, daXet) {
+    for (var j = 0; j < n; j++) {
+      if (M[i][j] !== 0 || daXet[j]) continue;
+      daXet[j] = true;
+      if (hangCuaCot[j] < 0 || thu(hangCuaCot[j], daXet)) { hangCuaCot[j] = i; cotCuaHang[i] = j; return true; }
+    }
+    return false;
+  }
+  // ưu tiên hàng ít số 0 trước (giống "chọn dòng chỉ có 1 số 0 trước")
+  var thuTu = [];
+  for (var i = 0; i < n; i++) thuTu.push(i);
+  thuTu.sort(function (a, b) { return demKhong(M[a]) - demKhong(M[b]) || a - b; });
+  for (var t = 0; t < n; t++) thu(thuTu[t], []);
+  return cotCuaHang;
+}
+function demKhong(h) { var d = 0; for (var j = 0; j < h.length; j++) if (h[j] === 0) d++; return d; }
+
+// Gạch ít đường nhất (định lý König): từ ghép cặp lớn nhất, đánh dấu rồi lấy
+// các hàng KHÔNG đánh dấu + các cột CÓ đánh dấu.
+function gachIt(M) {
+  var n = M.length, ghep = ghepCap(M), dhHang = [], dhCot = [], doi = true;
+  for (var i = 0; i < n; i++) { dhHang[i] = ghep[i] < 0; dhCot[i] = false; }
+  while (doi) {
+    doi = false;
+    for (var i = 0; i < n; i++) if (dhHang[i]) for (var j = 0; j < n; j++) if (M[i][j] === 0 && !dhCot[j]) { dhCot[j] = true; doi = true; }
+    for (var j = 0; j < n; j++) if (dhCot[j]) for (var i = 0; i < n; i++) if (ghep[i] === j && !dhHang[i]) { dhHang[i] = true; doi = true; }
+  }
+  var hang = [], cot = [];
+  for (var i = 0; i < n; i++) { hang[i] = !dhHang[i]; cot[i] = dhCot[i]; }
+  return {hang: hang, cot: cot};
+}
+function saoMT(M) { var R = []; for (var i = 0; i < M.length; i++) R.push(M[i].slice()); return R; }
+function tenH(i) { return tenHang ? tenHang[i] : "P" + (i + 1); }
+
+function taoBuocHung(goc) {
+  var n = goc.length, M = saoMT(goc), ds = [];
+  function chup(ten, moTa, them) {
+    var b = {M: saoMT(M), ten: ten, moTa: moTa, hang: null, cot: null, leHang: null, leCot: null, mau: null, chon: null};
+    for (var k in them) b[k] = them[k];
+    ds.push(b);
+  }
+  chup("Ma trận chi phí", "Hàng = người, cột = việc. Cần giao mỗi người đúng 1 việc, tổng chi phí nhỏ nhất. Bấm <b>Tiếp</b>.");
+  // Bước 1
+  var minH = [];
+  for (var i = 0; i < n; i++) minH[i] = Math.min.apply(null, M[i]);
+  chup("Bước 1: tìm min mỗi hàng", "Số nhỏ nhất của từng hàng ghi bên phải (màu đỏ). Hàng nào cũng sẽ trừ đi số đó.", {leHang: minH.map(function (v) { return "−" + v; })});
+  var mau = [];
+  for (var i = 0; i < n; i++) { mau[i] = []; for (var j = 0; j < n; j++) { M[i][j] -= minH[i]; mau[i][j] = minH[i] ? "tru" : ""; } }
+  chup("Bước 1: trừ hàng", "Mỗi hàng đã trừ min của nó → mỗi hàng có ít nhất 1 số 0. (Ví dụ hàng " + tenH(0) + ": trừ " + minH[0] + ".)", {mau: mau, leHang: minH.map(function (v) { return "−" + v; })});
+  // Bước 2
+  var minC = [];
+  for (var j = 0; j < n; j++) { minC[j] = M[0][j]; for (var i = 1; i < n; i++) minC[j] = Math.min(minC[j], M[i][j]); }
+  var cotTru = [];
+  for (var j = 0; j < n; j++) if (minC[j] > 0) cotTru.push("cột " + (j + 1) + " (−" + minC[j] + ")");
+  chup("Bước 2: tìm min mỗi cột", "Số nhỏ nhất của từng cột ghi bên dưới. " + (cotTru.length ? "Cột đã có số 0 thì min = 0, giữ nguyên." : "Cột nào cũng đã có số 0 → không trừ gì."), {leCot: minC.map(function (v) { return v ? "−" + v : "0"; })});
+  mau = [];
+  for (var i = 0; i < n; i++) { mau[i] = []; for (var j = 0; j < n; j++) { M[i][j] -= minC[j]; mau[i][j] = minC[j] ? "tru" : ""; } }
+  chup("Bước 2: trừ cột", cotTru.length ? "Đã trừ: " + cotTru.join(", ") + ". Giờ hàng nào, cột nào cũng có số 0." : "Không có cột nào cần trừ.", {mau: mau, leCot: minC.map(function (v) { return v ? "−" + v : "0"; })});
+  // Bước 3, 4 lặp
+  for (var vong = 0; vong < 20; vong++) {
+    var g = gachIt(M), so = 0, ds1 = [];
+    for (var i = 0; i < n; i++) if (g.hang[i]) { so++; ds1.push("hàng " + tenH(i)); }
+    for (var j = 0; j < n; j++) if (g.cot[j]) { so++; ds1.push("cột " + (j + 1)); }
+    if (so >= n) {
+      chup("Bước 3: gạch số 0", "Gạch hết số 0 bằng " + so + " đường (" + ds1.join(", ") + "). Số đường = " + so + " = số việc → <b>DỪNG</b>, sang bước chọn.", {hang: g.hang, cot: g.cot});
+      break;
+    }
+    chup("Bước 3: gạch số 0", "Cần ít nhất " + so + " đường để gạch hết số 0: " + ds1.join(", ") + ". " + so + " &lt; " + n + " việc → <span class=\"do\">chưa đủ</span>, làm bước 4.", {hang: g.hang, cot: g.cot});
+    var mn = Infinity;
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (!g.hang[i] && !g.cot[j]) mn = Math.min(mn, M[i][j]);
+    chup("Bước 4: tìm min chưa gạch", "Số nhỏ nhất trong các ô CHƯA bị gạch (ô trắng) là <b>min = " + mn + "</b>.", {hang: g.hang, cot: g.cot});
+    mau = [];
+    for (var i = 0; i < n; i++) {
+      mau[i] = [];
+      for (var j = 0; j < n; j++) {
+        var lan = (g.hang[i] ? 1 : 0) + (g.cot[j] ? 1 : 0);
+        if (lan === 0) { M[i][j] -= mn; mau[i][j] = "tru"; }
+        else if (lan === 2) { M[i][j] += mn; mau[i][j] = "cong"; }
+        else mau[i][j] = "";
+      }
+    }
+    chup("Bước 4: cập nhật", "Ô chưa gạch <span class=\"do\">−" + mn + "</span> (đỏ). Ô gạch 2 lần (giao 2 đường) <b style=\"color:#1b7f45\">+" + mn + "</b> (xanh lá). Ô gạch 1 lần giữ nguyên. Quay lại bước 3.", {mau: mau, hang: g.hang, cot: g.cot});
+  }
+  // Bước chọn
+  var ghep = ghepCap(M), tong = 0, phan = [], chi = [];
+  for (var i = 0; i < n; i++) { tong += goc[i][ghep[i]]; phan.push(tenH(i) + " → việc " + (ghep[i] + 1)); chi.push(goc[i][ghep[i]]); }
+  chup("Bước 6: chọn số 0", "Hàng chỉ có 1 số 0 thì chọn trước, gạch hàng và cột của nó, rồi làm tiếp với phần còn lại. Kết quả: " + phan.join(", ") + ".", {chon: ghep});
+  var M2 = M; M = saoMT(goc);
+  chup("Kết quả", "Lấy chi phí ở ma trận GỐC tại các ô đã chọn: " + chi.join(" + ") + " = <b>" + tong + "</b>. Đây là tổng chi phí nhỏ nhất.", {chon: ghep});
+  M = M2;
+  return ds;
+}
+
+function veHung() {
+  var b = buocHung[viTriHung], n = b.M.length;
+  var s = '<table class="mt"><tr><th></th>';
+  for (var j = 0; j < n; j++) s += '<th class="' + (b.cot && b.cot[j] ? "gach" : "") + '">' + (j + 1) + (b.cot && b.cot[j] ? " ✕" : "") + '</th>';
+  s += (b.leHang ? '<th></th>' : '') + '</tr>';
+  for (var i = 0; i < n; i++) {
+    s += '<tr><th style="text-align:left;padding-right:8px" class="' + (b.hang && b.hang[i] ? "gach" : "") + '">' + tenH(i) + (b.hang && b.hang[i] ? " ✕" : "") + '</th>';
+    for (var j = 0; j < n; j++) {
+      var lan = (b.hang && b.hang[i] ? 1 : 0) + (b.cot && b.cot[j] ? 1 : 0), lop = "o";
+      if (lan === 1) lop += " phu1"; else if (lan === 2) lop += " phu2";
+      if (b.mau && b.mau[i][j]) lop += " " + b.mau[i][j];
+      else if (b.M[i][j] === 0 && !b.chon) lop += " khong";
+      var chon = b.chon && b.chon[i] === j;
+      if (chon) lop += " chon";
+      s += '<td class="' + lop + '">' + (chon ? '<span>' + b.M[i][j] + '</span>' : b.M[i][j]) + '</td>';
+    }
+    if (b.leHang) s += '<td class="le">' + b.leHang[i] + '</td>';
+    s += '</tr>';
+  }
+  if (b.leCot) {
+    s += '<tr><th></th>';
+    for (var j = 0; j < n; j++) s += '<td class="le" style="text-align:center">' + b.leCot[j] + '</td>';
+    s += '</tr>';
+  }
+  document.getElementById("bang-hung").innerHTML = s + '</table>';
+  document.getElementById("hung-ten").textContent = b.ten;
+  document.getElementById("hung-mota").innerHTML = b.moTa;
+  document.getElementById("hung-so").textContent = "Bước " + (viTriHung + 1) + "/" + buocHung.length;
+  document.getElementById("hung-lui").disabled = viTriHung === 0;
+  document.getElementById("hung-dau").disabled = viTriHung === 0;
+  document.getElementById("hung-tiep").disabled = viTriHung === buocHung.length - 1;
+}
+
+function chayHung(chuoi, ten) {
+  var dong = chuoi.trim().split(/\n|;/), M = [];
+  for (var i = 0; i < dong.length; i++) {
+    if (dong[i].trim() === "") continue;
+    var h = dong[i].trim().split(/[\s,]+/).map(Number);
+    for (var j = 0; j < h.length; j++) if (!isFinite(h[j]) || h[j] < 0) { document.getElementById("loi-hung").textContent = "Chỉ nhập số không âm."; return; }
+    M.push(h);
+  }
+  var n = M.length;
+  if (n < 2 || n > 6) { document.getElementById("loi-hung").textContent = "Ma trận vuông từ 2×2 đến 6×6."; return; }
+  for (var i = 0; i < n; i++) if (M[i].length !== n) { document.getElementById("loi-hung").textContent = "Ma trận phải vuông: " + n + " hàng thì mỗi hàng " + n + " số."; return; }
+  document.getElementById("loi-hung").textContent = "";
+  var txt = "";
+  for (var i = 0; i < n; i++) txt += M[i].join(" ") + (i < n - 1 ? "\n" : "");
+  document.getElementById("o-mt").value = txt;
+  tenHang = ten || null;
+  buocHung = taoBuocHung(M); viTriHung = 0;
+  veHung();
+}
+
+// =====================================================================
+// PHẦN 3: ĐỒ THỊ (DFS, BFS, Prim, Kruskal, Dijkstra, Floyd)
+// =====================================================================
+// Toạ độ đỉnh theo bố cục hình trong slide.
+var DO_THI = {
+  W9:  {dinh:{A:[0,0],B:[2,0],C:[4,0],D:[1,1],E:[3,1],F:[0,2],G:[2,2],H:[4,2]},
+        canh:[["A","B",1],["A","D",5],["A","F",2],["B","E",2],["C","E",4],["C","H",1],["D","E",3],["D","G",2],["E","G",2],["F","G",4],["G","H",5]]},
+  K36: {dinh:{A:[0,0],B:[2,0],C:[4,0],D:[1,1],E:[3,1],F:[0,2],G:[2,2],H:[4,2]},
+        canh:[["A","B",2],["B","C",5],["A","F",3],["B","G",3],["B","E",4],["C","E",2],["C","H",4],["D","E",2],["D","F",4],["D","G",2],["E","H",3],["F","G",1],["G","H",1]]},
+  D7:  {dinh:{A:[1.5,0],B:[3.5,0],C:[0,1],D:[2.3,1],E:[5,1],F:[1.5,2],G:[3.5,2]},
+        canh:[["A","B",2],["A","C",4],["A","D",7],["A","F",5],["B","D",6],["B","E",3],["B","G",8],["C","F",6],["D","F",1],["D","G",6],["E","G",7],["F","G",6]]},
+  P23: {dinh:{a:[0,1],b:[1,0],c:[2.5,0],d:[4,0],e:[5,1],f:[4,2],g:[2.5,2],h:[1,2],i:[1.8,1]},
+        canh:[["a","b",4],["a","h",8],["b","c",8],["b","h",11],["c","d",7],["c","i",2],["c","f",4],["d","e",9],["d","f",14],["e","f",10],["f","g",2],["g","h",1],["g","i",6],["h","i",7]]},
+  G5:  {dinh:{1:[0,0],2:[1.5,0],3:[3,0],4:[0,1.3],5:[1.5,1.3],6:[3,1.3]},
+        canh:[[1,2],[1,4],[1,5],[2,3],[2,5],[3,5],[3,6],[4,5]]},
+  G14: {dinh:{1:[1,0],2:[3,0],3:[0,1],4:[2,1],5:[4,1],6:[1,2],7:[3,2]},
+        canh:[[1,2],[1,4],[2,5],[2,7],[3,4],[3,6],[3,7],[4,5],[5,6],[5,7]]},
+  G7:  {dinh:{1:[0,0],2:[1.5,0],3:[3,0],7:[0.5,1],8:[2,1],9:[4,1],6:[0,2],5:[1.5,2],4:[3,2]},
+        canh:[[1,2],[1,8],[2,3],[2,8],[3,8],[3,4],[4,7],[4,9],[5,7],[5,6],[7,8]]},
+  G13: {dinh:{0:[0,0.6],1:[1.1,0],9:[0.6,1.2],2:[2,1.1],3:[0,2.1],4:[1.3,2.1],6:[2.8,0],7:[4.3,0.4],10:[3.6,0.9],5:[3,1.7],8:[4.1,1.9]},
+        canh:[[0,1],[0,3],[0,9],[1,2],[1,9],[2,3],[2,4],[2,5],[2,6],[2,9],[3,4],[3,9],[5,6],[5,8],[5,10],[6,7],[6,10],[7,8],[7,10]]},
+  TU:  {coHuong:true, dinh:{t:[0,0.7],u:[1.3,0],v:[2.8,0.7],s:[0.5,2],x:[2.3,2]},
+        canh:[["t","u"],["u","v"],["u","s"],["s","t"],["s","v"],["x","v"]]},
+  FW:  {dinh:{A:[0,0],B:[2,0],C:[0,1.6],D:[2,1.6]},
+        canh:[["A","B",2],["A","C",5],["B","C",1],["B","D",4],["C","D",2]]},
+  FD:  {coHuong:true, dinh:{1:[0,0],2:[2.4,0],3:[2.4,1.8],4:[0,1.8]},
+        canh:[[1,2,3],[1,4,7],[2,1,8],[2,3,2],[3,1,5],[3,4,1],[4,1,2]]}
+};
+
+var VI_DU = {
+  dfs: [{ten:"Slide trang 5 – từ 1", g:"G5", bd:"1"}, {ten:"Bài tập trang 7 – từ 2", g:"G7", bd:"2"}, {ten:"Trang 6 – từ 0", g:"G13", bd:"0"}, {ten:"Trang 14 – từ 4", g:"G14", bd:"4"}, {ten:"Có hướng – từ t", g:"TU", bd:"t"}],
+  bfs: [{ten:"Slide trang 12 – từ 1", g:"G5", bd:"1"}, {ten:"Trang 13 – từ 0", g:"G13", bd:"0"}, {ten:"Bài tập trang 14 – từ 4", g:"G14", bd:"4"}, {ten:"Trang 7 – từ 2", g:"G7", bd:"2"}, {ten:"Có hướng – từ t", g:"TU", bd:"t"}],
+  prim: [{ten:"Ví dụ slide – từ a", g:"P23", bd:"a"}, {ten:"Bài tập trang 35 – từ C", g:"W9", bd:"C"}, {ten:"Đồ thị trang 34 – từ A", g:"D7", bd:"A"}],
+  kruskal: [{ten:"Ví dụ trang 34", g:"D7"}, {ten:"Bài tập trang 36", g:"K36"}, {ten:"Ví dụ a..i", g:"P23"}],
+  dijkstra: [{ten:"Ví dụ trang 7 – từ A", g:"D7", bd:"A"}, {ten:"Bài tập trang 9 – từ C", g:"W9", bd:"C"}, {ten:"Trang 9 – từ A", g:"W9", bd:"A"}],
+  floyd: [{ten:"Ví dụ slide (A, B, C, D)", g:"FW"}, {ten:"Có hướng 1..4", g:"FD"}]
+};
+
+var GIOI_THIEU = {
+  dfs: "<b>DFS</b> dùng <b>Stack</b> (vào sau ra trước). Lấy đỉnh trên cùng ra xử lý, đẩy các đỉnh kề chưa xử lý vào (số LỚN vào trước để số NHỎ nằm trên → được xét trước). Lấy ra mà đã xử lý thì bỏ qua.",
+  bfs: "<b>BFS</b> dùng <b>Queue</b> (vào trước ra trước). Lấy đỉnh đầu hàng ra, đưa các đỉnh kề CHƯA đánh dấu vào cuối hàng (nhỏ trước). Duyệt lan theo từng lớp.",
+  prim: "<b>MST (cây khung nhỏ nhất)</b> = nối hết các đỉnh, không tạo vòng, tổng trọng số nhỏ nhất; n đỉnh thì có n − 1 cạnh. Prim và Kruskal đều là thuật toán <b>tham lam</b>.<br><b>Prim</b>: bắt đầu từ 1 đỉnh. Q = các cạnh nối từ cây ra đỉnh ngoài cây. Mỗi bước lấy cạnh NHỎ NHẤT trong Q, thêm đỉnh đó vào cây.",
+  kruskal: "<b>MST (cây khung nhỏ nhất)</b> = nối hết các đỉnh, không tạo vòng, tổng trọng số nhỏ nhất.<br><b>Kruskal</b>: sắp tất cả cạnh tăng dần. Xét lần lượt: 2 đầu khác nhóm → lấy và gộp nhóm; cùng nhóm → bỏ (tạo chu trình). Dừng khi đủ n − 1 cạnh.",
+  dijkstra: "<b>Dijkstra</b>: distance(nguồn) = 0, còn lại ∞. Mỗi bước chọn đỉnh CHƯA xét có distance nhỏ nhất, đánh dấu, rồi cập nhật các đỉnh kề: nếu distance(v) + cost &lt; distance(u) thì đổi distance(u) và pred(u) = v.",
+  floyd: "<b>Floyd-Warshall</b>: lần lượt cho k = từng đỉnh làm trung gian. Với mọi cặp (i, j): nếu d[i][k] + d[k][j] &lt; d[i][j] thì cập nhật. Ô vàng = vừa đổi."
+};
+
+function ss(a, b) { var x = Number(a), y = Number(b); if (!isNaN(x) && !isNaN(y)) return x - y; return a < b ? -1 : (a > b ? 1 : 0); }
+function dsDinh(g) { var d = []; for (var k in g.dinh) d.push(k); return d.sort(ss); }
+function ke(g, u) {   // danh sách [đỉnh kề, trọng số], sắp nhỏ trước
+  var r = [];
+  for (var i = 0; i < g.canh.length; i++) {
+    var c = g.canh[i], a = String(c[0]), b = String(c[1]);
+    if (a === u) r.push([b, c[2]]);
+    else if (!g.coHuong && b === u) r.push([a, c[2]]);
+  }
+  return r.sort(function (p, q) { return ss(p[0], q[0]); });
+}
+function maCanh(a, b) { return ss(a, b) <= 0 ? a + "-" + b : b + "-" + a; }
+
+// ---------- Vẽ đồ thị với trạng thái ----------
+// tt.dinh[v] = "cho" | "dang" | "xong" ; tt.canh[ma] = "cay" | "xet" | "bo" ; tt.nhan[v] = chữ nhỏ dưới đỉnh
+function veDoThiHoc(g, tt) {
+  var O = 92, R = 20, LE = 32, maxX = 0, maxY = 0, k;
+  for (k in g.dinh) { maxX = Math.max(maxX, g.dinh[k][0]); maxY = Math.max(maxY, g.dinh[k][1]); }
+  function X(k) { return LE + g.dinh[k][0] * O; }
+  function Y(k) { return LE + g.dinh[k][1] * O; }
+  var w = LE * 2 + maxX * O, h = LE * 2 + maxY * O + 14;
+  var s = '<svg class="khung-ve ve" viewBox="0 0 ' + w + ' ' + h + '" style="min-height:0">';
+  s += '<defs><marker id="muiTen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7aa3d4"/></marker></defs>';
+  for (var i = 0; i < g.canh.length; i++) {
+    var c = g.canh[i], a = String(c[0]), b = String(c[1]);
+    var x1 = X(a), y1 = Y(a), x2 = X(b), y2 = Y(b), dx = x2 - x1, dy = y2 - y1, dd = Math.sqrt(dx * dx + dy * dy);
+    var lech = 0;
+    if (g.coHuong) for (var j = 0; j < g.canh.length; j++) if (String(g.canh[j][0]) === b && String(g.canh[j][1]) === a) lech = 6;
+    var nx = -dy / dd * lech, ny = dx / dd * lech, cuoi = R + (g.coHuong ? 3 : 0);
+    var trang = tt.canh[g.coHuong ? a + ">" + b : maCanh(a, b)] || "";
+    var mau = trang === "cay" ? "#1565C0" : trang === "xet" ? "#e67e22" : trang === "bo" ? "#c0392b" : "#b9cde6";
+    var day = trang === "cay" ? 4.5 : trang === "xet" ? 3.5 : 2.2;
+    s += '<line x1="' + (x1 + dx / dd * R + nx) + '" y1="' + (y1 + dy / dd * R + ny) + '" x2="' + (x2 - dx / dd * cuoi + nx) + '" y2="' + (y2 - dy / dd * cuoi + ny) +
+         '" stroke="' + mau + '" stroke-width="' + day + '"' + (trang === "bo" ? ' stroke-dasharray="6 5"' : '') + (g.coHuong ? ' marker-end="url(#muiTen)"' : '') + '/>';
+    if (c.length > 2) {
+      var mx = (x1 + x2) / 2 + (-dy / dd) * 12 + nx * 2, my = (y1 + y2) / 2 + (dx / dd) * 12 + ny * 2;
+      s += '<text x="' + mx + '" y="' + (my + 4) + '" style="font:600 13px Arial;text-anchor:middle;fill:' + (trang ? mau : "#5a6678") + '">' + c[2] + '</text>';
+    }
+  }
+  for (k in g.dinh) {
+    var t = tt.dinh[k] || "", fill = "#fff", vien = "#1565C0", chu = "#1a2433";
+    if (t === "cho") { fill = "#fff6d6"; vien = "#d4a017"; }
+    if (t === "dang") { fill = "#e67e22"; vien = "#e67e22"; chu = "#fff"; }
+    if (t === "xong") { fill = "#1565C0"; vien = "#1565C0"; chu = "#fff"; }
+    if (t === "k") { fill = "#fff6d6"; vien = "#e67e22"; }
+    s += '<circle cx="' + X(k) + '" cy="' + Y(k) + '" r="' + R + '" fill="' + fill + '" stroke="' + vien + '" stroke-width="2.5"/>';
+    s += '<text x="' + X(k) + '" y="' + (Y(k) + 5) + '" style="font:700 15px Arial;text-anchor:middle;fill:' + chu + '">' + k + '</text>';
+    if (tt.nhan && tt.nhan[k] !== undefined) s += '<text x="' + X(k) + '" y="' + (Y(k) + R + 15) + '" style="font:700 13px Arial;text-anchor:middle;fill:#c0392b;paint-order:stroke;stroke:#fff;stroke-width:4px">' + tt.nhan[k] + '</text>';
+  }
+  return s + '</svg>';
+}
+
+function hop(ds) { return '<div class="hop">' + ds.map(function (x) { return '<span>' + x + '</span>'; }).join("") + '</div>'; }
+function saoTT(tt) {
+  var m = {dinh: {}, canh: {}, nhan: {}};
+  for (var k in tt.dinh) m.dinh[k] = tt.dinh[k];
+  for (var k in tt.canh) m.canh[k] = tt.canh[k];
+  for (var k in tt.nhan) m.nhan[k] = tt.nhan[k];
+  return m;
+}
+
+// ---------- DFS ----------
+function buocDFS(g, s) {
+  var ds = [], tt = {dinh: {}, canh: {}, nhan: {}}, stack = [{v: s, tu: null}], xong = {}, thuTu = [];
+  tt.dinh[s] = "cho";
+  function chup(ten, moTa) {
+    var hienSt = stack.slice().reverse().map(function (e) { return e.v; });
+    ds.push({tt: saoTT(tt), ten: ten, moTa: moTa, bang:
+      '<div class="cot-ds"><div><div class="tieu">Stack (trên cùng ở đầu)</div>' + (hienSt.length ? '<div class="stack">' + hienSt.map(function (v, i) { return '<span' + (i === 0 ? ' class="dinh-st"' : '') + '>' + v + '</span>'; }).join("") + '</div>' : '<i>rỗng</i>') + '</div>' +
+      '<div><div class="tieu">Thứ tự duyệt</div>' + (thuTu.length ? hop(thuTu) : '<i>chưa có</i>') + '</div></div>'});
+  }
+  chup("Bắt đầu", "Đưa " + s + " vào Stack.");
+  while (stack.length) {
+    var e = stack.pop(), u = e.v;
+    if (xong[u]) { chup("Lấy " + u + " ra", "Lấy <b>" + u + "</b> ra: " + u + " đã xử lý rồi → <span class=\"do\">không xử lý</span>, bỏ qua."); continue; }
+    xong[u] = true; thuTu.push(u);
+    for (var k in tt.dinh) if (tt.dinh[k] === "dang") tt.dinh[k] = "xong";
+    tt.dinh[u] = "dang";
+    if (e.tu !== null) tt.canh[g.coHuong ? e.tu + ">" + u : maCanh(e.tu, u)] = "cay";
+    var moi = ke(g, u).map(function (p) { return p[0]; }).filter(function (v) { return !xong[v]; }).sort(ss).reverse();
+    for (var i = 0; i < moi.length; i++) { stack.push({v: moi[i], tu: u}); tt.dinh[moi[i]] = "cho"; }
+    chup("Xử lý " + u, "Lấy <b>" + u + "</b> ra xử lý" + (e.tu !== null ? " (đi tới từ " + e.tu + ")" : "") + ". " +
+      (moi.length ? "Đỉnh kề chưa xử lý: " + moi.slice().reverse().join(", ") + " → đẩy vào theo thứ tự " + moi.join(", ") + " (lớn trước) để <b>" + moi[moi.length - 1] + "</b> nằm trên cùng." : "Không còn đỉnh kề nào chưa xử lý → không đẩy gì."));
+  }
+  for (var k in tt.dinh) if (tt.dinh[k] === "dang") tt.dinh[k] = "xong";
+  var sot = dsDinh(g).filter(function (v) { return !xong[v]; });
+  chup("Kết thúc", "Stack rỗng. Thứ tự DFS: <b>" + thuTu.join(" ") + "</b>." + (sot.length ? " Đỉnh <span class=\"do\">" + sot.join(", ") + "</span> không được duyệt (không có đường đi tới)." : "") + " Cạnh xanh đậm là cây DFS.");
+  return ds;
+}
+
+// ---------- BFS ----------
+function buocBFS(g, s) {
+  var ds = [], tt = {dinh: {}, canh: {}, nhan: {}}, q = [s], danhDau = {}, thuTu = [];
+  danhDau[s] = true; tt.dinh[s] = "cho";
+  function chup(ten, moTa) {
+    ds.push({tt: saoTT(tt), ten: ten, moTa: moTa, bang:
+      '<div class="cot-ds"><div><div class="tieu">Queue (đầu → cuối)</div>' + (q.length ? '<div class="queue">' + q.map(function (v, i) { return '<span' + (i === 0 ? ' class="dinh-st"' : '') + '>' + v + '</span>'; }).join("") + '</div>' : '<i>rỗng</i>') + '</div>' +
+      '<div><div class="tieu">Thứ tự duyệt</div>' + (thuTu.length ? hop(thuTu) : '<i>chưa có</i>') + '</div></div>'});
+  }
+  chup("Bắt đầu", "Đưa " + s + " vào Queue và đánh dấu.");
+  while (q.length) {
+    var u = q.shift(); thuTu.push(u);
+    for (var k in tt.dinh) if (tt.dinh[k] === "dang") tt.dinh[k] = "xong";
+    tt.dinh[u] = "dang";
+    var moi = [];
+    var kk = ke(g, u);
+    for (var i = 0; i < kk.length; i++) {
+      var v = kk[i][0];
+      if (!danhDau[v]) { danhDau[v] = true; q.push(v); moi.push(v); tt.dinh[v] = "cho"; tt.canh[g.coHuong ? u + ">" + v : maCanh(u, v)] = "cay"; }
+    }
+    chup("Xử lý " + u, "Lấy <b>" + u + "</b> ở đầu Queue ra xử lý. " + (moi.length ? "Đỉnh kề chưa đánh dấu: " + moi.join(", ") + " → đưa vào CUỐI Queue (nhỏ trước) và đánh dấu." : "Không có đỉnh kề mới → không đưa gì."));
+  }
+  for (var k in tt.dinh) if (tt.dinh[k] === "dang") tt.dinh[k] = "xong";
+  var sot = dsDinh(g).filter(function (v) { return !danhDau[v]; });
+  chup("Kết thúc", "Queue rỗng. Thứ tự BFS: <b>" + thuTu.join(" ") + "</b>." + (sot.length ? " Đỉnh <span class=\"do\">" + sot.join(", ") + "</span> không được duyệt." : "") + " Cạnh xanh đậm là cây BFS (theo từng lớp).");
+  return ds;
+}
+
+// ---------- Prim ----------
+function buocPrim(g, s) {
+  var ds = [], tt = {dinh: {}, canh: {}, nhan: {}}, cay = [s], tong = 0, hang = [], tatCa = dsDinh(g);
+  tt.dinh[s] = "xong";
+  function ungVien() {
+    var r = [];
+    for (var i = 0; i < cay.length; i++) {
+      var kk = ke(g, cay[i]);
+      for (var j = 0; j < kk.length; j++) if (cay.indexOf(kk[j][0]) < 0) r.push({u: cay[i], v: kk[j][0], w: kk[j][1]});
+    }
+    return r;
+  }
+  function chup(ten, moTa, q) {
+    for (var k in tt.canh) if (tt.canh[k] === "xet") delete tt.canh[k];
+    for (var i = 0; i < q.length; i++) if (tt.canh[maCanh(q[i].u, q[i].v)] !== "cay") tt.canh[maCanh(q[i].u, q[i].v)] = "xet";
+    var trongQ = {}; for (var i = 0; i < q.length; i++) trongQ[q[i].v] = true;
+    var L = tatCa.filter(function (v) { return cay.indexOf(v) < 0 && !trongQ[v]; });
+    hang.push('<tr><td>' + cay.join(",") + ' <b>' + tong + '</b></td><td>' + (q.length ? q.map(function (c) { return c.u + c.v + "=" + c.w; }).join(", ") : "Rỗng") + '</td><td>' + (L.length ? L.join(",") : "Rỗng") + '</td></tr>');
+    ds.push({tt: saoTT(tt), ten: ten, moTa: moTa, bang: '<div class="tieu">Bảng MST | Q | L (giống slide)</div><table class="bang-nho"><tr><th>MST (tổng)</th><th>Q – cạnh nối ra ngoài</th><th>L – chưa xét</th></tr>' + hang.join("") + '</table>'});
+  }
+  chup("Bắt đầu từ " + s, "Cây chỉ có " + s + ". Các cạnh màu cam là Q: cạnh nối từ cây ra đỉnh ngoài cây.", ungVien());
+  while (cay.length < tatCa.length) {
+    var q = ungVien();
+    if (!q.length) break;
+    q.sort(function (a, b) { return a.w - b.w || ss(a.v, b.v); });
+    var c = q[0];
+    cay.push(c.v); tong += c.w; tt.dinh[c.v] = "xong"; tt.canh[maCanh(c.u, c.v)] = "cay";
+    var bang = q.filter(function (x) { return x.w === c.w; }).length > 1;
+    chup("Thêm " + c.v, "Cạnh nhỏ nhất trong Q là <b>" + c.u + c.v + " = " + c.w + "</b>" + (bang ? " (có cạnh khác bằng " + c.w + ", chọn theo thứ tự chữ cái/số)" : "") + " → thêm <b>" + c.v + "</b>. Tổng = " + tong + ".", ungVien());
+  }
+  ds[ds.length - 1].moTa += " Đủ " + tatCa.length + " đỉnh → <b>xong</b>. Tổng trọng số MST = <b>" + tong + "</b>.";
+  return ds;
+}
+
+// ---------- Kruskal ----------
+function buocKruskal(g) {
+  var ds = [], tt = {dinh: {}, canh: {}, nhan: {}}, tatCa = dsDinh(g), nhom = {}, lay = [], tong = 0, hang = [];
+  for (var i = 0; i < tatCa.length; i++) nhom[tatCa[i]] = tatCa[i];
+  function goc(x) { while (nhom[x] !== x) x = nhom[x]; return x; }
+  var canh = g.canh.map(function (c) { var a = String(c[0]), b = String(c[1]); if (ss(a, b) > 0) { var t = a; a = b; b = t; } return {a: a, b: b, w: c[2], tt: ""}; });
+  canh.sort(function (p, q) { return p.w - q.w || ss(p.a, q.a) || ss(p.b, q.b); });
+  var conV = tatCa.slice();
+  function chup(ten, moTa, dangXet) {
+    var cacNhom = {};
+    for (var i = 0; i < tatCa.length; i++) { var r = goc(tatCa[i]); (cacNhom[r] = cacNhom[r] || []).push(tatCa[i]); }
+    var dsNhom = []; for (var r in cacNhom) dsNhom.push("{" + cacNhom[r].join(",") + "}");
+    ds.push({tt: saoTT(tt), ten: ten, moTa: moTa, bang:
+      '<div class="tieu">Cạnh đã sắp tăng dần</div><div class="ds-canh">' + canh.map(function (c, i) { return '<span class="' + c.tt + (i === dangXet ? " dang-xet" : "") + '">' + c.a + c.b + "=" + c.w + '</span>'; }).join("") + '</div>' +
+      '<div class="tieu">Các nhóm hiện tại</div><div>' + dsNhom.join(" ") + '</div>' +
+      '<div class="tieu">Bảng MST | V</div><table class="bang-nho"><tr><th>MST</th><th>V (chưa nối)</th></tr><tr><td>Rỗng</td><td>' + tatCa.join(",") + '</td></tr>' + hang.join("") + '</table>'});
+  }
+  chup("Sắp xếp cạnh", "Sắp tất cả cạnh theo trọng số tăng dần (bên phải). MST đang rỗng, mỗi đỉnh là 1 nhóm riêng.", -1);
+  for (var i = 0; i < canh.length && lay.length < tatCa.length - 1; i++) {
+    var c = canh[i], ra = goc(c.a), rb = goc(c.b);
+    if (ra === rb) {
+      c.tt = "bo"; tt.canh[maCanh(c.a, c.b)] = "bo";
+      chup("Bỏ " + c.a + c.b, "Xét <b>" + c.a + c.b + " = " + c.w + "</b>: " + c.a + " và " + c.b + " đã <span class=\"do\">cùng nhóm</span> → lấy sẽ tạo chu trình → <span class=\"do\">bỏ</span>.", i);
+    } else {
+      nhom[ra] = rb; c.tt = "lay"; lay.push(c.a + c.b); tong += c.w;
+      tt.canh[maCanh(c.a, c.b)] = "cay"; tt.dinh[c.a] = "xong"; tt.dinh[c.b] = "xong";
+      conV = conV.filter(function (v) { return v !== c.a && v !== c.b; });
+      hang.push('<tr><td>' + lay.join(",") + '</td><td>' + (conV.length ? conV.join(",") : "Rỗng") + '</td></tr>');
+      chup("Lấy " + c.a + c.b, "Xét <b>" + c.a + c.b + " = " + c.w + "</b>: " + c.a + " và " + c.b + " ở 2 nhóm khác nhau → <b>lấy</b>, gộp 2 nhóm. MST có " + lay.length + "/" + (tatCa.length - 1) + " cạnh.", i);
+    }
+  }
+  ds[ds.length - 1].moTa += " Đủ " + (tatCa.length - 1) + " cạnh → <b>dừng</b>. Tổng = <b>" + tong + "</b>.";
+  return ds;
+}
+
+// ---------- Dijkstra ----------
+function buocDijkstra(g, s) {
+  var ds = [], tt = {dinh: {}, canh: {}, nhan: {}}, tatCa = dsDinh(g), dist = {}, pred = {}, xong = {}, hang = [];
+  for (var i = 0; i < tatCa.length; i++) { dist[tatCa[i]] = Infinity; tt.nhan[tatCa[i]] = "∞"; }
+  dist[s] = 0; tt.nhan[s] = 0;
+  function chu(v) { return dist[v] === Infinity ? "∞" : dist[v]; }
+  function chup(ten, moTa) {
+    for (var i = 0; i < tatCa.length; i++) tt.nhan[tatCa[i]] = chu(tatCa[i]);
+    ds.push({tt: saoTT(tt), ten: ten, moTa: moTa, bang: '<div class="tieu">Bảng (giống slide)</div><table class="bang-nho"><tr><th>Bước</th><th>Đỉnh chọn</th><th>distance các đỉnh chưa xét</th><th>pred thay đổi</th></tr>' + hang.join("") + '</table>'});
+  }
+  chup("Khởi tạo", "distance(" + s + ") = 0, các đỉnh khác = ∞ (số đỏ dưới mỗi đỉnh).");
+  for (var buoc = 0; buoc < tatCa.length; buoc++) {
+    var v = null;
+    for (var i = 0; i < tatCa.length; i++) { var x = tatCa[i]; if (!xong[x] && (v === null || dist[x] < dist[v])) v = x; }
+    if (v === null || dist[v] === Infinity) break;
+    xong[v] = true;
+    for (var k in tt.dinh) if (tt.dinh[k] === "dang") tt.dinh[k] = "xong";
+    tt.dinh[v] = "dang";
+    if (pred[v]) tt.canh[maCanh(pred[v], v)] = "cay";
+    var doi = [], giai = [], kk = ke(g, v);
+    for (var i = 0; i < kk.length; i++) {
+      var u = kk[i][0], w = kk[i][1];
+      if (xong[u]) continue;
+      if (dist[v] + w < dist[u]) {
+        giai.push(u + ": " + chu(u) + " → " + dist[v] + " + " + w + " = <b>" + (dist[v] + w) + "</b>");
+        dist[u] = dist[v] + w; pred[u] = v; doi.push(u + "=" + v);
+      } else giai.push(u + ": " + dist[v] + " + " + w + " = " + (dist[v] + w) + " không nhỏ hơn " + chu(u) + " → giữ");
+    }
+    var conLai = tatCa.filter(function (x) { return !xong[x]; });
+    hang.push('<tr><td>' + (buoc === 0 ? "Khởi tạo" : buoc) + '</td><td>' + v + "=" + dist[v] + '</td><td>' + (conLai.length ? conLai.map(function (x) { return x + "=" + chu(x); }).join(", ") : "—") + '</td><td>' + (doi.length ? doi.join(", ") : "Không đổi") + '</td></tr>');
+    chup("Chọn " + v + " = " + dist[v], "Đỉnh chưa xét có distance nhỏ nhất là <b>" + v + " = " + dist[v] + "</b> → đánh dấu (chốt). " + (giai.length ? "Cập nhật kề: " + giai.join("; ") + "." : "Không còn đỉnh kề chưa xét."));
+  }
+  for (var k in tt.dinh) if (tt.dinh[k] === "dang") tt.dinh[k] = "xong";
+  var dong = [];
+  for (var i = 0; i < tatCa.length; i++) {
+    var x = tatCa[i]; if (x === s || dist[x] === Infinity) continue;
+    var duong = [x], y = x; while (pred[y]) { y = pred[y]; duong.push(y); }
+    dong.push(duong.join(" ⇐ ") + " (" + dist[x] + ")");
+  }
+  hang.push('<tr><td colspan="4"><b>Đường đi:</b><br>' + dong.join("<br>") + '</td></tr>');
+  chup("Kết quả", "Cạnh xanh đậm là <b>cây đường đi ngắn nhất</b>. Đọc đường đi bằng cách lần ngược pred (bảng bên phải). Nếu đề chỉ hỏi s → b thì dừng ngay khi chọn b.");
+  return ds;
+}
+
+// ---------- Floyd-Warshall ----------
+function buocFloyd(g) {
+  var ds = [], V = dsDinh(g), n = V.length, d = [];
+  for (var i = 0; i < n; i++) { d[i] = []; for (var j = 0; j < n; j++) d[i][j] = i === j ? 0 : Infinity; }
+  for (var i = 0; i < g.canh.length; i++) {
+    var a = V.indexOf(String(g.canh[i][0])), b = V.indexOf(String(g.canh[i][1]));
+    d[a][b] = g.canh[i][2]; if (!g.coHuong) d[b][a] = g.canh[i][2];
+  }
+  function chu(x) { return x === Infinity ? "∞" : x; }
+  function chup(ten, moTa, k, moi) {
+    var tt = {dinh: {}, canh: {}, nhan: {}};
+    if (k >= 0) tt.dinh[V[k]] = "k";
+    var s = '<div class="tieu">Ma trận d' + (k >= 0 ? " sau khi xét k = " + V[k] : " khởi tạo") + '</div><table class="mt nho"><tr><th></th>' + V.map(function (v, j) { return '<th' + (j === k ? ' style="color:#e67e22"' : '') + '>' + v + '</th>'; }).join("") + '</tr>';
+    for (var i = 0; i < n; i++) {
+      s += '<tr><th' + (i === k ? ' style="color:#e67e22"' : '') + '>' + V[i] + '</th>';
+      for (var j = 0; j < n; j++) s += '<td' + (moi && moi[i + "," + j] ? ' class="cap-nhat"' : (i === k || j === k ? ' class="phu1"' : '')) + '>' + chu(d[i][j]) + '</td>';
+      s += '</tr>';
+    }
+    ds.push({tt: tt, ten: ten, moTa: moTa, bang: s + '</table>'});
+  }
+  chup("Khởi tạo", "d[i][i] = 0; có cạnh i → j thì d[i][j] = trọng số; không có cạnh thì ∞. Bấm Tiếp để xét k = " + V[0] + ".", -1, null);
+  for (var k = 0; k < n; k++) {
+    var moi = {}, giai = [];
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+      if (i === j || i === k || j === k) continue;
+      if (d[i][k] + d[k][j] < d[i][j]) {
+        giai.push("d[" + V[i] + "][" + V[j] + "]: " + chu(d[i][j]) + " → " + d[i][k] + " + " + d[k][j] + " = <b>" + (d[i][k] + d[k][j]) + "</b>");
+        d[i][j] = d[i][k] + d[k][j]; moi[i + "," + j] = true;
+      }
+    }
+    chup("k = " + V[k], "Đỉnh trung gian <b>" + V[k] + "</b> (cam). Chỉ cần nhìn hàng " + V[k] + " và cột " + V[k] + " (tô xanh nhạt): d[i][j] mới = min(d[i][j], d[i][" + V[k] + "] + d[" + V[k] + "][j]). " +
+      (giai.length ? "Thay đổi: " + giai.join("; ") + "." : "<b>Không đổi</b> (đi vòng qua " + V[k] + " không ngắn hơn)."), k, moi);
+  }
+  ds[ds.length - 1].moTa += " Xét hết k → ma trận là đường đi ngắn nhất giữa mọi cặp.";
+  return ds;
+}
+
+var TAO = {dfs: buocDFS, bfs: buocBFS, prim: buocPrim, kruskal: buocKruskal, dijkstra: buocDijkstra, floyd: buocFloyd};
+var thuatToan = "", buocDT = [], viTriDT = 0, gHienTai = null;
+
+function chayDoThi(tt, chiSo) {
+  thuatToan = tt;
+  var vd = VI_DU[tt][chiSo];
+  gHienTai = DO_THI[vd.g];
+  document.getElementById("dt-gioi-thieu").innerHTML = GIOI_THIEU[tt];
+  var chips = document.getElementById("dt-vi-du");
+  chips.innerHTML = "";
+  for (var i = 0; i < VI_DU[tt].length; i++) {
+    var b = document.createElement("button");
+    b.className = "chip" + (i === chiSo ? " dang" : "");
+    b.textContent = VI_DU[tt][i].ten;
+    b.setAttribute("data-i", i);
+    b.addEventListener("click", function () { chayDoThi(thuatToan, Number(this.getAttribute("data-i"))); });
+    chips.appendChild(b);
+  }
+  buocDT = TAO[tt](gHienTai, vd.bd);
+  viTriDT = 0;
+  veDT();
+}
+function veDT() {
+  var b = buocDT[viTriDT];
+  document.getElementById("dt-ve").innerHTML = veDoThiHoc(gHienTai, b.tt);
+  document.getElementById("dt-ten").textContent = b.ten;
+  document.getElementById("dt-mota").innerHTML = b.moTa;
+  document.getElementById("dt-bang").innerHTML = b.bang;
+  document.getElementById("dt-so").textContent = "Bước " + (viTriDT + 1) + "/" + buocDT.length;
+  document.getElementById("dt-lui").disabled = viTriDT === 0;
+  document.getElementById("dt-dau").disabled = viTriDT === 0;
+  document.getElementById("dt-tiep").disabled = viTriDT === buocDT.length - 1;
+}
+document.getElementById("dt-tiep").addEventListener("click", function () { if (viTriDT < buocDT.length - 1) { viTriDT++; veDT(); } });
+document.getElementById("dt-lui").addEventListener("click", function () { if (viTriDT > 0) { viTriDT--; veDT(); } });
+document.getElementById("dt-dau").addEventListener("click", function () { viTriDT = 0; veDT(); });
+
+// =====================================================================
+// PHẦN 4: THAM LAM
+// =====================================================================
+function theSo(ds, lop) { var s = '<div class="hop">'; for (var i = 0; i < ds.length; i++) s += '<span class="' + (lop || "") + '">' + ds[i] + '</span>'; return s + '</div>'; }
+
+// Đổi tiền: luôn lấy tờ lớn nhất còn lấy được
+function buocDoiTien(to, soTien, ketLuan) {
+  var ds = [], lay = [], con = soTien;
+  function chup(ten, moTa) {
+    ds.push({ten: ten, moTa: moTa, hinh: '<div class="tieu">Các loại tiền</div><div class="ds-canh">' + to.map(function (t) { return '<span>' + t + '</span>'; }).join("") +
+      '</div><div class="tieu">Còn phải đổi</div><div style="font-size:34px;font-weight:700;color:var(--xanh)">' + con + '</div><div class="tieu">Đã lấy (' + lay.length + ' tờ)</div>' + (lay.length ? theSo(lay) : '<i>chưa có</i>')});
+  }
+  chup("Bắt đầu", "Cần đổi <b>" + soTien + "</b> sao cho <b>ít tờ nhất</b>. Tham lam: mỗi lần lấy tờ <b>lớn nhất</b> mà không vượt số còn lại.");
+  while (con > 0) {
+    var i = 0;
+    while (i < to.length && to[i] > con) i++;
+    var truoc = con; con -= to[i]; lay.push(to[i]);
+    chup("Lấy " + to[i], "Còn " + truoc + " → tờ lớn nhất lấy được là <b>" + to[i] + "</b> → còn " + truoc + " − " + to[i] + " = " + con + ".");
+  }
+  chup("Kết luận", ketLuan);
+  return ds;
+}
+
+// Chọn hoạt động: sắp theo giờ KẾT THÚC, lấy cái không đụng cái đã chọn
+function buocHoatDong() {
+  var hd = [[1,4],[3,5],[0,6],[5,7],[3,9],[5,9],[6,10],[8,11],[8,12],[2,14],[12,16]];
+  var ds = [], tt = [], cuoi = 0, chon = [];
+  function chup(ten, moTa, dang) {
+    var h = "";
+    for (var i = 0; i < hd.length; i++) {
+      var mau = tt[i] === 1 ? "#1565C0" : tt[i] === 2 ? "#f1b5ae" : (i === dang ? "#e67e22" : "#c9d8ec");
+      h += '<div style="display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:13px"><span>(' + hd[i][0] + ", " + hd[i][1] + ')</span>' +
+        '<span style="position:relative;height:16px;background:#f4f7fb;border-radius:4px"><span style="position:absolute;top:0;bottom:0;border-radius:4px;left:' + (hd[i][0] / 16 * 100) + '%;width:' + ((hd[i][1] - hd[i][0]) / 16 * 100) + '%;background:' + mau + '"></span></span></div>';
+    }
+    ds.push({ten: ten, moTa: moTa, hinh: h + '<div class="tieu">Đã chọn</div>' + (chon.length ? theSo(chon) : '<i>chưa có</i>')});
+  }
+  chup("Sắp theo giờ kết thúc", "Mỗi thanh là 1 hoạt động (bắt đầu, kết thúc), đã sắp theo <b>giờ kết thúc</b>. Muốn làm được <b>nhiều hoạt động nhất</b> mà không trùng giờ.", -1);
+  for (var i = 0; i < hd.length; i++) {
+    var ten = "(" + hd[i][0] + ", " + hd[i][1] + ")";
+    if (hd[i][0] >= cuoi) {
+      tt[i] = 1; chon.push(ten);
+      chup("Chọn " + ten, "Bắt đầu " + hd[i][0] + " ≥ " + cuoi + " (giờ xong của cái vừa chọn) → <b>không trùng → lấy</b>.", i);
+      cuoi = hd[i][1];
+    } else {
+      tt[i] = 2;
+      chup("Bỏ " + ten, "Bắt đầu " + hd[i][0] + " &lt; " + cuoi + " → <span class=\"do\">trùng giờ → bỏ</span>.", i);
+    }
+  }
+  ds[ds.length - 1].moTa += " Xong: chọn được <b>" + chon.length + " hoạt động</b> " + chon.join(", ") + ". Cách này luôn tối ưu.";
+  return ds;
+}
+
+// Ba lô: lấy món có giá trị / khối lượng cao nhất trước
+function buocBaLo(chiaNho) {
+  var mon = [{t:"A", w:10, v:60}, {t:"B", w:20, v:100}, {t:"C", w:30, v:120}];
+  var ds = [], con = 50, tong = 0, lay = [];
+  function chup(ten, moTa) {
+    var h = '<table class="bang-nho"><tr><th>Món</th><th>Nặng</th><th>Giá trị</th><th>Giá trị / kg</th></tr>';
+    for (var i = 0; i < mon.length; i++) h += '<tr><td>' + mon[i].t + '</td><td>' + mon[i].w + '</td><td>' + mon[i].v + '</td><td>' + (mon[i].v / mon[i].w) + '</td></tr>';
+    ds.push({ten: ten, moTa: moTa, hinh: h + '</table><div class="tieu">Balo còn ' + con + ' kg, tổng giá trị ' + tong + '</div>' + (lay.length ? theSo(lay) : '<i>rỗng</i>')});
+  }
+  chup("Bắt đầu", "Balo chứa <b>50 kg</b>. " + (chiaNho ? "Được phép <b>cắt nhỏ</b> món đồ (balo phân số)." : "<b>Không được cắt</b> món đồ (balo 0/1).") + " Tham lam: lấy món có <b>giá trị / kg</b> cao nhất trước (A = 6, B = 5, C = 4).");
+  for (var i = 0; i < mon.length; i++) {
+    var m = mon[i];
+    if (m.w <= con) { con -= m.w; tong += m.v; lay.push(m.t + " (" + m.w + " kg)"); chup("Lấy " + m.t, m.t + " nặng " + m.w + " kg, còn chỗ → lấy cả món. Tổng = " + tong + "."); }
+    else if (chiaNho && con > 0) { var gt = m.v * con / m.w; tong += gt; lay.push(con + "/" + m.w + " " + m.t); var k = con; con = 0; chup("Cắt " + m.t, "Chỉ còn " + k + " kg → cắt " + k + "/" + m.w + " món " + m.t + " = " + gt + ". Tổng = <b>" + tong + "</b>."); }
+    else chup("Bỏ " + m.t, m.t + " nặng " + m.w + " kg &gt; " + con + " kg còn lại → <span class=\"do\">không nhét được</span>.");
+  }
+  chup("Kết luận", chiaNho ? "Balo <b>phân số</b>: tham lam ra <b>" + tong + "</b> và đây là <b>tối ưu</b>." : "Balo <b>0/1</b>: tham lam chỉ được <b>" + tong + "</b>, trong khi lấy <b>B + C = 220</b> (đúng 50 kg) tốt hơn → tham lam <span class=\"do\">không tối ưu</span>.");
+  return ds;
+}
+
+var BAI_TL = [
+  {ten: "Đổi tiền 870", tao: function () { return buocDoiTien([500, 200, 100, 50, 20, 10], 870, "Được <b>5 tờ</b>: 500 + 200 + 100 + 50 + 20. Với bộ tiền này tham lam ra <b>tối ưu</b>."); }},
+  {ten: "Đổi 6 với tờ 4, 3, 1", tao: function () { return buocDoiTien([4, 3, 1], 6, "Tham lam ra <b>3 tờ</b> (4 + 1 + 1), nhưng đáp án tốt nhất là <b>2 tờ</b> (3 + 3) → tham lam <span class=\"do\">không tối ưu</span>."); }},
+  {ten: "Chọn hoạt động", tao: buocHoatDong},
+  {ten: "Balo phân số", tao: function () { return buocBaLo(true); }},
+  {ten: "Balo 0/1", tao: function () { return buocBaLo(false); }}
+];
+var buocTL = [], viTriTL = 0;
+function chayTL(chiSo) {
+  buocTL = BAI_TL[chiSo].tao(); viTriTL = 0;
+  var chips = document.querySelectorAll("#tl-vi-du .chip");
+  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("dang", i === chiSo);
+  veTL();
+}
+function veTL() {
+  var b = buocTL[viTriTL];
+  document.getElementById("tl-ve").innerHTML = b.hinh;
+  document.getElementById("tl-ten").textContent = b.ten;
+  document.getElementById("tl-mota").innerHTML = b.moTa;
+  document.getElementById("tl-so").textContent = "Bước " + (viTriTL + 1) + "/" + buocTL.length;
+  document.getElementById("tl-lui").disabled = viTriTL === 0;
+  document.getElementById("tl-dau").disabled = viTriTL === 0;
+  document.getElementById("tl-tiep").disabled = viTriTL === buocTL.length - 1;
+}
+for (var i = 0; i < BAI_TL.length; i++) {
+  var nutBai = document.createElement("button");
+  nutBai.className = "chip"; nutBai.textContent = BAI_TL[i].ten; nutBai.setAttribute("data-i", i);
+  nutBai.addEventListener("click", function () { chayTL(Number(this.getAttribute("data-i"))); });
+  document.getElementById("tl-vi-du").appendChild(nutBai);
+}
+document.getElementById("tl-tiep").addEventListener("click", function () { if (viTriTL < buocTL.length - 1) { viTriTL++; veTL(); } });
+document.getElementById("tl-lui").addEventListener("click", function () { if (viTriTL > 0) { viTriTL--; veTL(); } });
+document.getElementById("tl-dau").addEventListener("click", function () { viTriTL = 0; veTL(); });
+chayTL(0);
+
+// =====================================================================
+// PHẦN 5: CÂY ĐỎ ĐEN
+// =====================================================================
+function taoBuocRB(day) {
+  var goc = null, ds = [];
+  function saoRB(n) { if (!n) return null; return {k: n.k, do_: n.do_, l: saoRB(n.l), r: saoRB(n.r)}; }
+  function chup(ten, moTa, vai) { ds.push({cay: saoRB(goc), ten: ten, moTa: moTa, vai: vai || {}}); }
+  function xoay(n, trai) {   // trai = true: xoay trái tại n
+    var c = trai ? n.r : n.l, giua = trai ? c.l : c.r;
+    if (trai) n.r = giua; else n.l = giua;
+    if (giua) giua.cha = n;
+    c.cha = n.cha;
+    if (!n.cha) goc = c; else if (n.cha.l === n) n.cha.l = c; else n.cha.r = c;
+    if (trai) c.l = n; else c.r = n;
+    n.cha = c;
+  }
+  chup("Bắt đầu", "Chèn lần lượt: " + day.join(", ") + ". Nút mới luôn tô <span class=\"do\">đỏ</span> (để không làm lệch số nút đen).");
+  for (var t = 0; t < day.length; t++) {
+    var x = day[t], cha = null, n = goc;
+    while (n && n.k !== x) { cha = n; n = x < n.k ? n.l : n.r; }
+    if (n) { chup("Chèn " + x, "Số " + x + " đã có, bỏ qua."); continue; }
+    var z = {k: x, do_: true, l: null, r: null, cha: cha};
+    if (!cha) goc = z; else if (x < cha.k) cha.l = z; else cha.r = z;
+    var v = {}; v[x] = "N";
+    chup("Chèn " + x, "Chèn <b>" + x + "</b> như BST và tô <span class=\"do\">đỏ</span>." + (!cha ? "" : cha.do_ ? " Cha là " + cha.k + " cũng <span class=\"do\">đỏ</span> → 2 đỏ liền nhau, vi phạm luật 4." : " Cha " + cha.k + " màu đen → không vi phạm gì."), v);
+    while (z.cha && z.cha.do_) {
+      var P = z.cha, G = P.cha, pTrai = G.l === P, U = pTrai ? G.r : G.l;
+      var vai = {}; vai[z.k] = "N"; vai[P.k] = "P"; vai[G.k] = "G"; if (U) vai[U.k] = "U";
+      if (U && U.do_) {
+        P.do_ = false; U.do_ = false; G.do_ = true;
+        chup("Chú đỏ → đổi màu", "Chú U = " + U.k + " màu <span class=\"do\">đỏ</span> → <b>đổi màu</b>: cha " + P.k + " và chú " + U.k + " → đen, ông " + G.k + " → đỏ. Không xoay. Xét tiếp từ ông " + G.k + ".", vai);
+        z = G;
+      } else {
+        var zTrai = P.l === z;
+        if (zTrai !== pTrai) {
+          chup("Chú đen, gấp khúc", "Chú " + (U ? U.k : "là NULL") + " màu đen. Đường G → P → N <b>gấp khúc</b> → xoay " + (pTrai ? "trái" : "phải") + " tại cha " + P.k + " để thành thẳng.", vai);
+          xoay(P, pTrai);
+          var tam = z; z = P; P = tam;
+          vai = {}; vai[z.k] = "N"; vai[P.k] = "P"; vai[G.k] = "G"; if (U) vai[U.k] = "U";
+          chup("Đã thành thẳng", "Giờ " + P.k + " là cha, " + z.k + " là con, cùng một hướng.", vai);
+        } else chup("Chú đen, thẳng", "Chú " + (U ? U.k : "là NULL") + " màu đen. Đường G → P → N <b>thẳng</b> → xoay " + (pTrai ? "phải" : "trái") + " tại ông " + G.k + ".", vai);
+        P.do_ = false; G.do_ = true;
+        xoay(G, !pTrai);
+        chup("Xoay + đổi màu", "Xoay " + (pTrai ? "phải" : "trái") + " tại " + G.k + ": <b>" + P.k + "</b> lên làm gốc nhánh và tô đen, " + G.k + " xuống và tô đỏ. Hết vi phạm.", vai);
+      }
+    }
+    if (goc.do_) { goc.do_ = false; chup("Gốc tô đen", "Gốc " + goc.k + " phải màu đen (luật 2) → tô đen."); }
+  }
+  chup("Kết quả", "Chèn xong. Kiểm tra: gốc đen, không có 2 đỏ liền nhau, mọi đường xuống NULL có số nút đen bằng nhau.");
+  return ds;
+}
+var buocRB = [], viTriRB = 0;
+function veRB() {
+  var b = buocRB[viTriRB], bc = boCuc(b.cay), s = "", mau = {};
+  (function d(n) { if (!n) return; mau[n.k] = n.do_; d(n.l); d(n.r); })(b.cay);
+  for (var i = 0; i < bc.canh.length; i++) {
+    var A = bc.vt[bc.canh[i][0]], B = bc.vt[bc.canh[i][1]];
+    s += '<line class="canh" x1="' + A.px + '" y1="' + A.py + '" x2="' + B.px + '" y2="' + B.py + '"/>';
+  }
+  for (var k in bc.vt) {
+    var q = bc.vt[k], m = mau[k] ? "#c0392b" : "#1a2433";
+    s += '<circle cx="' + q.px + '" cy="' + q.py + '" r="20" fill="' + m + '" stroke="' + m + '" stroke-width="2"/>';
+    s += '<text x="' + q.px + '" y="' + (q.py + 5) + '" style="font:700 15px Arial;text-anchor:middle;fill:#fff">' + k + '</text>';
+    if (b.vai[k]) s += '<text x="' + (q.px - 26) + '" y="' + (q.py - 13) + '" style="font:700 14px Arial;text-anchor:middle;fill:#1565C0">' + b.vai[k] + '</text>';
+  }
+  document.getElementById("ve-rb").innerHTML = s;
+  document.getElementById("rb-ten").textContent = b.ten;
+  document.getElementById("rb-mota").innerHTML = b.moTa;
+  document.getElementById("rb-so").textContent = "Bước " + (viTriRB + 1) + "/" + buocRB.length;
+  document.getElementById("rb-lui").disabled = viTriRB === 0;
+  document.getElementById("rb-dau").disabled = viTriRB === 0;
+  document.getElementById("rb-tiep").disabled = viTriRB === buocRB.length - 1;
+}
+function chayRB(chuoi) {
+  var phan = chuoi.split(/[\s,;]+/), day = [];
+  for (var i = 0; i < phan.length; i++) {
+    if (phan[i] === "") continue;
+    var so = Number(phan[i]);
+    if (!isFinite(so) || Math.floor(so) !== so) { document.getElementById("loi-rb").textContent = "Chỉ nhập số nguyên."; return; }
+    day.push(so);
+  }
+  if (day.length === 0 || day.length > 15) { document.getElementById("loi-rb").textContent = "Nhập từ 1 đến 15 số."; return; }
+  document.getElementById("loi-rb").textContent = "";
+  document.getElementById("o-rb").value = day.join(",");
+  var chips = document.querySelectorAll("#phan-doden .chip");
+  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("dang", chips[i].getAttribute("data-day") === day.join(","));
+  buocRB = taoBuocRB(day); viTriRB = 0; veRB();
+}
+var chipRB = document.querySelectorAll("#phan-doden .chip");
+for (var i = 0; i < chipRB.length; i++) chipRB[i].addEventListener("click", function () { chayRB(this.getAttribute("data-day")); });
+document.getElementById("nut-chay-rb").addEventListener("click", function () { chayRB(document.getElementById("o-rb").value); });
+document.getElementById("o-rb").addEventListener("keydown", function (e) { if (e.key === "Enter") chayRB(this.value); });
+document.getElementById("rb-tiep").addEventListener("click", function () { if (viTriRB < buocRB.length - 1) { viTriRB++; veRB(); } });
+document.getElementById("rb-lui").addEventListener("click", function () { if (viTriRB > 0) { viTriRB--; veRB(); } });
+document.getElementById("rb-dau").addEventListener("click", function () { viTriRB = 0; veRB(); });
+chayRB("10,20,30");
+
+// =====================================================================
+// PHẦN 6: KHÁI NIỆM ĐỒ THỊ (theo slide tuần 10)
+// =====================================================================
+var KN_VH = {dinh:{1:[0,0.6],2:[1.4,0],3:[1.4,1.3],4:[3,0],5:[3,1.3]}, canh:[[1,2],[1,3],[2,3],[2,4],[3,5],[4,5]]};
+var KN_CH = {coHuong:true, dinh:KN_VH.dinh, canh:[[1,2],[1,3],[2,1],[3,2],[4,3],[4,5],[5,2],[5,4]]};
+var KN_K4 = {dinh:{1:[0,0],2:[2,0],3:[2,1.6],4:[0,1.6]}, canh:[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]};
+var KN_W = {dinh:KN_VH.dinh, canh:[[1,2,4],[1,3,1],[2,3,2],[2,4,5],[3,5,8],[4,5,3]]};
+var KN_ROI = {dinh:KN_VH.dinh, canh:[[1,2],[1,3],[2,3],[4,5]]};
+var KN_CAY = {dinh:KN_VH.dinh, canh:[[1,2],[1,3],[2,4],[3,5]]};
+
+function toMau(dinh, canh) {   // tô đỉnh và cạnh cần nhấn mạnh
+  var tt = {dinh: {}, canh: {}, nhan: {}};
+  for (var i = 0; i < dinh.length; i++) tt.dinh[dinh[i]] = "xong";
+  for (var i = 0; i < canh.length; i++) tt.canh[canh[i]] = "cay";
+  return tt;
+}
+function maTran(g) {
+  var V = dsDinh(g), s = '<div class="tieu">Ma trận kề</div><table class="mt nho"><tr><th></th>';
+  for (var i = 0; i < V.length; i++) s += '<th>' + V[i] + '</th>';
+  s += '</tr>';
+  for (var i = 0; i < V.length; i++) {
+    s += '<tr><th>' + V[i] + '</th>';
+    var k = ke(g, V[i]);
+    for (var j = 0; j < V.length; j++) {
+      var co = 0;
+      for (var t = 0; t < k.length; t++) if (k[t][0] === V[j]) co = k[t][1] === undefined ? 1 : k[t][1];
+      s += '<td' + (co ? ' class="cap-nhat"' : '') + '>' + co + '</td>';
+    }
+    s += '</tr>';
+  }
+  return s + '</table>';
+}
+function dsKe(g) {
+  var V = dsDinh(g), s = '<div class="tieu">Danh sách kề</div>';
+  for (var i = 0; i < V.length; i++) {
+    var k = ke(g, V[i]), d = [];
+    for (var j = 0; j < k.length; j++) d.push(k[j][0]);
+    s += '<div style="font:600 15px/2 Consolas,monospace">' + V[i] + " → " + (d.length ? d.join(" → ") : "NULL") + '</div>';
+  }
+  return s;
+}
+var KHAI_NIEM = [
+  {nhom:"Cơ bản", buoc:[
+    ["Đồ thị là gì", KN_VH, toMau([], []), "<b>Đồ thị G = (V, E)</b>: V là tập đỉnh, E là tập cạnh nối 2 đỉnh. Ở đây V = {1,2,3,4,5}, E = {12, 13, 23, 24, 35, 45}."],
+    ["Vô hướng", KN_VH, toMau([1,2], ["1-2"]), "<b>Vô hướng (Graph)</b>: cạnh không có chiều. {1,2} đi 1→2 hay 2→1 đều được."],
+    ["Có hướng", KN_CH, toMau([4,3], ["4>3"]), "<b>Có hướng (Digraph)</b>: cạnh có mũi tên. Có 4→3 nhưng <b>không</b> đi 3→4 được."],
+    ["Bậc của đỉnh", KN_VH, toMau([2], ["1-2","2-3","2-4"]), "<b>Bậc</b> = số cạnh dính vào đỉnh. deg(2) = 3. Tổng bậc = <b>2 × số cạnh</b> (ở đây 2+3+3+2+2 = 12 = 2×6). Đồ thị có hướng chia thành bậc vào và bậc ra."]
+  ]},
+  {nhom:"Đầy đủ, con", buoc:[
+    ["Đầy đủ (vô hướng)", KN_K4, toMau([1,2,3,4], ["1-2","1-3","1-4","2-3","2-4","3-4"]), "<b>Đầy đủ</b>: đỉnh nào cũng nối với mọi đỉnh khác. N đỉnh có <b>(N² − N)/2</b> cạnh. N = 4 → (16 − 4)/2 = <b>6</b>."],
+    ["Đầy đủ có hướng", KN_K4, toMau([1,2,3,4], []), "Đồ thị <b>có hướng</b> đầy đủ: mỗi cặp có 2 cạnh ngược chiều → <b>N² − N</b> cạnh. N = 4 → <b>12</b>."],
+    ["Đồ thị con", KN_VH, toMau([1,2,3], ["1-2","1-3","2-3"]), "<b>Đồ thị con</b>: lấy một phần đỉnh và một phần cạnh của G. Phần tô xanh là đồ thị con gồm 1, 2, 3."]
+  ]},
+  {nhom:"Đường đi, chu trình, cây", buoc:[
+    ["Đường đi", KN_VH, toMau([1,2,4,5], ["1-2","2-4","4-5"]), "<b>Đường đi (path)</b> từ A đến B: đi qua các cạnh liên tiếp. Ví dụ 1 → 2 → 4 → 5."],
+    ["Trọng số", KN_W, toMau([1,3,2,4], ["1-3","2-3","2-4"]), "<b>Có trọng số</b>: mỗi cạnh có giá trị. Độ dài đường đi = tổng trọng số. 1→3→2→4 = 1 + 2 + 5 = <b>8</b>, ngắn hơn 1→2→4 = 4 + 5 = 9. Đường ngắn nhất là đường có <b>tổng nhỏ nhất</b>, không phải ít cạnh nhất."],
+    ["Liên thông", KN_VH, toMau([1,2,3,4,5], []), "<b>Liên thông</b>: giữa 2 đỉnh bất kỳ đều có đường đi."],
+    ["Không liên thông", KN_ROI, toMau([4,5], ["4-5"]), "Không liên thông: từ 1 không đi tới 4 được. Đồ thị này có <b>2 thành phần liên thông</b>: {1,2,3} và {4,5}."],
+    ["Chu trình", KN_VH, toMau([1,2,3], ["1-2","2-3","1-3"]), "<b>Chu trình (cycle)</b>: đi từ 1 đỉnh rồi quay lại chính nó. 1 → 2 → 3 → 1."],
+    ["Cây", KN_CAY, toMau([1,2,3,4,5], ["1-2","1-3","2-4","3-5"]), "<b>Cây</b> = đồ thị liên thông, <b>không có chu trình</b>. N đỉnh có đúng N − 1 cạnh. MST chính là một cây như vậy."]
+  ]},
+  {nhom:"Lưu trong máy", buoc:[
+    ["Ma trận kề", KN_VH, toMau([], []), "a[i][j] = 1 nếu có cạnh, 0 nếu không (có trọng số thì ghi trọng số). Vô hướng thì ma trận <b>đối xứng</b>. Bộ nhớ <b>O(n²)</b>, kiểm tra / sửa 1 cạnh rất nhanh.", maTran],
+    ["Ma trận kề có hướng", KN_CH, toMau([], []), "Có hướng thì ma trận <b>không nhất thiết đối xứng</b>: a[4][3] = 1 nhưng a[3][4] = 0.", maTran],
+    ["Danh sách kề", KN_VH, toMau([], []), "Mỗi đỉnh giữ một danh sách liên kết các đỉnh kề. Tốn ít bộ nhớ (O(n + m)), hợp với đồ thị <b>nhiều đỉnh, ít cạnh</b>.", dsKe]
+  ]}
+];
+var mucKN = 0, viTriKN = 0;
+function veKN() {
+  var ds = KHAI_NIEM[mucKN].buoc, b = ds[viTriKN];
+  document.getElementById("kn-ve").innerHTML = veDoThiHoc(b[1], b[2]);
+  document.getElementById("kn-ten").textContent = b[0];
+  document.getElementById("kn-mota").innerHTML = b[3];
+  document.getElementById("kn-them").innerHTML = b[4] ? b[4](b[1]) : "";
+  document.getElementById("kn-so").textContent = (viTriKN + 1) + "/" + ds.length;
+  document.getElementById("kn-lui").disabled = viTriKN === 0 && mucKN === 0;
+  document.getElementById("kn-dau").disabled = viTriKN === 0;
+  document.getElementById("kn-tiep").disabled = viTriKN === ds.length - 1 && mucKN === KHAI_NIEM.length - 1;
+  var chips = document.querySelectorAll("#kn-muc .chip");
+  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("dang", i === mucKN);
+}
+for (var i = 0; i < KHAI_NIEM.length; i++) {
+  var nutKN = document.createElement("button");
+  nutKN.className = "chip"; nutKN.textContent = KHAI_NIEM[i].nhom; nutKN.setAttribute("data-i", i);
+  nutKN.addEventListener("click", function () { mucKN = Number(this.getAttribute("data-i")); viTriKN = 0; veKN(); });
+  document.getElementById("kn-muc").appendChild(nutKN);
+}
+document.getElementById("kn-tiep").addEventListener("click", function () {
+  if (viTriKN < KHAI_NIEM[mucKN].buoc.length - 1) viTriKN++; else if (mucKN < KHAI_NIEM.length - 1) { mucKN++; viTriKN = 0; }
+  veKN();
+});
+document.getElementById("kn-lui").addEventListener("click", function () {
+  if (viTriKN > 0) viTriKN--; else if (mucKN > 0) { mucKN--; viTriKN = KHAI_NIEM[mucKN].buoc.length - 1; }
+  veKN();
+});
+document.getElementById("kn-dau").addEventListener("click", function () { viTriKN = 0; veKN(); });
+veKN();
+
+// =====================================================================
+// PHẦN 7: LUỒNG CỰC ĐẠI (Ford-Fulkerson với BFS, theo slide tuần 13)
+// =====================================================================
+var LUONG_VD = [
+  {ten: "Ví dụ slide 12 (0 → 5)", s: 0, t: 5, n: 6,
+   vt: [[0, 1], [1.5, 0], [1.5, 2], [3.2, 0], [3.2, 2], [4.7, 1]],
+   c: [[0,1,16],[0,2,13],[1,2,10],[1,3,12],[2,1,4],[2,4,14],[3,2,9],[3,5,20],[4,3,7],[4,5,14]]},
+  {ten: "Ví dụ mở đầu (s → t = 9)", s: 0, t: 3, n: 4, ten2: ["s", "a", "b", "t"],
+   vt: [[0, 1], [1.7, 0], [1.7, 2], [3.4, 1]],
+   c: [[0,1,10],[1,3,4],[0,2,5],[2,3,8]]},
+  {ten: "Bài trong code (slide 11)", s: 0, t: 5, n: 6,
+   vt: [[0, 1], [1.5, 0], [1.5, 2], [3.2, 0], [3.2, 2], [4.7, 1]],
+   c: [[0,1,10],[0,2,10],[1,2,2],[1,3,4],[1,4,8],[2,4,9],[3,5,10],[4,3,6],[4,5,10]]}
+];
+
+function luongTen(bai, v) { return bai.ten2 ? bai.ten2[v] : String(v); }
+
+function taoBuocLuong(bai) {
+  var n = bai.n, g = [], r = [], ds = [], maxFlow = 0, lan = 0, lichSu = [];
+  for (var i = 0; i < n; i++) { g[i] = []; r[i] = []; for (var j = 0; j < n; j++) { g[i][j] = 0; r[i][j] = 0; } }
+  for (var i = 0; i < bai.c.length; i++) { g[bai.c[i][0]][bai.c[i][1]] = bai.c[i][2]; r[bai.c[i][0]][bai.c[i][1]] = bai.c[i][2]; }
+  function sao(m) { var k = []; for (var i = 0; i < n; i++) k.push(m[i].slice()); return k; }
+  function chup(ten, moTa, them) {
+    var b = {r: sao(r), ten: ten, moTa: moTa, duong: [], doi: {}, dau: false, cat: null, flow: false, lichSu: lichSu.slice()};
+    for (var k in them) b[k] = them[k];
+    ds.push(b);
+  }
+  chup("Bắt đầu", "Ban đầu <b>rGraph = graph</b> (chưa có luồng nào) và <b>max_flow = 0</b>. Số trên cạnh là chỗ còn trống. Bấm <b>Tiếp</b> để tìm đường tăng luồng.");
+  while (true) {
+    // BFS (đúng như code slide: lấy đỉnh đầu hàng đợi, duyệt v tăng dần, gặp t thì dừng)
+    var visited = [], parent = [], q = [bai.s], thuTu = [], tim = false;
+    for (var i = 0; i < n; i++) { visited[i] = false; parent[i] = -1; }
+    visited[bai.s] = true;
+    var dau = 0;
+    while (dau < q.length && !tim) {
+      var u = q[dau++]; thuTu.push(luongTen(bai, u));
+      for (var v = 0; v < n; v++) {
+        if (!visited[v] && r[u][v] > 0) {
+          parent[v] = u;
+          if (v === bai.t) { tim = true; break; }
+          visited[v] = true; q.push(v);
+        }
+      }
+    }
+    lan++;
+    if (!tim) {
+      var S = [];
+      for (var i = 0; i < n; i++) if (visited[i]) S.push(i);
+      var cat = [], tongCat = 0;
+      for (var i = 0; i < bai.c.length; i++) if (visited[bai.c[i][0]] && !visited[bai.c[i][1]]) { cat.push(bai.c[i][0] + ">" + bai.c[i][1]); tongCat += bai.c[i][2]; }
+      chup("Lần " + lan + ": hết đường", "BFS từ " + luongTen(bai, bai.s) + " chỉ đến được <b>{" + S.map(function (x) { return luongTen(bai, x); }).join(", ") + "}</b>, không cạnh nào có rGraph &gt; 0 đi ra khỏi tập này → <b>không còn đường tăng luồng</b>, BFS trả về false. <b>Luồng cực đại = " + maxFlow + "</b>.", {dau: true, S: S, lichSu: lichSu.slice()});
+      var S2 = S.slice();
+      chup("Kết quả: f / c trên từng cạnh", "Luồng trên mỗi cạnh = sức chứa − chỗ còn trống, hiển thị <b>f/c</b>; cạnh <span class=\"do\">đỏ</span> là cạnh <b>đã đầy</b>. Tập S = {" + S2.map(function (x) { return luongTen(bai, x); }).join(", ") + "} là phía của nguồn. <b>Lát cắt nhỏ nhất</b>: các cạnh đi từ S ra ngoài đều đầy, tổng sức chứa = " + (cat.length ? bai.c.filter(function (e) { return visited[e[0]] && !visited[e[1]]; }).map(function (e) { return e[2]; }).join(" + ") + " = <b>" + tongCat + "</b>" : "0") + " = luồng cực đại (định lý max-flow min-cut).", {flow: true, S: S2, cat: cat});
+      break;
+    }
+    var duong = [], v = bai.t, pf = 1e9, tenDuong = [luongTen(bai, bai.t)];
+    while (v !== bai.s) { var u2 = parent[v]; duong.push(u2 + ">" + v); pf = Math.min(pf, r[u2][v]); v = u2; tenDuong.push(luongTen(bai, v)); }
+    tenDuong.reverse();
+    var cacCanh = [], nut = 0, w = bai.t;
+    while (w !== bai.s) { cacCanh.unshift({u: parent[w], v: w, c: r[parent[w]][w]}); w = parent[w]; }
+    var moTaCanh = cacCanh.map(function (e) { return luongTen(bai, e.u) + "→" + luongTen(bai, e.v) + " = " + e.c; }).join(", ");
+    var nghen = cacCanh.filter(function (e) { return e.c === pf; })[0];
+    chup("Lần " + lan + ": BFS tìm đường", "BFS (thứ tự thăm: " + thuTu.join(", ") + ") tìm được đường <b>" + tenDuong.join(" → ") + "</b> (màu cam). Chỗ trống từng cạnh: " + moTaCanh + ". <b>path_flow = min = " + pf + "</b>, cạnh nghẽn là " + luongTen(bai, nghen.u) + "→" + luongTen(bai, nghen.v) + ".", {duong: duong});
+    var doi = {};
+    for (var i = 0; i < duong.length; i++) {
+      var pp = duong[i].split(">"), a = Number(pp[0]), b = Number(pp[1]);
+      r[a][b] -= pf; r[b][a] += pf; doi[a + ">" + b] = 1; doi[b + ">" + a] = 1;
+    }
+    maxFlow += pf;
+    lichSu.push({lan: lan, duong: tenDuong.join(" → "), pf: pf, tong: maxFlow});
+    chup("Lần " + lan + ": cập nhật", "Mỗi cạnh trên đường: <b>rGraph[u][v] −= " + pf + "</b> (cạnh xuôi giảm), <b>rGraph[v][u] += " + pf + "</b> (cạnh ngược tăng). <b>max_flow</b> = " + (maxFlow - pf) + " + " + pf + " = <b>" + maxFlow + "</b>.", {doi: doi, lichSu: lichSu.slice()});
+  }
+  return ds;
+}
+
+function veLuong(bai, b) {
+  var O = 92, R = 19, LE = 34, k, maxX = 0, maxY = 0;
+  for (var i = 0; i < bai.n; i++) { maxX = Math.max(maxX, bai.vt[i][0]); maxY = Math.max(maxY, bai.vt[i][1]); }
+  function X(i) { return LE + bai.vt[i][0] * O; }
+  function Y(i) { return LE + bai.vt[i][1] * O; }
+  var w = LE * 2 + maxX * O, h = LE * 2 + maxY * O;
+  var s = '<svg class="khung-ve ve" viewBox="0 0 ' + w + ' ' + h + '" style="min-height:0"><defs><marker id="mt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a2433"/></marker><marker id="mt2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e67e22"/></marker><marker id="mt3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8bd"/></marker><marker id="mt4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>';
+  var g = [];
+  for (var i = 0; i < bai.n; i++) { g[i] = []; for (var j = 0; j < bai.n; j++) g[i][j] = 0; }
+  for (var i = 0; i < bai.c.length; i++) g[bai.c[i][0]][bai.c[i][1]] = bai.c[i][2];
+  for (var u = 0; u < bai.n; u++) for (var v = 0; v < bai.n; v++) {
+    var coGoc = g[u][v] > 0, val = b.r[u][v];
+    if (b.flow) { if (!coGoc) continue; val = Math.max(0, g[u][v] - b.r[u][v]); }
+    else if (val <= 0 && !coGoc) continue;
+    var x1 = X(u), y1 = Y(u), x2 = X(v), y2 = Y(v), dx = x2 - x1, dy = y2 - y1, dd = Math.sqrt(dx * dx + dy * dy);
+    var nx = -dy / dd * 7, ny = dx / dd * 7;
+    var tren = b.duong.indexOf(u + ">" + v) >= 0, doi = b.doi[u + ">" + v];
+    var day = b.flow ? val >= g[u][v] : false;
+    var mau = tren ? "#e67e22" : (b.flow ? (day ? "#c0392b" : "#1a2433") : (coGoc ? (val > 0 ? "#1a2433" : "#d3dbe8") : "#9aa8bd"));
+    var mk = tren ? "mt2" : (b.flow ? (day ? "mt4" : "mt1") : (coGoc ? "mt1" : "mt3"));
+    s += '<line x1="' + (x1 + dx / dd * R + nx) + '" y1="' + (y1 + dy / dd * R + ny) + '" x2="' + (x2 - dx / dd * (R + 3) + nx) + '" y2="' + (y2 - dy / dd * (R + 3) + ny) + '" stroke="' + mau + '" stroke-width="' + (tren ? 4 : 2.4) + '"' + (coGoc ? '' : ' stroke-dasharray="5 4"') + ' marker-end="url(#' + mk + ')"/>';
+    var mx = (x1 + x2) / 2 + nx * 2.1, my = (y1 + y2) / 2 + ny * 2.1;
+    var chu = b.flow ? val + "/" + g[u][v] : val;
+    s += '<text x="' + mx + '" y="' + (my + 4) + '" style="font:700 13px Arial;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;fill:' + (doi ? "#1b7f45" : mau) + '">' + chu + '</text>';
+  }
+  for (var i = 0; i < bai.n; i++) {
+    var trongS = b.S && b.S.indexOf(i) >= 0;
+    var fill = i === bai.s ? "#1565C0" : (i === bai.t ? "#1a2433" : (trongS ? "#e3eefb" : "#fff")), chu = (i === bai.s || i === bai.t) ? "#fff" : "#1a2433";
+    s += '<circle cx="' + X(i) + '" cy="' + Y(i) + '" r="' + R + '" fill="' + fill + '" stroke="' + (i === bai.t ? "#1a2433" : "#1565C0") + '" stroke-width="2.5"/>';
+    s += '<text x="' + X(i) + '" y="' + (Y(i) + 5) + '" style="font:700 15px Arial;text-anchor:middle;fill:' + chu + '">' + luongTen(bai, i) + '</text>';
+  }
+  return s + '</svg>';
+}
+
+var baiLuong = null, buocLuong = [], viTriLuong = 0;
+function veLuongBuoc() {
+  var b = buocLuong[viTriLuong];
+  document.getElementById("lu-ve").innerHTML = veLuong(baiLuong, b);
+  document.getElementById("lu-ten").textContent = b.ten;
+  document.getElementById("lu-mota").innerHTML = b.moTa;
+  var h = "";
+  if (b.lichSu.length) {
+    h += '<div class="tieu">Các lần tăng luồng</div><table class="bang-nho"><tr><th>Lần</th><th>Đường</th><th>path_flow</th><th>max_flow</th></tr>';
+    for (var i = 0; i < b.lichSu.length; i++) h += '<tr><td>' + b.lichSu[i].lan + '</td><td>' + b.lichSu[i].duong + '</td><td>' + b.lichSu[i].pf + '</td><td>' + b.lichSu[i].tong + '</td></tr>';
+    h += '</table>';
+  }
+  document.getElementById("lu-bang").innerHTML = h;
+  document.getElementById("lu-so").textContent = "Bước " + (viTriLuong + 1) + "/" + buocLuong.length;
+  document.getElementById("lu-lui").disabled = viTriLuong === 0;
+  document.getElementById("lu-dau").disabled = viTriLuong === 0;
+  document.getElementById("lu-tiep").disabled = viTriLuong === buocLuong.length - 1;
+}
+function chayLuong(i) {
+  baiLuong = LUONG_VD[i]; buocLuong = taoBuocLuong(baiLuong); viTriLuong = 0;
+  var chips = document.querySelectorAll("#lu-vi-du .chip");
+  for (var k = 0; k < chips.length; k++) chips[k].classList.toggle("dang", k === i);
+  veLuongBuoc();
+}
+for (var i = 0; i < LUONG_VD.length; i++) {
+  var nutLu = document.createElement("button");
+  nutLu.className = "chip"; nutLu.textContent = LUONG_VD[i].ten; nutLu.setAttribute("data-i", i);
+  nutLu.addEventListener("click", function () { chayLuong(Number(this.getAttribute("data-i"))); });
+  document.getElementById("lu-vi-du").appendChild(nutLu);
+}
+document.getElementById("lu-tiep").addEventListener("click", function () { if (viTriLuong < buocLuong.length - 1) { viTriLuong++; veLuongBuoc(); } });
+document.getElementById("lu-lui").addEventListener("click", function () { if (viTriLuong > 0) { viTriLuong--; veLuongBuoc(); } });
+document.getElementById("lu-dau").addEventListener("click", function () { viTriLuong = 0; veLuongBuoc(); });
+chayLuong(0);
+
+// =====================================================================
+// GẮN SỰ KIỆN
+// =====================================================================
+var TAB_HOP_LE = ["avl", "hungarian", "dfs", "bfs", "prim", "kruskal", "dijkstra", "floyd", "thamlam", "doden", "khainiem", "luong"];
+var tabHienTai = "avl";
+function chonTab(ten) {
+  if (TAB_HOP_LE.indexOf(ten) < 0) ten = "avl";
+  tabHienTai = ten;
+  document.getElementById("phan-avl").hidden = ten !== "avl";
+  document.getElementById("phan-hung").hidden = ten !== "hungarian";
+  var laDoThi = ["dfs", "bfs", "prim", "kruskal", "dijkstra", "floyd"].indexOf(ten) >= 0;
+  document.getElementById("phan-doden").hidden = ten !== "doden";
+  document.getElementById("phan-luong").hidden = ten !== "luong";
+  document.getElementById("phan-khainiem").hidden = ten !== "khainiem";
+  document.getElementById("phan-dothi").hidden = !laDoThi;
+  document.getElementById("phan-thamlam").hidden = ten !== "thamlam";
+  var nut = document.querySelectorAll(".tabs button");
+  for (var i = 0; i < nut.length; i++) nut[i].setAttribute("aria-selected", nut[i].getAttribute("data-tab") === ten ? "true" : "false");
+  if (laDoThi && thuatToan !== ten) chayDoThi(ten, 0);
+}
+var nutTab = document.querySelectorAll(".tabs button");
+for (var i = 0; i < nutTab.length; i++) nutTab[i].addEventListener("click", function () { location.hash = this.getAttribute("data-tab"); chonTab(this.getAttribute("data-tab")); });
+window.addEventListener("hashchange", function () { chonTab(location.hash.slice(1)); });
+
+var chipAVL = document.querySelectorAll("#phan-avl .chip");
+for (var i = 0; i < chipAVL.length; i++) chipAVL[i].addEventListener("click", function () { chayAVL(this.getAttribute("data-day")); });
+document.getElementById("nut-chay-avl").addEventListener("click", function () { chayAVL(document.getElementById("o-day").value); });
+document.getElementById("o-day").addEventListener("keydown", function (e) { if (e.key === "Enter") chayAVL(this.value); });
+document.getElementById("avl-tiep").addEventListener("click", function () { if (viTriAVL < buocAVL.length - 1) { viTriAVL++; hienBuocAVL(true); } });
+document.getElementById("avl-lui").addEventListener("click", function () { if (viTriAVL > 0) { viTriAVL--; hienBuocAVL(true); } });
+document.getElementById("avl-dau").addEventListener("click", function () { viTriAVL = 0; hienBuocAVL(false); });
+
+var chipHung = document.querySelectorAll("#phan-hung .chip");
+for (var i = 0; i < chipHung.length; i++) chipHung[i].addEventListener("click", function () {
+  for (var k = 0; k < chipHung.length; k++) chipHung[k].classList.remove("dang");
+  this.classList.add("dang");
+  var d = this.getAttribute("data-mt");
+  if (d === "slide") chayHung("80 40 50 46\n40 70 20 25\n30 10 20 30\n35 20 25 30", TEN_SLIDE);
+  else chayHung(d, null);
+});
+document.getElementById("nut-chay-hung").addEventListener("click", function () {
+  for (var k = 0; k < chipHung.length; k++) chipHung[k].classList.remove("dang");
+  chayHung(document.getElementById("o-mt").value, null);
+});
+document.getElementById("hung-tiep").addEventListener("click", function () { if (viTriHung < buocHung.length - 1) { viTriHung++; veHung(); } });
+document.getElementById("hung-lui").addEventListener("click", function () { if (viTriHung > 0) { viTriHung--; veHung(); } });
+document.getElementById("hung-dau").addEventListener("click", function () { viTriHung = 0; veHung(); });
+
+// Phím mũi tên trái/phải để lùi/tiếp
+document.addEventListener("keydown", function (e) {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  var TIEN = {avl: "avl", hungarian: "hung", thamlam: "tl", doden: "rb", khainiem: "kn", luong: "lu"};
+  var tien = TIEN[tabHienTai] || "dt";
+  if (e.key === "ArrowRight") document.getElementById(tien + "-tiep").click();
+  if (e.key === "ArrowLeft") document.getElementById(tien + "-lui").click();
+});
+
+chayAVL("40,20,60,10,30,25");
+chipHung[0].classList.add("dang");
+chayHung("80 40 50 46\n40 70 20 25\n30 10 20 30\n35 20 25 30", TEN_SLIDE);
+chonTab(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
