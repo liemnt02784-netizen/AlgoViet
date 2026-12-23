@@ -639,3 +639,23 @@ mark, .huy-hieu { background: var(--xanh-nhat); }
 /* Ẩn thanh cuộn của cả trang. Vẫn cuộn được bằng chuột, bàn di, phím mũi tên và cảm ứng. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
+
+/* ---------- Thanh bên trang học: tên nhóm đậm có hình, bài nằm thụt vào theo một đường kẻ ---------- */
+.thanh-ben { padding: 18px 14px 28px; border-right: 2.5px solid var(--den); }
+@media (min-width: 901px) {
+  .thanh-ben { position: sticky; top: 63px; align-self: start; height: calc(100vh - 63px); overflow-y: auto; scrollbar-width: none; }
+}
+.nhom-ben + .nhom-ben { margin-top: 18px; }
+.thanh-ben .nhom-ben h3 {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 6px;
+  font-size: 16px; font-weight: 800; line-height: 1.25; letter-spacing: -0.2px; text-transform: none; color: var(--den);
+}
+.nhom-ben h3 svg { flex: none; width: 40px; height: 32px; padding: 2px; background: var(--xanh-nhat); border: 2px solid var(--den); border-radius: 8px; }
+.nhom-ben a { margin-left: 18px; padding: 6px 12px; border-left: 2.5px solid var(--vien); border-radius: 0 8px 8px 0; font-weight: 500; }
+.nhom-ben a:hover { border-left-color: var(--xanh); color: var(--xanh-dam); }
+.nhom-ben a.dang-chon { margin: 4px 4px 4px 18px; border: 2px solid var(--den); border-radius: 8px; box-shadow: 3px 3px 0 var(--den); font-weight: 700; }
+.nhom-ben a.dang-chon:hover { color: #fff; background: var(--xanh); }
+
+/* ---------- Merge Sort: hàng output nằm dưới các cột, luôn chừa sẵn chỗ để hình không nhảy ---------- */
+.san-khau:has(> .day-cot + .khung-heap) { flex-direction: column; align-items: safe center; justify-content: flex-end; padding-bottom: 10px; }
+.day-cot + .khung-heap { margin: 0 auto; min-height: 110px; display: flow-root; }

@@ -292,6 +292,7 @@
     $("ss-mau").innerHTML = h;
 
     $("ss-hai-bai").hidden = !cap.tuChon;
+    $("ss-hai").classList.toggle("sap-xep", !!cap.tuChon);
     if (cap.tuChon) layHaiBaiSapXep();
     dienTen();
     nap();

@@ -8,7 +8,7 @@ window.AlgoViet = window.AlgoViet || { thuatToan: {} };
 
 window.AlgoViet.danhSach = [
   {
-    nhom: "Tìm kiếm và so sánh", gioiThieu: "Bài mở đầu, làm quen với cách xem từng bước.", hinh: "cot",
+    nhom: "Tìm kiếm và so sánh", gioiThieu: "Bài mở đầu, làm quen với cách xem từng bước.", hinh: "tim",
     muc: [
       { id: "tim-min", ten: "Tìm số nhỏ nhất", doPhucTap: "O(n)", doKho: "Dễ", co: true,
         moTa: "So sánh tuần tự hoặc chia cặp đấu loại để tìm phần tử nhỏ nhất." },
@@ -72,11 +72,11 @@ window.AlgoViet.danhSach = [
 
 // Hình minh họa nhỏ cho mỗi nhóm (SVG, dùng màu xanh của giao diện)
 window.AlgoViet.hinhNhom = {
-  cot: '<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="18" width="10" height="20" rx="2" fill="#CBD5E1"/><rect x="18" y="26" width="10" height="12" rx="2" fill="#F59E0B"/><rect x="32" y="6" width="10" height="32" rx="2" fill="#CBD5E1"/><rect x="46" y="14" width="10" height="24" rx="2" fill="#1565C0"/></svg>',
-  cay: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 8 L16 22 M32 8 L48 22 M16 22 L9 34 M16 22 L23 34" stroke="#90A4BE" stroke-width="2"/><circle cx="32" cy="8" r="5" fill="#1565C0"/><circle cx="16" cy="22" r="5" fill="#F59E0B"/><circle cx="48" cy="22" r="5" fill="#CBD5E1"/><circle cx="9" cy="34" r="4" fill="#CBD5E1"/><circle cx="23" cy="34" r="4" fill="#CBD5E1"/></svg>',
-  luoi: '<svg viewBox="0 0 64 40" aria-hidden="true"><g fill="#CBD5E1"><rect x="10" y="4" width="10" height="9" rx="2"/><rect x="23" y="4" width="10" height="9" rx="2"/><rect x="36" y="4" width="10" height="9" rx="2"/><rect x="10" y="16" width="10" height="9" rx="2"/><rect x="36" y="16" width="10" height="9" rx="2"/><rect x="10" y="28" width="10" height="9" rx="2"/><rect x="23" y="28" width="10" height="9" rx="2"/></g><rect x="23" y="16" width="10" height="9" rx="2" fill="#1565C0"/><rect x="36" y="28" width="10" height="9" rx="2" fill="#16A34A"/></svg>',
-  "do-thi": '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M12 10 L32 8 L52 14 M12 10 L20 30 M32 8 L20 30 M32 8 L46 32 M52 14 L46 32" stroke="#90A4BE" stroke-width="2" fill="none"/><circle cx="12" cy="10" r="5" fill="#1565C0"/><circle cx="32" cy="8" r="5" fill="#F59E0B"/><circle cx="52" cy="14" r="5" fill="#CBD5E1"/><circle cx="20" cy="30" r="5" fill="#CBD5E1"/><circle cx="46" cy="32" r="5" fill="#16A34A"/></svg>',
-  "duong-cong": '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 36 H58 M6 36 V4" stroke="#90A4BE" stroke-width="2"/><path d="M8 34 L56 26" stroke="#16A34A" stroke-width="2.5" fill="none"/><path d="M8 34 Q40 32 52 6" stroke="#1565C0" stroke-width="2.5" fill="none"/><path d="M8 34 Q24 33 30 4" stroke="#F59E0B" stroke-width="2.5" fill="none"/></svg>',
+  "tim": '<svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="15" r="10" fill="#fff"/><path d="M29 23 L38 32" stroke-width="5"/><circle cx="21" cy="15" r="3.5" fill="#1565C0" stroke="none"/></g></svg>',
+  cot: '<svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="9" height="11" fill="#fff"/><rect x="19.5" y="13" width="9" height="20" fill="#60A5FA"/><rect x="33" y="4" width="9" height="29" fill="#1565C0"/></g></svg>',
+  luoi: '<svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="4" width="28" height="28" rx="2" fill="#fff"/><rect x="10" y="4" width="14" height="14" fill="#1565C0"/><rect x="24" y="18" width="14" height="14" fill="#4ADE80"/></g></svg>',
+  cay: '<svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 9 L12 27 M24 9 L36 27" fill="none"/><circle cx="24" cy="9" r="6" fill="#1565C0"/><circle cx="12" cy="27" r="6" fill="#fff"/><circle cx="36" cy="27" r="6" fill="#60A5FA"/></g></svg>',
+  "do-thi": '<svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9 H37 V27 H11 Z M11 27 L37 9" fill="none"/><circle cx="11" cy="9" r="5" fill="#1565C0"/><circle cx="37" cy="9" r="5" fill="#fff"/><circle cx="11" cy="27" r="5" fill="#fff"/><circle cx="37" cy="27" r="5" fill="#4ADE80"/></g></svg>'
 };
 
 // Vẽ thanh bên trái (dùng chung cho trang học): từng nhóm, trong mỗi nhóm là các thuật toán.
@@ -86,16 +86,22 @@ window.AlgoViet.veThanhBen = function (khung, idDangChon) {
   var html = "";
   for (var g = 0; g < window.AlgoViet.danhSach.length; g++) {
     var nhom = window.AlgoViet.danhSach[g];
-    html += "<h3>" + nhom.nhom + "</h3>";
+    html += '<div class="nhom-ben"><h3>' + window.AlgoViet.hinhNhom[nhom.hinh] + "<span>" + nhom.nhom + "</span></h3>";
     for (var m = 0; m < nhom.muc.length; m++) {
       var muc = nhom.muc[m];
       if (muc.co) {
         var lop = (muc.id === idDangChon) ? "dang-chon" : "";
-        html += '<a href="' + "hoc.html?thuat-toan=" + muc.id + '" class="' + lop + '">' + muc.ten + "</a>";
+        var tenNgan = muc.ten.split(" (")[0];   // "Kruskal (cây khung nhỏ nhất)" -> "Kruskal", tên đủ hiện khi rê chuột
+        html += '<a href="' + "hoc.html?thuat-toan=" + muc.id + '" class="' + lop + '" title="' + muc.ten + '">' + tenNgan + "</a>";
       } else {
         html += '<a class="sap-co" aria-disabled="true">' + muc.ten + " <small>sắp có</small></a>";
       }
     }
+    html += "</div>";
   }
   khung.innerHTML = html;
+
+  // Bài đang học nằm khuất phía dưới thì cuộn thanh bên tới đó
+  var dangChon = khung.querySelector(".dang-chon");
+  if (dangChon) khung.scrollTop = dangChon.offsetTop - khung.clientHeight / 2;
 };

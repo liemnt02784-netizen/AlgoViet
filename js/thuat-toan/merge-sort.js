@@ -95,6 +95,8 @@
       }
       hangO += '</div>';
       khung += '<div class="khung-heap">' + hangO + '</div>';
+    } else {
+      khung += '<div class="khung-heap"></div>';   // chưa có output: để khung trống giữ chỗ
     }
 
     sanKhau.innerHTML = khung;
