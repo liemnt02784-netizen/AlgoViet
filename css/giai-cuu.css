@@ -54,8 +54,6 @@
 
 /* ---------- Bản đồ ---------- */
 .gc-canh text { font-family: var(--font); text-anchor: middle; dominant-baseline: middle; user-select: none; }
-.gc-dat { fill: #F6FAFE; }
-.gc-song { fill: none; stroke: #DDEDFB; stroke-width: 30; }
 .gc-duong path { fill: none; stroke-linecap: round; }
 .gc-duong .gc-vien { stroke: #111827; stroke-width: 9; opacity: 0; }
 .gc-duong .gc-nen { stroke: #C3CCD8; stroke-width: 6; transition: stroke .25s; }
@@ -103,9 +101,6 @@
 .gc-den { fill: #EF4444; opacity: .75; animation: gc-coi .5s steps(1) infinite; }
 .gc-xe.tot .gc-den { fill: #F59E0B; animation: none; opacity: .5; }
 @keyframes gc-coi { 50% { fill: #3B82F6; } }
-.gc-mua { stroke: #5B87B5; stroke-width: 1.6; opacity: .55; animation: gc-roi .8s linear infinite; }
-@keyframes gc-roi { from { transform: translate(14px, -40px); } to { transform: translate(-14px, 40px); } }
-.gc-bao { pointer-events: none; }
 .gc-bon { fill: #fff; stroke: #111827; stroke-width: 3; }
 .gc-bon-nuoc { fill: #64B5F6; }
 .gc-bon-so { font-size: 30px; font-weight: 800; fill: #111827; }
@@ -157,7 +152,7 @@
   .gc-so text { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gc-mua, .gc-lac, .gc-song-bien, .gc-den, .gc-duong .gc-chay { animation: none !important; }
+  .gc-lac, .gc-song-bien, .gc-den, .gc-duong .gc-chay { animation: none !important; }
 }
 
 /* ---------- Màn chạy từng bước: đường thường mờ và mảnh, đường đang nói tới đậm và to ---------- */
@@ -174,7 +169,6 @@
 .gc-so.xet rect, .gc-so.duong rect { fill: #F59E0B; }
 .gc-so.loai rect { fill: #FECACA; }
 .gc-noi.chon .gc-o { fill: #F59E0B; stroke-width: 5; }
-.gc-canh.dang-chay .gc-bao { display: none; }
 .gc-giang { margin-top: 16px; padding: 14px 18px; background: #fff; border: 3px solid var(--den); border-radius: 16px; box-shadow: 6px 6px 0 var(--den); }
 .gc-giang[hidden] { display: none; }
 .gc-giang p { margin: 0; line-height: 1.6; }
@@ -205,8 +199,6 @@
 .gc-than { scroll-margin-top: 84px; }
 
 /* ---------- Ba bản đồ khác nhau: đường nhựa, dây điện, ống nước ---------- */
-.gc-vung { fill: none; stroke: #E3EDF8; stroke-width: 26; }
-.gc-ho { fill: #D6EAFB; stroke: #BBDDF8; stroke-width: 5; }
 .gc-dien .gc-duong:not([class*=" "]) .gc-nen, .gc-dien .gc-duong .gc-nen { stroke-linecap: butt; }
 .gc-dien .gc-nen { stroke-width: 3.5; stroke-dasharray: 10 7; }
 .gc-dien .lay .gc-nen, .gc-dien .xet .gc-nen, .gc-dien .loai .gc-nen, .gc-dien .dien .gc-nen { stroke-dasharray: none; }
@@ -229,10 +221,10 @@
 .so-doi .gc-trai { position: relative; top: 0; }
 .gc-doi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
 .gc-doi[hidden] { display: none; }
-.gc-doi figure { margin: 0; min-width: 0; }
-.gc-doi figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-bottom: 8px; padding: 8px 14px; font-weight: 700; border: 2.5px solid var(--den); border-radius: 10px; }
-.gc-doi .sai figcaption { background: #FEE2E2; }
-.gc-doi .dung figcaption { background: #D1FAE5; }
+.gc-doi .gc-ben { margin: 0; min-width: 0; }
+.gc-doi .gc-ten-ben { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-bottom: 8px; padding: 8px 14px; font-weight: 700; border: 2.5px solid var(--den); border-radius: 10px; }
+.gc-doi .sai .gc-ten-ben { background: #FEE2E2; }
+.gc-doi .dung .gc-ten-ben { background: #D1FAE5; }
 .gc-doi .gc-chu-giai { grid-column: 1 / -1; margin: 0; }
 .gc-chu-giai .dien { background: #FBBF24; } .gc-chu-giai .thieu { background: repeating-linear-gradient(90deg, #DC2626 0 4px, #fff 4px 8px); }
 .gc-hai-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
@@ -255,3 +247,28 @@
 .gc-phai h2 .gc-icon { width: 46px; height: 46px; vertical-align: middle; }
 @media (max-width: 720px) { .gc-trang h1 { font-size: 24px; } }
 .gc-phai .gc-la-gi + .gc-chot { margin-top: 12px; } .gc-phai > .gc-la-gi { margin-top: 12px; }
+
+/* ---------- Nền bản đồ (js/giai-cuu/nen-ban-do.js): để nhạt cho đường và số nổi lên ---------- */
+.gc-canh-nen { pointer-events: none; }
+.gc-canh-nen path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gc-canh-nen .gc-dat { fill: #EAF1F8; }
+.gc-canh-nen .gc-pho { stroke: #FFFFFF; stroke-width: 7; }
+.gc-canh-nen .gc-co { fill: #DBEFDF; }
+.gc-canh-nen .gc-bo-song { stroke: #FFFFFF; stroke-width: 46; }
+.gc-canh-nen .gc-song { stroke: #BFDFF8; stroke-width: 36; }
+.gc-canh-nen .gc-gon { stroke: #8CC3EE; stroke-width: 2.5; }
+.gc-canh-nen .gc-than-cay { stroke: #A9A29A; stroke-width: 3; }
+.gc-canh-nen .gc-tan-cay { fill: #A8D5B2; }
+.gc-dien .gc-canh-nen .gc-dat { fill: #E3F1FC; }
+.gc-canh-nen .gc-doi-1 { fill: #E4F3E9; }
+.gc-canh-nen .gc-doi-2 { fill: #D8EDDF; }
+.gc-canh-nen .gc-doi-3 { fill: #CBE6D4; }
+.gc-nuoc .gc-canh-nen .gc-dat { fill: #F5F0EA; }
+.gc-canh-nen .gc-nut-dat { stroke: #DDD2C5; stroke-width: 2.5; }
+.gc-canh-nen .gc-ho-can { fill: #E9DFD3; }
+.gc-canh-nen .gc-ho { fill: #BFDFF8; }
+.gc-canh-nen .gc-luong { stroke: #CFE0BF; stroke-width: 9; }
+/* Đường trên nền có màu: đậm hơn một chút, tên địa điểm có viền trắng để dễ đọc */
+.gc-duong .gc-nen { stroke: #8FA1B6; }
+.gc-duong.bo .gc-nen, .gc-duong.kho .gc-nen { stroke: #BCC7D4; }
+.gc-ten { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }

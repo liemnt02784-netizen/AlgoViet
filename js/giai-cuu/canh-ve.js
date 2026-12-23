@@ -33,8 +33,8 @@
     }
     function huy() { for (var i = 0; i < henGio.length; i++) clearInterval(henGio[i]); henGio = []; }
 
-    // ---------- Dựng cảnh lúc đầu. muc = số nhiệm vụ đã xong, coDien = đã có điện chưa ----------
-    function dung(tinhHuong, deBai, muc, coDien) {
+    // ---------- Dựng cảnh lúc đầu. coDien = đã có điện chưa ----------
+    function dung(tinhHuong, deBai, coDien) {
       huy();
       th = tinhHuong; de = deBai; du = deBai.du;
       svg.innerHTML = "";
@@ -43,34 +43,11 @@
       if (th.canh === "ban-do") veBanDo();
       else if (th.canh === "ma-tran") veMaTran({ M: du.M, o: {}, hang: {}, cot: {} });
       else veThuyen({ lay: [0, 0, 0, 0, 0], diem: 0, kg: 0 });
-      veBao(muc);
-    }
-
-    // Mây đen và mưa: càng xong nhiều nhiệm vụ trời càng quang
-    function veBao(muc) {
-      var con = 5 - muc;
-      if (con <= 0) return;
-      var g = the("g", { "class": "gc-bao" });
-      for (var i = 0; i < con * 4; i++) {
-        var x = (i * 137) % 860, y = (i * 83) % 480;
-        g.appendChild(the("line", { x1: x, y1: y, x2: x - 7, y2: y + 20, "class": "gc-mua", style: "animation-delay:-" + (i * 0.13 % 1).toFixed(2) + "s" }));
-      }
-      svg.appendChild(g);
     }
 
     // ================= CẢNH 1: BẢN ĐỒ =================
     function veBanDo() {
-      svg.appendChild(the("rect", { width: 800, height: 480, "class": "gc-dat" }));
-      // Nền riêng của từng bản đồ, để nhạt cho khỏi rối
-      if (th.id === "cap-cuu") {
-        svg.appendChild(the("path", { d: "M-10 285 C 60 250, 150 330, 195 490", "class": "gc-song" }));
-        svg.appendChild(the("path", { d: "M400 -10 C 430 60, 560 90, 620 60 S 760 40, 810 90", "class": "gc-song" }));
-      } else if (th.id === "dien") {
-        svg.appendChild(the("ellipse", { cx: 400, cy: 245, rx: 370, ry: 205, "class": "gc-vung" }));
-        svg.appendChild(the("ellipse", { cx: 400, cy: 245, rx: 190, ry: 105, "class": "gc-vung" }));
-      } else {
-        svg.appendChild(the("path", { d: "M-10 60 C 90 70, 170 130, 165 240 S 90 420, -10 425 Z", "class": "gc-ho" }));
-      }
+      GC.veNen(svg, th.id);        // nền riêng của từng bản đồ (nen-ban-do.js)
       lopDuong = svg.appendChild(the("g", {}));
       lopNut = svg.appendChild(the("g", {}));
       lopFx = svg.appendChild(the("g", { "class": "gc-fx" }));
@@ -311,7 +288,7 @@
 
     // ================= HÀM DÙNG CHUNG =================
     function hienBuoc(b) {
-      svg.classList.add("dang-chay");      // đang giảng bài: cất mưa đi cho dễ nhìn
+      svg.classList.add("dang-chay");      // đang giảng bài: thu gọn bản đồ để còn chỗ cho lời giải thích
       if (lopFx) lopFx.innerHTML = "";
       if (th.canh === "ban-do") hienBanDo(b);
       else if (th.canh === "ma-tran") veMaTran(b);

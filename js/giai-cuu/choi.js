@@ -61,7 +61,7 @@
 
     function manDe() {
       dungMay();
-      canh.dung(th, de, soXong(), !!diem.dien);
+      canh.dung(th, de, !!diem.dien);
       veDau();
       var h = '<p class="gc-nho">Nhiệm vụ ' + (vt + 1) + "/5</p><h2>" + icon(th.hinh) + " " + th.ten + "</h2><p>" + th.chuyen + "</p>" +
         '<div class="gc-mo-hinh"><b>Đưa về bài toán</b><ul>';
@@ -91,7 +91,7 @@
     function chayThuatToan(id) {
       dungMay();
       may = { c: layLuaChon(id), kq: de.kq[id], k: 0 };
-      canh.dung(th, de, soXong(), false);
+      canh.dung(th, de, false);
       o("gc-phai").innerHTML = '<p class="gc-nho">Đang chạy trên số liệu của bạn</p><h2>' + may.c.ten + "</h2>" +
         '<p class="gc-y-tuong"><b>Ý tưởng:</b> ' + GC.yTuong[id] + '</p><div class="gc-bang-buoc"></div>' + chuGiai(id);
       o("gc-giang").hidden = false;
@@ -143,7 +143,7 @@
     // ---------- Màn 2: hiệu ứng rồi kết luận ----------
     function raKetQua(id) {
       dungMay();
-      canh.dung(th, de, soXong(), false);
+      canh.dung(th, de, false);
       toiKetQua(layLuaChon(id), de.kq[id]);
     }
 
@@ -164,13 +164,13 @@
       var tot = layTot(), xong = 0, themCuaBan;
       bangDoi(true);
       o("gc-doi").innerHTML =
-        '<figure class="sai"><figcaption>✖ Cách của bạn: ' + c.ten + "<b></b></figcaption><svg></svg></figure>" +
-        '<figure class="dung"><figcaption>✔ Cách đúng: ' + cachDung().ten + "<b></b></figcaption><svg></svg></figure>" + chuGiaiDoi();
-      var hinh = o("gc-doi").querySelectorAll("svg"), so = o("gc-doi").querySelectorAll("figcaption b");
+        '<div class="gc-ben sai"><div class="gc-ten-ben">✖ Cách của bạn: ' + c.ten + '<span class="gc-so-ben"></span></div><svg></svg></div>' +
+        '<div class="gc-ben dung"><div class="gc-ten-ben">✔ Cách đúng: ' + cachDung().ten + '<span class="gc-so-ben"></span></div><svg></svg></div>' + chuGiaiDoi();
+      var hinh = o("gc-doi").querySelectorAll("svg"), so = o("gc-doi").querySelectorAll(".gc-so-ben");
       function motBen(i, k, sau) {
         var cv = GC.taoCanh(hinh[i]);
         canhDoi.push(cv);
-        cv.dung(th, de, 5, false);
+        cv.dung(th, de, false);
         cv.ketQua(k, tot, function (them) {
           so[i].textContent = k.giaTri + " " + th.donVi;
           sau(them);
@@ -267,7 +267,7 @@
       vt = -1;
       veDau();
       th = GC.tinhHuong[0]; de = GC.taoDe(th, hat[0]);
-      canh.dung(th, de, soXong(), true);
+      canh.dung(th, de, true);
       var tong = 0, h = '<p class="gc-nho">Trời đã quang</p><h2>' + icon("nang") + ' Thành phố hồi phục hoàn toàn</h2>', b = "";
       for (var i = 0; i < GC.tinhHuong.length; i++) {
         var t = GC.tinhHuong[i], ten = "";
