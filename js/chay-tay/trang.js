@@ -64,7 +64,7 @@
     cach = ten.indexOf(c) >= 0 ? c : ten[0];
     document.title = "AlgoRW - " + B.ten + " step by step";
     $("ten-bai").textContent = B.ten;
-    $("thanh-ben").querySelectorAll("a").forEach(function (a) { var dang = a.dataset.id === bai; a.classList.toggle("dang-chon", dang); if (dang) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.AlgoViet.chonThanhBen($("thanh-ben"), bai);
     $("chon-cach").innerHTML = nutChon(ten.map(function (k) { return [k, B.cach[k].ten]; }), cach);
     $("nhom-cach").hidden = ten.length < 2;
     $("nhom-day").hidden = $("nut-day").hidden = !!B.doThi; $("nhom-mau").hidden = !B.doThi;
@@ -82,7 +82,7 @@
   }
   // Thanh bên: đổi bài ngay tại chỗ, giữ Ctrl / Cmd thì mở tab mới như liên kết thường
   $("thanh-ben").onclick = function (e) {
-    var n = e.target.closest("[data-id]"); if (!n || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var n = e.target.closest("a[data-id]"); if (!n || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); this.classList.remove("mo"); $("nut-menu").setAttribute("aria-expanded", "false"); chonBai(n.dataset.id); window.scrollTo(0, 0);
   };
   $("nut-menu").onclick = function () { this.setAttribute("aria-expanded", $("thanh-ben").classList.toggle("mo")); };

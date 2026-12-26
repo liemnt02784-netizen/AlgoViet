@@ -4,6 +4,7 @@
 // AlgoViet.tuLam.giai[id](du) làm sẵn bài, trả về cùng dạng với sap-xep.js, khác ở chỗ hình là bảng tô màu tt cho do-hoa.js:
 //   ttDau, dong[i].tt, ttCuoi; dong[i].gan = lựa chọn khác cũng nhỏ nhất; cuoi = [{ nhan, loai, o }] các ô kết luận
 //   loại ô: dinh (một đỉnh), day (nhiều đỉnh theo thứ tự), tap (nhiều đỉnh, thứ tự nào cũng được), canh (kéo cạnh vào), so, lay (nút Lấy / Bỏ), kc (số, để trống nếu là ∞ hoặc đã chốt), duong
+//   kho = "stack" hoặc "queue": vẽ thêm chồng / hàng đợi bấm được (BFS, DFS)
 //   khay = [[u, v, trọng số]] các cạnh để kéo; ban = đổi khi cột thay đổi, để không đọc nhầm bài đã lưu kiểu cũ
 // Luồng cực đại có chia: true, mỗi dòng là một lần tìm đường, vẽ thành một khối riêng; hình là { g, tt } vì đồ thị đổi sau mỗi lần.
 // Việc chấm và vẽ nằm ở bang.js.
@@ -38,8 +39,8 @@
     }
     var kho = laStack ? "stack" : "queue";
     return {
-      hoi: "Duyệt " + (laStack ? "DFS" : "BFS") + " từ đỉnh " + b(du.bd) + ". Mỗi bước ghi đỉnh lấy ra, các đỉnh kề được bỏ vào " + kho + ", rồi cả " + kho + " lúc đó. " +
-        (laStack ? "Bỏ đỉnh lớn vào trước, ghi đỉnh trên cùng đầu tiên. Lấy trúng đỉnh đã duyệt vẫn tính một bước." : "Bỏ đỉnh nhỏ vào trước, ghi đỉnh đầu hàng đầu tiên.") + " Không có gì thì để trống.", ban: "2",
+      hoi: "Duyệt " + (laStack ? "DFS" : "BFS") + " từ đỉnh " + b(du.bd) + ". Mỗi bước lấy một đỉnh ra, rồi bỏ các đỉnh kề của nó vào " + kho + ". Bấm vào ô trong " + kho + " để lấy ra, bấm hoặc kéo đỉnh trên hình để bỏ vào, bảng tự ghi theo (gõ thẳng vào bảng cũng được). " +
+        (laStack ? "Bỏ đỉnh lớn vào trước. Lấy trúng đỉnh đã duyệt vẫn tính một bước." : "Bỏ đỉnh nhỏ vào trước."), ban: "2", kho: kho,
       cot: [["Lấy ra", "dinh"], ["Bỏ vào", "tap"], [laStack ? "Stack (trên cùng trước)" : "Queue (đầu hàng trước)", "day"]], dau: ["", du.bd, du.bd], ttDau: dau, dong: dong,
       cuoi: [{ nhan: "Thứ tự duyệt", loai: "day", o: thuTu }], ket: "Thứ tự duyệt: " + thuTu.join(" → ") + "."
     };

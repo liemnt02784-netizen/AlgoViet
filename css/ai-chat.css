@@ -242,8 +242,6 @@
   body.chat-ben { padding-right: var(--rong-chat, 420px); }
   body.chat-ben #ai-chat-nut-mo { display: none; }          /* đã có nút Đóng ở góc trên */
   body.chat-ben .hang { grid-template-columns: minmax(0, 1fr); }   /* code và bảng biến xếp dọc cho đỡ chật */
-  body.chat-ben .thanh-ben { padding: 20px 8px; }
-  body.chat-ben .bo-cuc { grid-template-columns: 200px minmax(0, 1fr); }
 
   /* Thanh kéo nằm đè lên mép trái */
   #ai-chat-khung.phong-to #ai-chat-keo {
