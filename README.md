@@ -1,4 +1,4 @@
-# AlgoViet
+# AlgoRW
 
 Website học thuật toán bằng cách **xem nó chạy từng bước**. Chọn một thuật toán, nhập dữ liệu của bạn, rồi theo dõi: số nào đang được so sánh, dòng code nào đang chạy, đã tốn bao nhiêu phép tính.
 
@@ -20,7 +20,7 @@ rồi mở `http://localhost:8765`.
 
 - Chạy thuật toán **từng bước**: phát, tạm dừng, tiến, lùi, kéo thanh tiến độ, chỉnh tốc độ.
 - Mỗi bước có **lời giải thích bằng tiếng Việt**, tô sáng **dòng code C++** đang chạy, bảng giá trị các biến và bộ đếm phép toán.
-- Chế độ **"Đoán bước tiếp theo"**: web dừng lại hỏi bạn trước mỗi bước quan trọng.
+- Trang **Step by step** (`stepbystep/`): tự làm từng bước sáu bài sắp xếp và năm bài đồ thị, web chấm ngay, không có code.
 - Tab **Luyện tập**: điền vào chỗ trống (web chạy thật code bạn điền rồi chấm) và sắp xếp dòng code bằng kéo thả.
 - Tab **Ý tưởng và lý thuyết** cho từng thuật toán.
 - Hướng dẫn sử dụng ngay trên trang (nút "? Hướng dẫn").

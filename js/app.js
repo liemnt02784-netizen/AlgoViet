@@ -21,7 +21,7 @@
   var TT = AV.thuatToan[id] || AV.thuatToan["tim-min"];   // TT = thuật toán đang học
 
   // 2. Điền thông tin của thuật toán lên trang
-  document.title = "AlgoViet - " + TT.ten;
+  document.title = "AlgoRW - " + TT.ten;
   $("ten-thuat-toan").textContent = TT.ten;
   $("do-phuc-tap").textContent = TT.doPhucTap;
   $("ly-thuyet").innerHTML = TT.lyThuyet;
@@ -199,7 +199,6 @@
 
     var cach = TT.cachLam[cachDangChon];
     TP.nap(cach, cach.tao(kq.so, kq.them));
-    TP.capNhatDiem();
 
     // Chú thích màu phía trên khung minh họa
     var htmlChuThich = "";
@@ -267,12 +266,27 @@
     chay();
   };
 
-  $("che-do-doan").onchange = function () {
-    TP.cheDoDoan = $("che-do-doan").checked;
-    TP.daTraLoi = {};
-    TP.capNhatDiem();
-    TP.anCauHoi();
-  };
+  // Nút "Tự làm step by step" của năm bài đồ thị: mang theo đồ thị mẫu, hoặc đồ thị tự nhập
+  if (["bfs", "dfs", "prim", "kruskal", "dijkstra"].indexOf(id) >= 0) {
+    $("nut-step").hidden = false;
+    $("nut-step").onclick = function () {
+      var duoi = "&mau=" + $("chon-mau").value;
+      if ($("chon-mau").value === "tuy") {
+        duoi += "&canh=" + encodeURIComponent($("nhap-canh").value.split("\n").map(function (d) { return d.trim(); }).filter(Boolean).join(","));
+        layDauVao().tuNhap.truong.forEach(function (t) { var v = $("tn-" + t[0]).value.trim(); if (v) duoi += "&" + t[0] + "=" + encodeURIComponent(v); });
+        if ($("co-huong").checked) duoi += "&huong=1";
+      }
+      this.href = "stepbystep/index.html?thuat-toan=" + id + duoi;
+    };
+  }
+
+  // Nút "Tự làm step by step" của sáu bài sắp xếp: mang theo dãy số đang nhập
+  if (["insertion-sort", "shell-sort", "heap-sort", "radix-sort", "quick-sort", "merge-sort"].indexOf(id) >= 0) {
+    $("nut-step").hidden = false;
+    $("nut-step").onclick = function () {
+      this.href = "stepbystep/index.html?thuat-toan=" + id + "&cach=" + cachDangChon + "&day=" + encodeURIComponent($("du-lieu").value.trim()).replace(/%20/g, "+");
+    };
+  }
 
   // ---------------------------------------------------------------
   // Các nút của trình phát
@@ -294,13 +308,11 @@
   };
   $("nut-cuoi").onclick = function () {
     TP.dung();
-    TP.anCauHoi();
     TP.vt = TP.buoc.length - 1;
     TP.hien();
   };
   $("tien-do").oninput = function () {      // kéo thanh tiến độ
     TP.dung();
-    TP.anCauHoi();
     TP.vt = Number($("tien-do").value);
     TP.hien();
   };
@@ -359,6 +371,17 @@
   if (nutMo && thamSo.get("day")) {
     $("du-lieu").value = thamSo.get("day");
     if (thamSo.get("xoa")) $("du-lieu-them").value = thamSo.get("xoa");
+  }
+  // Link từ trang Step by step: ?mau=1 mở đúng đồ thị mẫu, ?mau=tuy&canh=... mở lại đồ thị tự nhập
+  var mauMo = thamSo.get("mau"), dvMo = layDauVao();
+  if (mauMo && dvMo && (dvMo.mau[mauMo] || mauMo === "tuy" && dvMo.tuNhap && thamSo.get("canh"))) {
+    $("chon-mau").value = mauMo;
+    if (mauMo === "tuy") $("nhap-canh").value = thamSo.get("canh").split(",").join("\n");
+    capNhatTuNhap();
+    if (mauMo === "tuy") {
+      dvMo.tuNhap.truong.forEach(function (t) { $("tn-" + t[0]).value = thamSo.get(t[0]) || ""; });
+      $("co-huong").checked = thamSo.get("huong") === "1";
+    }
   }
   chay();
   AV.luyenTap.khoiTao(TT);

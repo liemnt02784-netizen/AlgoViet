@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AlgoViet - Hiểu thuật toán bằng cách nhìn nó chạy</title>
+  <title>AlgoRW - Hiểu thuật toán bằng cách nhìn nó chạy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/giao-dien.css?v=31">
+  <link rel="stylesheet" href="css/giao-dien.css?v=34">
   <link rel="stylesheet" href="css/ai-chat.css?v=11">
 </head>
 <body class="trang-chu">
   <header class="thanh-tren">
-    <a class="logo" href="index.html">Algo<span>Viet</span></a>
+    <a class="logo" href="index.html">Algo<span>RW</span></a>
     <nav class="dieu-huong" style="display:flex">
       <a href="index.html" class="dang-chon">Trang chủ</a>
-      <a href="so-sanh.html">So sánh</a>
-      <a href="kiem-tra.html">Kiểm tra</a>
+      <details class="menu-cc"><summary>Công cụ <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-cc-ds">
+        <a href="so-sanh.html"><b>So sánh</b><small>Hai thuật toán chạy cạnh nhau</small></a>
+        <a href="stepbystep/index.html"><b>Step by step</b><small>Tự làm từng bước, web chấm</small></a>
+        <a href="kiem-tra.html"><b>Kiểm tra</b><small>Đề tự luận, web chấm</small></a>
+      </div></details>
       <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
     </nav>
   </header>
@@ -38,22 +41,23 @@
 
     <section class="cach-hoc">
       <div class="buoc-hoc"><b>1</b><h3>Xem chạy từng bước</h3><p>Hình động kèm lời giải thích bằng tiếng Việt, tiến lùi tùy ý.</p></div>
-      <div class="buoc-hoc"><b>2</b><h3>Tự đoán bước tiếp theo</h3><p>Web dừng lại hỏi bạn trước mỗi bước quan trọng để kiểm tra mình đã hiểu chưa.</p></div>
+      <div class="buoc-hoc"><b>2</b><h3>Tự làm step by step</h3><p>Tự làm từng bước sáu bài sắp xếp và năm bài đồ thị, web chấm cho bạn.</p></div>
       <div class="buoc-hoc"><b>3</b><h3>Tự viết code</h3><p>Viết lại cả thuật toán bằng C, web chạy thật và chỉ ra chỗ sai, AI giải thích giúp.</p></div>
     </section>
   </main>
 
-  <footer class="chan-trang">AlgoViet · Đồ án môn Phân tích thiết kế thuật toán</footer>
+  <footer class="chan-trang">AlgoRW · Đồ án môn Phân tích thiết kế thuật toán</footer>
 
+  <script src="js/menu.js?v=1"></script>
   <script src="js/danh-sach.js?v=8"></script>
   <script src="js/trang-chu.js?v=5"></script>
   <!-- Trợ lý AI: mỗi file 1 component, khoi-dong.js phải nạp cuối -->
   <script src="js/ai-chat/mascot.js?v=7"></script>
   <script src="js/ai-chat/dinh-dang.js?v=9"></script>
-  <script src="js/ai-chat/boi-canh.js?v=8"></script>
+  <script src="js/ai-chat/boi-canh.js?v=10"></script>
   <script src="js/ai-chat/goi-server.js?v=7"></script>
-  <script src="js/ai-chat/ngoai-tuyen.js?v=7"></script>
-  <script src="js/ai-chat/giao-dien.js?v=9"></script>
+  <script src="js/ai-chat/ngoai-tuyen.js?v=8"></script>
+  <script src="js/ai-chat/giao-dien.js?v=10"></script>
   <script src="js/ai-chat/ghi-nho.js?v=1"></script>
   <script src="js/ai-chat/khoi-dong.js?v=12"></script>
 </body>

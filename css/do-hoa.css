@@ -4,16 +4,14 @@
 
 .dh { width: 100%; }
 .dh svg { display: block; width: 100%; height: auto; max-height: 460px; box-sizing: border-box;
-  border: 3px solid var(--xanh); border-radius: 18px;
-  background-color: #F7FAFF;
-  background-image: radial-gradient(#C9D8EC 1.3px, transparent 1.4px); background-size: 22px 22px;
-  box-shadow: 0 6px 0 rgba(21, 101, 192, .12), 0 10px 26px rgba(21, 101, 192, .10); }
-.dh-nut circle { filter: drop-shadow(0 2px 2px rgba(15, 40, 80, .22)); }
+  border: 3px solid var(--den); border-radius: 18px;
+  background: #fff radial-gradient(#CBD5E1 1.3px, transparent 1.4px) 0 0 / 22px 22px;
+  box-shadow: 6px 6px 0 var(--den); }
 
 /* ---------- nut ---------- */
 .dh-nut circle {
-  fill: #fff; stroke: var(--xanh); stroke-width: 2.6;
-  filter: drop-shadow(0 2px 3px rgba(13, 59, 102, 0.22));
+  fill: #fff; stroke: var(--den); stroke-width: 3;
+  filter: drop-shadow(2px 2px 0 var(--den));
   transition: fill .35s ease, stroke .35s ease, stroke-width .35s ease;
 }
 .dh-ten { font: 700 15px var(--font); fill: var(--chu); text-anchor: middle; dominant-baseline: central; pointer-events: none; transition: fill .35s; }
@@ -23,22 +21,20 @@
 .dh-nut.moi-tao { animation: dh-hien .45s ease both; }
 @keyframes dh-hien { from { opacity: 0; } to { opacity: 1; } }
 
-.dh-nut.cho circle   { fill: #FEF3C7; stroke: #F59E0B; }
-.dh-nut.dang circle  { fill: #F59E0B; stroke: #D97706; stroke-width: 3.4; }
+.dh-nut.cho circle   { fill: #FEF3C7; }
+.dh-nut.dang circle  { fill: #F59E0B; stroke-width: 3.4; }
 .dh-nut.dang .dh-ten { fill: #fff; }
-.dh-nut.dang circle  { animation: dh-nhip 1.4s ease-in-out infinite; }
-@keyframes dh-nhip { 0%, 100% { filter: drop-shadow(0 0 0 rgba(245,158,11,.0)); } 50% { filter: drop-shadow(0 0 9px rgba(245,158,11,.85)); } }
-.dh-nut.xong circle  { fill: var(--xanh); stroke: var(--xanh-dam); }
+.dh-nut.xong circle  { fill: var(--xanh); }
 .dh-nut.xong .dh-ten { fill: #fff; }
-.dh-nut.tot circle   { fill: var(--tt-xong); stroke: #0F7A36; }
+.dh-nut.tot circle   { fill: var(--tt-xong); }
 .dh-nut.tot .dh-ten  { fill: #fff; }
-.dh-nut.nguon circle { fill: var(--xanh); stroke: var(--xanh-dam); stroke-width: 4; }
+.dh-nut.nguon circle { fill: var(--xanh); stroke-width: 4; }
 .dh-nut.nguon .dh-ten { fill: #fff; }
-.dh-nut.dich circle  { fill: var(--xanh-dam); stroke: #06233F; stroke-width: 4; }
+.dh-nut.dich circle  { fill: var(--xanh-dam); stroke-width: 4; }
 .dh-nut.dich .dh-ten { fill: #fff; }
-.dh-nut.vung circle  { fill: var(--xanh-nhat); stroke: var(--xanh); }
-.dh-nut.lech circle  { fill: #FEE2E2; stroke: var(--tt-sai); stroke-width: 3.6; }
-.dh-nut.moi circle   { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 3.4; }
+.dh-nut.vung circle  { fill: var(--xanh-nhat); }
+.dh-nut.lech circle  { fill: #FCA5A5; stroke-width: 3.6; }
+.dh-nut.moi circle   { fill: #FDE68A; stroke-width: 3.4; }
 .dh-nut.mo circle    { fill: #F3F4F6; stroke: #CBD5E1; }
 .dh-nut.mo .dh-ten   { fill: #9CA3AF; }
 /* cay do den */
@@ -48,7 +44,7 @@
 .dh-nut.do.dang circle, .dh-nut.den.dang circle, .dh-nut.do.lech circle, .dh-nut.den.lech circle { stroke: #F59E0B; stroke-width: 4.2; }
 
 /* ---------- canh ---------- */
-.dh-canh line { stroke: #9FB3CE; stroke-width: 3.4; stroke-linecap: round; transition: stroke .35s ease, stroke-width .35s ease; }
+.dh-canh line { stroke: #64748B; stroke-width: 3.4; stroke-linecap: round; transition: stroke .35s ease, stroke-width .35s ease; }
 .dh-canh polygon { fill: #B6C6DA; transition: fill .35s ease; }
 .dh-nhan rect { fill: #fff; stroke: #D6E2EE; stroke-width: 1; rx: 9; transition: stroke .35s, fill .35s; }
 .dh-nhan text { font: 700 12.5px var(--font); fill: #4B5563; text-anchor: middle; dominant-baseline: central; transition: fill .35s; }
@@ -116,7 +112,6 @@ table.dh-bang td.ngang, table.dh-bang th.ngang { background: #FFF7E0; }
 
 @media (prefers-reduced-motion: reduce) {
   .dh-nut circle, .dh-canh line { transition: none; }
-  .dh-nut.dang circle { animation: none; }
 }
 
 /* mau dung cho chu thich (js/app.js doc cac bien --ten nay) */

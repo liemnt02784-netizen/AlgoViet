@@ -4,6 +4,7 @@
 // Mỗi đồ thị mẫu có:
 //   dinh : { tên đỉnh: [x, y] }   vị trí đơn vị (file do-hoa.js tự quy đổi ra điểm ảnh)
 //   canh : [ [đỉnh a, đỉnh b, trọng số], ... ]   (đồ thị không trọng số thì bỏ số thứ ba)
+//          số thứ tư (nếu có) là chỗ đặt trọng số trên cạnh, từ 0 tới 1, dùng khi hai cạnh cắt nhau ngay giữa
 //   coHuong : true nếu là đồ thị có hướng
 // Vị trí đỉnh vẽ giống hình trong slide của thầy để dễ đối chiếu.
 // =====================================================================
@@ -19,8 +20,8 @@
     },
     K36: {  // slide Kruskal trang 36
       dinh: { A: [0, 0], B: [2, 0], C: [4, 0], D: [1, 1], E: [3, 1], F: [0, 2], G: [2, 2], H: [4, 2] },
-      canh: [["A", "B", 2], ["B", "C", 5], ["A", "F", 3], ["B", "G", 3], ["B", "E", 4], ["C", "E", 2], ["C", "H", 4],
-             ["D", "E", 2], ["D", "F", 4], ["D", "G", 2], ["E", "H", 3], ["F", "G", 1], ["G", "H", 1]]
+      canh: [["A", "B", 2], ["B", "C", 5], ["A", "F", 3], ["B", "G", 3, .25], ["B", "E", 4], ["C", "E", 2], ["C", "H", 4],
+             ["D", "E", 2, .27], ["D", "F", 4], ["D", "G", 2], ["E", "H", 3], ["F", "G", 1], ["G", "H", 1]]
     },
     D7: {   // ví dụ Kruskal/Dijkstra trang 34
       dinh: { A: [1.4, 0], B: [3.4, 0], C: [0, 1], D: [2.2, 1], E: [4.8, 1], F: [1.4, 2], G: [3.4, 2] },

@@ -21,13 +21,14 @@ body.trinh-chieu { padding-right: 0 !important; }
 .trinh-chieu .hang { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .trinh-chieu .the { padding: 14px 18px; }
 .trinh-chieu .hang .the + .the { margin-top: 0; }
+.trinh-chieu .tha .tha-than { grid-template-rows: 1fr; visibility: visible; } .trinh-chieu .tha .tha-than > div { opacity: 1; transform: none; }   /* đang chiếu thì code luôn mở */
+.trinh-chieu .tha-nut { pointer-events: none; } .trinh-chieu .tha .dd-mui { display: none; } .trinh-chieu #khu-bien { position: static; }
 .trinh-chieu .dh svg { max-height: calc(100vh - 450px); min-height: 250px; }
 .trinh-chieu .san-khau:has(.dh) { border: 0; box-shadow: none; background: none; padding: 0 6px 6px 0; min-height: 0; }
 
 /* Lời giải thích và nút bấm nằm trên hình, để hình có dài thì vẫn luôn thấy chữ */
 .trinh-chieu #tab-chay > .the:nth-child(2) { display: flex; flex-direction: column; gap: 10px; }
 .trinh-chieu .giai-thich { order: -3; margin-top: 0; min-height: 92px; }
-.trinh-chieu .cau-hoi { order: -2; margin-top: 0; }
 .trinh-chieu .trinh-phat { order: -1; margin-top: 0; }
 
 /* 3. Chữ to cho người ngồi xa */

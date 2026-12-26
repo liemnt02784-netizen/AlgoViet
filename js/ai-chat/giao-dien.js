@@ -51,13 +51,13 @@
     var khung = document.createElement("section");
     khung.id = "ai-chat-khung";
     khung.hidden = true;
-    khung.setAttribute("aria-label", "Trợ lý AI AlgoViet");
+    khung.setAttribute("aria-label", "Trợ lý AI AlgoRW");
     khung.innerHTML =
       '<div id="ai-chat-keo" title="Kéo để đổi độ rộng"></div>' +
       '<header class="ai-chat-dau">' +
       '  <div class="ai-chat-dau-hinh">' + chat.svgMascot() + "</div>" +
       '  <div class="ai-chat-dau-chu">' +
-      "    <b>Trợ lý AlgoViet</b>" +
+      "    <b>Trợ lý AlgoRW</b>" +
       '    <span><i class="ai-chat-cham-xanh"></i>Hỏi về thuật toán trên trang</span>' +
       "  </div>" +
       '  <button type="button" class="ai-chat-nut-icon" id="ai-chat-nut-moi" title="Cuộc trò chuyện mới">' + chat.icon("moi") + "</button>" +
@@ -173,7 +173,7 @@
     document.getElementById("ai-chat-noi-dung").innerHTML =
       '<div class="ai-chat-chao">' +
       '  <div class="ai-chat-chao-hinh">' + chat.svgMascot() + "</div>" +
-      "  <h3>Chào bạn, mình là trợ lý AlgoViet</h3>" +
+      "  <h3>Chào bạn, mình là trợ lý AlgoRW</h3>" +
       "  <p>" +
       (document.getElementById("giai-thich")
         ? "Đang xem tới bước nào mà chưa hiểu, cứ hỏi \"vì sao\" là mình biết bạn hỏi bước đó."

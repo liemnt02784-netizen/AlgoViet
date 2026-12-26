@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AlgoViet</title>
+  <title>AlgoRW</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/giao-dien.css?v=31">
-  <link rel="stylesheet" href="css/do-hoa.css?v=3">
+  <link rel="stylesheet" href="css/giao-dien.css?v=34">
+  <link rel="stylesheet" href="css/do-hoa.css?v=4">
   <link rel="stylesheet" href="css/ai-chat.css?v=11">
-  <link rel="stylesheet" href="css/trinh-chieu.css?v=2">
+  <link rel="stylesheet" href="css/trinh-chieu.css?v=4">
 </head>
 <body>
   <header class="thanh-tren">
-    <a class="logo" href="index.html">Algo<span>Viet</span></a>
+    <a class="logo" href="index.html">Algo<span>RW</span></a>
     <nav class="dieu-huong">
       <a href="index.html">Trang chủ</a>
-      <a href="so-sanh.html">So sánh</a>
-      <a href="kiem-tra.html">Kiểm tra</a>
+      <details class="menu-cc"><summary>Công cụ <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-cc-ds">
+        <a href="so-sanh.html"><b>So sánh</b><small>Hai thuật toán chạy cạnh nhau</small></a>
+        <a href="stepbystep/index.html"><b>Step by step</b><small>Tự làm từng bước, web chấm</small></a>
+        <a href="kiem-tra.html"><b>Kiểm tra</b><small>Đề tự luận, web chấm</small></a>
+      </div></details>
       <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
     </nav>
     <button class="nut-huong-dan" id="nut-huong-dan" title="Xem hướng dẫn sử dụng" aria-label="Hướng dẫn">? <span>Hướng dẫn</span></button>
-    <button class="nut-menu" id="nut-menu" aria-label="Mở danh sách thuật toán">☰ Thuật toán</button>
+    <button class="nut-menu" id="nut-menu" aria-label="Mở danh sách thuật toán">☰ <span>Thuật toán</span></button>
   </header>
 
   <div class="bo-cuc">
@@ -59,14 +62,12 @@
               <label for="chon-mau" id="nhan-mau">Dữ liệu mẫu</label>
               <select class="o-nhap" id="chon-mau"></select>
             </div>
-            <button class="nut nut-chinh" id="nut-chay">Chạy</button>
-            <button class="nut" id="nut-mau">Ví dụ mẫu</button>
-            <button class="nut" id="nut-ngau-nhien">Ngẫu nhiên</button>
-            <label class="cong-tac" title="Web sẽ dừng lại hỏi bạn trước mỗi phép so sánh">
-              <input type="checkbox" id="che-do-doan"><span class="ray"></span>
-              <span>Đoán bước tiếp theo</span>
-            </label>
-            <span id="diem" class="huy-hieu" aria-live="polite"></span>
+            <div class="nhom-nut">
+              <button class="nut nut-chinh" id="nut-chay">Chạy</button>
+              <button class="nut" id="nut-mau">Ví dụ mẫu</button>
+              <button class="nut" id="nut-ngau-nhien">Ngẫu nhiên</button>
+              <a class="nut nut-step" id="nut-step" href="stepbystep/index.html" title="Tự làm từng bước, web chấm ngay, không có code" hidden>Tự làm step by step <svg class="icon-net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
           <div class="tu-nhap" id="khung-tu-nhap" hidden>
             <div class="nhom">
@@ -91,12 +92,6 @@
             <p id="giai-thich"></p>
           </div>
 
-          <div class="cau-hoi" id="cau-hoi" hidden>
-            <div class="tieu-de"></div>
-            <div class="lua-chon"></div>
-            <div class="phan-hoi" aria-live="polite"></div>
-          </div>
-
           <div class="trinh-phat">
             <button class="nut" id="nut-dau" title="Về đầu" aria-label="Về đầu"><svg class="icon-net" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
             <button class="nut" id="nut-lui" title="Lùi một bước (←)">◀ Lùi</button>
@@ -117,14 +112,24 @@
         </div>
 
         <div class="hang">
-          <div class="the">
-            <div class="dau-the-code">
-              <h2>Code C++</h2>
-              <button class="nut nut-nho" id="nut-ai-code" title="Nhờ trợ lý AI giải thích đoạn code này"><span class="icon-ai"></span>AI giải thích code</button>
+          <div class="cot-code">
+            <div class="the tha" id="khu-code">
+              <div class="tha-dau">
+                <h2><button type="button" class="tha-nut" aria-expanded="false" aria-controls="tha-code">Code C++<span class="dd-mui" aria-hidden="true"><svg viewBox="0 0 12 8"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+                <button class="nut nut-nho" id="nut-ai-code" title="Nhờ trợ lý AI giải thích đoạn code này"><span class="icon-ai"></span>AI giải thích code</button>
+              </div>
+              <div class="tha-than" id="tha-code"><div><pre class="code" id="code"></pre></div></div>
             </div>
-            <pre class="code" id="code"></pre>
+            <div class="the tha" id="khu-y-nghia" hidden>
+              <div class="tha-dau">
+                <h2><button type="button" class="tha-nut" aria-expanded="false" aria-controls="tha-y-nghia">Ý nghĩa các biến<span class="dd-mui" aria-hidden="true"><svg viewBox="0 0 12 8"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+              </div>
+              <div class="tha-than" id="tha-y-nghia"><div>
+                <p class="ghi-chu-nho">Bấm vào một biến để thấy nó nằm ở đâu trong code.</p>
+                <div id="y-nghia-bien"></div>
+              </div></div>
+            </div>
           </div>
-          <div class="cot-bien">
           <div class="the" id="khu-bien">
             <h2>Giá trị các biến</h2>
             <table class="bang-bien"><tbody id="bang-bien"></tbody></table>
@@ -133,12 +138,6 @@
               <div><b id="dem-gan">0</b><span>phép gán</span></div>
             </div>
             <p class="ghi-chu-nho">Chỉ đếm so sánh giữa các phần tử (không đếm điều kiện của vòng lặp), giống cách đếm trong bài học.</p>
-          </div>
-          <div class="the" id="khu-y-nghia" hidden>
-            <h2>Ý nghĩa các biến</h2>
-            <p class="ghi-chu-nho">Bấm vào một biến, ở đây hoặc trong code, để thấy nó nằm ở đâu.</p>
-            <div id="y-nghia-bien"></div>
-          </div>
           </div>
         </div>
       </section>
@@ -201,10 +200,11 @@
     </main>
   </div>
 
+  <script src="js/menu.js?v=1"></script>
   <script src="js/icon.js?v=2"></script>
   <script src="js/danh-sach.js?v=8"></script>
-  <script src="js/do-hoa.js?v=1"></script>
-  <script src="js/do-thi-mau.js?v=2"></script>
+  <script src="js/do-hoa.js?v=2"></script>
+  <script src="js/do-thi-mau.js?v=3"></script>
   <script src="js/thuat-toan/tim-min.js"></script>
   <script src="js/thuat-toan/insertion-sort.js"></script>
   <script src="js/thuat-toan/shell-sort.js"></script>
@@ -219,25 +219,26 @@
   <script src="js/thuat-toan/dijkstra.js?v=2"></script>
   <script src="js/thuat-toan/floyd.js?v=2"></script>
   <script src="js/thuat-toan/luong-cuc-dai.js"></script>
-  <script src="js/thuat-toan/avl.js?v=3"></script>
+  <script src="js/thuat-toan/avl.js?v=4"></script>
   <script src="js/thuat-toan/cay-do-den.js"></script>
   <script src="js/thuat-toan/hungarian.js"></script>
   <script src="js/thuat-toan/tham-lam.js"></script>
-  <script src="js/giai-thich-bien.js?v=2"></script>
-  <script src="js/trinh-phat.js?v=3"></script>
+  <script src="js/tha-xuong.js?v=1"></script>
+  <script src="js/giai-thich-bien.js?v=3"></script>
+  <script src="js/trinh-phat.js?v=4"></script>
   <script src="js/luyen-tap.js?v=3"></script>
   <script src="js/tu-viet.js?v=6"></script>
   <script src="js/dropdown.js?v=2"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=7"></script>
   <script src="js/trinh-chieu.js?v=1"></script>
-  <script src="js/huong-dan.js?v=2"></script>
+  <script src="js/huong-dan.js?v=4"></script>
   <!-- Trợ lý AI: mỗi file 1 component, khoi-dong.js phải nạp cuối -->
   <script src="js/ai-chat/mascot.js?v=7"></script>
   <script src="js/ai-chat/dinh-dang.js?v=9"></script>
-  <script src="js/ai-chat/boi-canh.js?v=9"></script>
+  <script src="js/ai-chat/boi-canh.js?v=10"></script>
   <script src="js/ai-chat/goi-server.js?v=7"></script>
-  <script src="js/ai-chat/ngoai-tuyen.js?v=7"></script>
-  <script src="js/ai-chat/giao-dien.js?v=9"></script>
+  <script src="js/ai-chat/ngoai-tuyen.js?v=8"></script>
+  <script src="js/ai-chat/giao-dien.js?v=10"></script>
   <script src="js/ai-chat/ghi-nho.js?v=1"></script>
   <script src="js/ai-chat/khoi-dong.js?v=12"></script>
 </body>

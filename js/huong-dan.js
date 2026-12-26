@@ -11,7 +11,7 @@
   //   tieuDe   : tiêu đề của thẻ giải thích
   //   noiDung  : nội dung giải thích
   var CAC_BUOC = [
-    { chon: null, tieuDe: "Chào bạn đến với AlgoViet",
+    { chon: null, tieuDe: "Chào bạn đến với AlgoRW",
       noiDung: "Mình sẽ chỉ nhanh cách dùng trang này trong khoảng 1 phút. Bấm Tiếp để bắt đầu, hoặc Bỏ qua nếu bạn đã biết." },
     { chon: "#chon-cach", tieuDe: "1. Chọn cách làm",
       noiDung: "Một bài toán có thể có nhiều cách giải. Bấm để đổi cách, rồi so sánh số phép tính của từng cách." },
@@ -23,12 +23,12 @@
       noiDung: "Mỗi bước có một câu nói rõ chuyện gì đang xảy ra, kèm con số cụ thể." },
     { chon: ".trinh-phat", tieuDe: "5. Điều khiển",
       noiDung: "Phát để tự chạy, Lùi và Tiến để đi từng bước, kéo thanh để nhảy tới bước bất kỳ. Phím tắt: Space, ← và →." },
-    { chon: "#code", tieuDe: "6. Code C++",
-      noiDung: "Dòng code đang chạy được tô xanh, để bạn nối hình minh họa với từng dòng code." },
+    { chon: "#khu-code", tieuDe: "6. Code C++",
+      noiDung: "Bấm để thả code xuống. Dòng code đang chạy được tô xanh, để bạn nối hình minh họa với từng dòng code." },
     { chon: "#khu-bien", tieuDe: "7. Biến và bộ đếm",
       noiDung: "Giá trị các biến sau mỗi bước (biến vừa đổi có ghi chú) và số phép so sánh, phép gán đã dùng." },
-    { chon: ".cong-tac", tieuDe: "8. Đoán bước tiếp theo",
-      noiDung: "Bật lên thì web sẽ dừng lại hỏi bạn trước mỗi bước quan trọng. Đây là cách tốt nhất để kiểm tra mình đã hiểu thật chưa." },
+    { chon: "#nut-step", tieuDe: "8. Tự làm step by step",
+      noiDung: "Sang trang tự làm: bạn tự trả lời từng bước, web chấm đúng sai. Không có code." },
     { chon: ".tab", tieuDe: "9. Ý tưởng và lý thuyết",
       noiDung: "Muốn đọc ý tưởng, ví dụ đời thường và độ phức tạp thì mở tab này." },
     { chon: "#nut-phat", tieuDe: "Sẵn sàng rồi!",

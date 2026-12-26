@@ -13,7 +13,7 @@ async function hoiAI(apiKey, danhSachTinNhan, coChu) {
       Authorization: "Bearer " + apiKey,
       "Content-Type": "application/json",
       "HTTP-Referer": "http://localhost:8765",
-      "X-Title": "AlgoViet",
+      "X-Title": "AlgoRW",
     },
     body: JSON.stringify({ model: MODEL, messages: danhSachTinNhan, temperature: 0.3, max_tokens: 1200, stream: true }),
     signal: AbortSignal.timeout(60000), // quá 60 giây thì bỏ, không để người dùng chờ mãi

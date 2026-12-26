@@ -1,5 +1,5 @@
 // =====================================================================
-// Ý NGHĨA CÁC BIẾN TRONG CODE (trang học, khung bên phải code)
+// Ý NGHĨA CÁC BIẾN TRONG CODE (trang học, khung thả xuống dưới code)
 //
 // AlgoViet.yNghiaBien["<thuật toán>/<cách làm>"] = [ [tên hàm, [[tên biến, ý nghĩa], ...]], ... ]
 //   - Mỗi hàm một nhóm, vì cùng tên i nhưng ở hai hàm có thể mang nghĩa khác nhau.
@@ -310,7 +310,6 @@
       ghim = null; $("khu-y-nghia").hidden = !ds;
       if (!ds) { nhom = []; return; }
       chiaNhom(ds, cach.code);
-      $("khu-y-nghia").closest(".hang").classList.toggle("code-ngan", cach.code.length <= 18);   // code ngắn: khung nằm ngang dưới code
       var so = 0, nhieu = ds.length > 1;
       $("y-nghia-bien").innerHTML = ds.map(function (g) {
         return (nhieu ? "<h3>" + (g[0] ? "Hàm <code>" + g[0] + "</code>" : "Dùng chung") + "</h3>" : "") + '<div class="yn-ds">' + g[1].map(function (b) {
@@ -353,10 +352,7 @@
       var t = layThe(e); if (t === null) return;
       ghim = ghim === t ? null : t; sang(ghim);
       document.querySelectorAll("#y-nghia-bien .yn-bien").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.the === ghim); });
-      if (ghim !== null && khu.id === "code") {            // khung có thể nằm khuất: chỉ cuộn bên trong khung
-        var o = $("y-nghia-bien"), b = o.querySelector('[data-the="' + ghim + '"]');
-        o.scrollTop += b.getBoundingClientRect().top - o.getBoundingClientRect().top - 40;
-      }
+      if (ghim !== null) window.AlgoViet.thaXuong.mo(khu.id === "code" ? "khu-y-nghia" : "khu-code");   // bên kia đang đóng thì mở ra
     });
   });
 })();

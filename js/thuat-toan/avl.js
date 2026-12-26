@@ -267,7 +267,7 @@
     function cao(n) { return n ? n.h : 0; }
     duyet(h.cay);
     var phu = "";
-    if (h.hienBf) phu = '<div class="dh-hang"><div class="dh-tieu" style="margin:0">Huy hiệu trên mỗi nút: bf = cao(trái) − cao(phải). Chữ đỏ dưới nút: r = nút lệch, p = con của r, x = cháu</div></div>';
+    if (h.hienBf) phu = '<p class="ghi-chu-nho">Số trên mỗi node: bf = cao(trái) − cao(phải). Chữ đỏ dưới node: r là node lệch, p là con của r, x là cháu.</p>';
     DH.ve(sanKhau, nut, canh, { rong: 720, cao: 380, phu: phu });
   }
 
@@ -332,12 +332,12 @@
       chen: [
         ["--tt-so-sanh", "Nút vừa chèn"],
         ["--tt-sai", "Nút mất cân bằng (|bf| = 2)"],
-        ["--xanh-dam", "Huy hiệu = bf"]
+        ["--xanh-dam", "Số trên node là bf"]
       ],
       xoa: [
         ["--tt-sai", "Node cần xóa, hoặc node lệch"],
         ["--tt-so-sanh", "Node lên thế chỗ"],
-        ["--xanh-dam", "Huy hiệu = bf"]
+        ["--xanh-dam", "Số trên node là bf"]
       ]
     }
   };

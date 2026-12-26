@@ -32,7 +32,7 @@
   }
 
   function noiDung(cau, bc, cheDo) {
-    if (cheDo === "gia-su") return "Phần hỏi ngược cần có AI. Trong lúc chờ, bạn bật **Đoán bước tiếp theo** ở tab Chạy thử: web cũng hỏi bạn từng bước.";
+    if (cheDo === "gia-su") return "Phần hỏi ngược cần có AI. Trong lúc chờ, bạn vào tab **Luyện tập**: web chạy thật code bạn viết rồi chỉ chỗ sai.";
 
     if (!bc) {
       var bai = timBai(cau);
@@ -47,10 +47,9 @@
 
     var ct = bc.chayThu;
     if (!ct) return "Bạn xem tab Ý tưởng & lý thuyết của bài này nhé.";
-    if (ct.cauHoiDoan && !ct.daTraLoiCauDoan) return "Bạn đang ở câu đoán: **" + ct.cauHoiDoan + "** Chọn đáp án trước, web sẽ giải thích ngay.";
 
     var TP = AlgoViet.TrinhPhat;
-    if (coTu(cau, ["tiếp theo", "tiep theo"]) && !TP.cheDoDoan && TP.buoc[TP.vt + 1]) {
+    if (coTu(cau, ["tiếp theo", "tiep theo"]) && TP.buoc[TP.vt + 1]) {
       return "**Bước tiếp theo:** " + TP.buoc[TP.vt + 1].giaiThich.replace(/<[^>]+>/g, "");
     }
     var s = "**" + ct.buoc + ":** " + String(ct.giaiThich).replace(/<[^>]+>/g, "");

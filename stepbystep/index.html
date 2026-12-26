@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <base href="../">   <!-- trang nằm trong thư mục con: mọi đường dẫn tính từ thư mục gốc -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoRW - Step by step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/giao-dien.css?v=34">
+  <link rel="stylesheet" href="css/do-hoa.css?v=4">
+  <link rel="stylesheet" href="css/kiem-tra.css?v=4">
+  <link rel="stylesheet" href="css/chay-tay.css?v=3">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="index.html">Algo<span>RW</span></a>
+    <nav class="dieu-huong" style="display:flex">
+      <a href="index.html">Trang chủ</a>
+      <details class="menu-cc"><summary class="dang-chon">Công cụ <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-cc-ds">
+        <a href="so-sanh.html"><b>So sánh</b><small>Hai thuật toán chạy cạnh nhau</small></a>
+        <a href="stepbystep/index.html" class="dang-chon" aria-current="page"><b>Step by step</b><small>Tự làm từng bước, web chấm</small></a>
+        <a href="kiem-tra.html"><b>Kiểm tra</b><small>Đề tự luận, web chấm</small></a>
+      </div></details>
+      <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
+    </nav>
+  </header>
+
+  <main class="st-trang">
+    <h1>Tự làm step by step</h1>
+    <div class="st-bai" id="chon-bai" role="group" aria-label="Chọn bài"></div>
+
+    <div class="the">
+      <div class="dieu-khien-tren">
+        <div class="nhom" id="nhom-cach" hidden><label>Cách làm</label><div class="chon-che-do" id="chon-cach"></div></div>
+        <div class="nhom" id="nhom-mau" hidden><label for="chon-mau">Đồ thị</label><select class="o-nhap" id="chon-mau"></select></div>
+        <div class="nhom" id="nhom-day"><label for="day" id="nhan-day"></label><input class="o-nhap" id="day" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="nhom-nut" id="nut-day">
+          <button class="nut nut-chinh" id="nut-lam">Làm dãy này</button>
+          <button class="nut" id="nut-mau">Ví dụ mẫu</button>
+          <button class="nut" id="nut-ngau-nhien">Ngẫu nhiên</button>
+        </div>
+      </div>
+      <div class="loi" id="loi" role="alert"></div>
+    </div>
+
+    <div class="st-hai" id="khu-sap-xep">
+      <div class="the st-lam">
+        <p class="st-y" id="y-tuong"></p>
+        <div class="giai-thich" aria-live="polite"><span class="so-buoc" id="so-buoc"></span><p id="cau"></p></div>
+        <div class="st-san-ngoai"><div class="st-san" id="san" role="group" aria-label="Các số đang xếp"></div></div>
+        <div class="st-chon" id="nut-chon"></div>
+        <div class="st-bao" id="bao" aria-live="polite"></div>
+        <div class="st-nut">
+          <button class="nut" id="nut-goi-y">Gợi ý</button>
+          <button class="nut" id="nut-lui">◀ Câu trước</button>
+          <button class="nut" id="nut-dau">Làm lại từ đầu</button>
+        </div>
+      </div>
+      <div class="the">
+        <div class="tha-dau" style="padding:0 0 10px"><h2>Ghi ra giấy</h2><a class="nut nut-nho" id="nut-code" href="hoc.html">Xem kèm code</a></div>
+        <ol id="giay"></ol>
+      </div>
+    </div>
+
+    <div class="st-hai st-dt" id="khu-do-thi" hidden>
+      <div class="the dt-hinh"><div class="san-khau" id="dt-san"></div></div>
+      <div class="the">
+        <div class="tha-dau" style="padding:0 0 10px"><h2>Tự điền từng bước</h2><a class="nut nut-nho" id="dt-code" href="hoc.html">Xem kèm code</a></div>
+        <p class="st-y" id="dt-hoi"></p>
+        <table id="dt-bang" class="dt-bang"></table>
+        <div class="dt-cuoi" id="dt-cuoi"></div>
+        <div class="st-nut">
+          <button class="nut nut-chinh" id="dt-kiem-tra">Kiểm tra</button>
+          <button class="nut" id="dt-goi-y">Gợi ý</button>
+          <button class="nut" id="dt-dap-an">Xem đáp án</button>
+          <button class="nut" id="dt-lam-lai">Làm lại từ đầu</button>
+        </div>
+        <div class="st-bao" id="dt-kq" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/menu.js?v=1"></script>
+  <script src="js/do-hoa.js?v=2"></script>
+  <script src="js/do-thi-mau.js?v=3"></script>
+  <script src="js/thuat-toan/bfs.js"></script>
+  <script src="js/thuat-toan/dfs.js"></script>
+  <script src="js/thuat-toan/prim.js"></script>
+  <script src="js/thuat-toan/kruskal.js"></script>
+  <script src="js/thuat-toan/dijkstra.js?v=2"></script>
+  <script src="js/dropdown.js?v=2"></script>
+  <script src="js/chay-tay/cac-bai.js?v=2"></script>
+  <script src="js/chay-tay/do-thi.js?v=2"></script>
+  <script src="js/chay-tay/trang.js?v=3"></script>
+</body>
+</html>

@@ -20,8 +20,6 @@
     dangPhat: false,     // đang tự động phát hay không
     hen: null,           // "hẹn giờ" của lần phát kế tiếp
     cach: null,          // cách làm đang dùng (có code, tao, ve)
-    cheDoDoan: false,    // có bật chế độ "Đoán bước tiếp theo" không
-    daTraLoi: {},        // lưu các câu đã trả lời: { số bước: đúng/sai }
 
     // Nạp một danh sách bước mới (khi người dùng bấm Chạy)
     nap: function (cach, buoc) {
@@ -29,9 +27,7 @@
       TrinhPhat.cach = cach;
       TrinhPhat.buoc = buoc;
       TrinhPhat.vt = 0;
-      TrinhPhat.daTraLoi = {};
       $("tien-do").max = buoc.length - 1;
-      TrinhPhat.anCauHoi();
       TrinhPhat.veCode();
       TrinhPhat.hien();
     },
@@ -80,24 +76,10 @@
       $("nut-phat").textContent = nhanNut;
     },
 
-    // Đi tới bước "dich". Nếu đang bật chế độ đoán và bước kế tiếp có câu hỏi
-    // chưa trả lời thì hỏi trước (và chưa đi tiếp).
-    // Trả về true nếu đã đi tới bước mới, false nếu đang chờ trả lời.
+    // Đi tới bước "dich"
     toi: function (dich) {
-      dich = Math.max(0, Math.min(TrinhPhat.buoc.length - 1, dich));
-      if (dich > TrinhPhat.vt) {
-        var b = TrinhPhat.buoc[TrinhPhat.vt + 1];
-        var daTra = TrinhPhat.daTraLoi[TrinhPhat.vt + 1] !== undefined;
-        if (dich === TrinhPhat.vt + 1 && TrinhPhat.cheDoDoan && b.cauHoi && !daTra) {
-          TrinhPhat.dung();
-          TrinhPhat.hoi(TrinhPhat.vt + 1);
-          return false;
-        }
-      }
-      TrinhPhat.anCauHoi();
-      TrinhPhat.vt = dich;
+      TrinhPhat.vt = Math.max(0, Math.min(TrinhPhat.buoc.length - 1, dich));
       TrinhPhat.hien();
-      return true;
     },
 
     tien: function () {
@@ -114,10 +96,7 @@
 
     // Bắt đầu tự động phát
     phat: function () {
-      if (TrinhPhat.vt === TrinhPhat.buoc.length - 1) {   // đang ở cuối thì phát lại từ đầu
-        TrinhPhat.anCauHoi();
-        TrinhPhat.vt = 0;
-      }
+      if (TrinhPhat.vt === TrinhPhat.buoc.length - 1) TrinhPhat.vt = 0;   // đang ở cuối thì phát lại từ đầu
       TrinhPhat.dangPhat = true;
       TrinhPhat.hien();
       TrinhPhat.hen = setTimeout(TrinhPhat.chayTiep, Number($("toc-do").value));
@@ -130,8 +109,8 @@
         TrinhPhat.dung();
         return;
       }
-      var ok = TrinhPhat.toi(TrinhPhat.vt + 1);
-      if (ok) TrinhPhat.hen = setTimeout(TrinhPhat.chayTiep, Number($("toc-do").value));
+      TrinhPhat.toi(TrinhPhat.vt + 1);
+      TrinhPhat.hen = setTimeout(TrinhPhat.chayTiep, Number($("toc-do").value));
     },
 
     dung: function () {
@@ -146,79 +125,8 @@
     batTat: function () {
       if (TrinhPhat.dangPhat) TrinhPhat.dung();
       else TrinhPhat.phat();
-    },
-
-    // ---------- Chế độ "Đoán bước tiếp theo" ----------
-
-    // Hiện câu hỏi của bước vtBuoc
-    hoi: function (vtBuoc) {
-      var q = TrinhPhat.buoc[vtBuoc].cauHoi;
-      var hop = $("cau-hoi");
-      hop.hidden = false;
-      hop.querySelector(".tieu-de").textContent = " " + q.tieuDe;
-    hop.querySelector(".tieu-de").insertAdjacentHTML("afterbegin", AlgoViet.icon("hoi"));
-
-      var phanHoi = hop.querySelector(".phan-hoi");
-      phanHoi.textContent = "";
-      phanHoi.className = "phan-hoi";
-
-      var ds = hop.querySelector(".lua-chon");
-      ds.innerHTML = "";
-      for (var k = 0; k < q.luaChon.length; k++) {
-        ds.appendChild(taoNutLuaChon(vtBuoc, k, q.luaChon[k]));
-      }
-      ds.querySelector("button").focus();
-    },
-
-    // Người dùng chọn đáp án số "chon": chấm đúng/sai và hiện lời giải thích
-    traLoi: function (vtBuoc, chon) {
-      var q = TrinhPhat.buoc[vtBuoc].cauHoi;
-      var dung = (chon === q.dung);
-      TrinhPhat.daTraLoi[vtBuoc] = dung;
-
-      var cacNut = $("cau-hoi").querySelectorAll(".lua-chon button");
-      for (var k = 0; k < cacNut.length; k++) {
-        cacNut[k].disabled = true;
-        if (k === q.dung) cacNut[k].classList.add("chon-dung");
-        else if (k === chon) cacNut[k].classList.add("chon-sai");
-      }
-
-      var phanHoi = $("cau-hoi").querySelector(".phan-hoi");
-      phanHoi.className = "phan-hoi " + (dung ? "dung" : "sai");
-      phanHoi.textContent = (dung ? "✓ Đúng! " : "✗ Chưa đúng. ") + q.lyDo;
-
-      TrinhPhat.capNhatDiem();
-      // Hiện bước đó nhưng vẫn giữ hộp câu hỏi để người dùng đọc phản hồi
-      TrinhPhat.vt = vtBuoc;
-      TrinhPhat.hien();
-    },
-
-    // Cập nhật dòng "Đoán đúng 3/4"
-    capNhatDiem: function () {
-      var tong = 0;
-      var dung = 0;
-      for (var buoc in TrinhPhat.daTraLoi) {
-        tong++;
-        if (TrinhPhat.daTraLoi[buoc]) dung++;
-      }
-      $("diem").textContent = tong ? "Đoán đúng " + dung + "/" + tong : "";
-    },
-
-    anCauHoi: function () {
-      $("cau-hoi").hidden = true;
     }
   };
-
-  // Tạo một nút lựa chọn đáp án. Viết thành hàm riêng để mỗi nút "nhớ" đúng số k của nó
-  // (nếu viết thẳng trong vòng for, mọi nút sẽ dùng chung giá trị k cuối cùng).
-  function taoNutLuaChon(vtBuoc, k, nhan) {
-    var nut = document.createElement("button");
-    nut.textContent = nhan;
-    nut.onclick = function () {
-      TrinhPhat.traLoi(vtBuoc, k);
-    };
-    return nut;
-  }
 
   window.AlgoViet.TrinhPhat = TrinhPhat;   // để các file khác dùng được
 })();

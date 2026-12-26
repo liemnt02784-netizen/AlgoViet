@@ -113,8 +113,8 @@
       } else {
         c.duong.setAttribute("x2", x2.toFixed(1)); c.duong.setAttribute("y2", y2.toFixed(1));
       }
-      c.nhanG.setAttribute("transform", "translate(" + (((x1 + x2) / 2) + (c.coHuong ? nx * 0.6 : 0)).toFixed(1) + "," +
-        (((y1 + y2) / 2) + (c.coHuong ? ny * 0.6 : 0)).toFixed(1) + ")");
+      c.nhanG.setAttribute("transform", "translate(" + (x1 + (x2 - x1) * c.choNhan + (c.coHuong ? nx * 0.6 : 0)).toFixed(1) + "," +
+        (y1 + (y2 - y1) * c.choNhan + (c.coHuong ? ny * 0.6 : 0)).toFixed(1) + ")");
     }
   }
 
@@ -169,7 +169,7 @@
       conC[e.id] = true;
       var c = b.canh[e.id];
       if (!c) { c = taoCanh(b); b.canh[e.id] = c; }
-      c.tu = e.tu; c.den = e.den; c.coHuong = !!e.coHuong; c.cong = e.cong || 0;
+      c.tu = e.tu; c.den = e.den; c.coHuong = !!e.coHuong; c.cong = e.cong || 0; c.choNhan = e.choNhan || .5;
       c.g.setAttribute("class", "dh-canh " + (e.lop || ""));
       c.mui.style.display = c.coHuong ? "" : "none";
       if (e.nhan !== undefined && e.nhan !== "") {
@@ -292,7 +292,7 @@
       }
       var nhan = c.length > 2 ? c[2] : undefined;
       if (tt.nhanCanh && tt.nhanCanh[kh] !== undefined) nhan = tt.nhanCanh[kh];
-      canh.push({ id: kh, tu: a, den: b, nhan: nhan, lop: (tt.canh && tt.canh[kh]) || "", coHuong: !!g.coHuong, cong: cong });
+      canh.push({ id: kh, tu: a, den: b, nhan: nhan, lop: (tt.canh && tt.canh[kh]) || "", coHuong: !!g.coHuong, cong: cong, choNhan: c[3] });
     }
     ve(sanKhau, nut, canh, { rong: rong, cao: cao, phu: phu });
   }

@@ -152,20 +152,10 @@
     };
 
     // Gửi kèm bước đầu, bước trước, bước sau, kết quả cuối: có số liệu thật thì AI không phải đoán.
-    // Đang bật "Đoán bước tiếp theo" thì không gửi bước sau và kết quả, để AI không lỡ nói đáp án.
     ketQua.buocDau = TP.vt > 1 ? taBuoc(TP.buoc[0]) : "";
     ketQua.buocTruoc = TP.vt > 0 ? taBuoc(TP.buoc[TP.vt - 1]) : "";
-    if (!TP.cheDoDoan) {
-      ketQua.buocSau = taBuoc(TP.buoc[TP.vt + 1]);
-      ketQua.ketQuaCuoi = TP.buoc[TP.buoc.length - 1].giaiThich;
-    }
-
-    // Chế độ "Đoán bước tiếp theo" đang hỏi người dùng
-    var hopCauHoi = lay("cau-hoi");
-    if (hopCauHoi && !hopCauHoi.hidden) {
-      ketQua.cauHoiDoan = hopCauHoi.querySelector(".tieu-de").textContent.trim();
-      ketQua.daTraLoiCauDoan = hopCauHoi.querySelector(".phan-hoi").textContent.trim() !== "";
-    }
+    ketQua.buocSau = taBuoc(TP.buoc[TP.vt + 1]);
+    ketQua.ketQuaCuoi = TP.buoc[TP.buoc.length - 1].giaiThich;
     return ketQua;
   }
 
@@ -231,7 +221,7 @@
         "Insertion Sort hoạt động thế nào?",
         "So sánh Quick Sort và Merge Sort",
         "Khi nào dùng Dijkstra, khi nào dùng Floyd?",
-        "Cách dùng trang AlgoViet",
+        "Cách dùng trang AlgoRW",
       ];
     }
     if (boiCanh.tab === "Luyện tập") {
