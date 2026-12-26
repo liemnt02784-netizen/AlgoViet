@@ -7,10 +7,10 @@
   <title>AlgoRW - Step by step</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/giao-dien.css?v=34">
+  <link rel="stylesheet" href="css/giao-dien.css?v=35">
   <link rel="stylesheet" href="css/do-hoa.css?v=4">
   <link rel="stylesheet" href="css/kiem-tra.css?v=4">
-  <link rel="stylesheet" href="css/chay-tay.css?v=3">
+  <link rel="stylesheet" href="css/chay-tay.css?v=5">
 </head>
 <body>
   <header class="thanh-tren">
@@ -24,11 +24,13 @@
       </div></details>
       <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
     </nav>
+    <button class="nut-menu" id="nut-menu" aria-label="Mở danh sách bài" aria-controls="thanh-ben" aria-expanded="false">☰ <span>Chọn bài</span></button>
   </header>
 
+  <div class="bo-cuc">
+  <aside class="thanh-ben" id="thanh-ben" aria-label="Danh sách bài"></aside>
   <main class="st-trang">
-    <h1>Tự làm step by step</h1>
-    <div class="st-bai" id="chon-bai" role="group" aria-label="Chọn bài"></div>
+    <h1><span id="ten-bai"></span> <small>tự làm step by step</small></h1>
 
     <div class="the">
       <div class="dieu-khien-tren">
@@ -44,34 +46,17 @@
       <div class="loi" id="loi" role="alert"></div>
     </div>
 
-    <div class="st-hai" id="khu-sap-xep">
-      <div class="the st-lam">
-        <p class="st-y" id="y-tuong"></p>
-        <div class="giai-thich" aria-live="polite"><span class="so-buoc" id="so-buoc"></span><p id="cau"></p></div>
-        <div class="st-san-ngoai"><div class="st-san" id="san" role="group" aria-label="Các số đang xếp"></div></div>
-        <div class="st-chon" id="nut-chon"></div>
-        <div class="st-bao" id="bao" aria-live="polite"></div>
-        <div class="st-nut">
-          <button class="nut" id="nut-goi-y">Gợi ý</button>
-          <button class="nut" id="nut-lui">◀ Câu trước</button>
-          <button class="nut" id="nut-dau">Làm lại từ đầu</button>
-        </div>
-      </div>
-      <div class="the">
-        <div class="tha-dau" style="padding:0 0 10px"><h2>Ghi ra giấy</h2><a class="nut nut-nho" id="nut-code" href="hoc.html">Xem kèm code</a></div>
-        <ol id="giay"></ol>
-      </div>
-    </div>
-
-    <div class="st-hai st-dt" id="khu-do-thi" hidden>
-      <div class="the dt-hinh"><div class="san-khau" id="dt-san"></div></div>
+    <div class="st-hai st-dt" id="khu-do-thi">
+      <div class="the dt-hinh"><div class="san-khau" id="dt-san"></div><div class="dt-khay" id="dt-khay" aria-label="Các cạnh, kéo hoặc bấm để đưa vào bảng" hidden></div><div class="st-san-ngoai" id="dt-day" hidden><div class="st-san" id="dt-o" role="img" aria-label="Dãy số sau những bước đã làm đúng"></div></div></div>
       <div class="the">
         <div class="tha-dau" style="padding:0 0 10px"><h2>Tự điền từng bước</h2><a class="nut nut-nho" id="dt-code" href="hoc.html">Xem kèm code</a></div>
         <p class="st-y" id="dt-hoi"></p>
         <table id="dt-bang" class="dt-bang"></table>
+        <div id="dt-lan" hidden></div>
         <div class="dt-cuoi" id="dt-cuoi"></div>
         <div class="st-nut">
           <button class="nut nut-chinh" id="dt-kiem-tra">Kiểm tra</button>
+          <button class="nut" id="dt-chep" title="Chép dãy ở dòng trên xuống dòng đang làm">Chép dòng trên</button>
           <button class="nut" id="dt-goi-y">Gợi ý</button>
           <button class="nut" id="dt-dap-an">Xem đáp án</button>
           <button class="nut" id="dt-lam-lai">Làm lại từ đầu</button>
@@ -80,8 +65,10 @@
       </div>
     </div>
   </main>
+  </div>
 
   <script src="js/menu.js?v=1"></script>
+  <script src="js/danh-sach.js?v=9"></script>
   <script src="js/do-hoa.js?v=2"></script>
   <script src="js/do-thi-mau.js?v=3"></script>
   <script src="js/thuat-toan/bfs.js"></script>
@@ -89,9 +76,11 @@
   <script src="js/thuat-toan/prim.js"></script>
   <script src="js/thuat-toan/kruskal.js"></script>
   <script src="js/thuat-toan/dijkstra.js?v=2"></script>
+  <script src="js/thuat-toan/luong-cuc-dai.js"></script>
   <script src="js/dropdown.js?v=2"></script>
-  <script src="js/chay-tay/cac-bai.js?v=2"></script>
-  <script src="js/chay-tay/do-thi.js?v=2"></script>
-  <script src="js/chay-tay/trang.js?v=3"></script>
+  <script src="js/chay-tay/sap-xep.js?v=1"></script>
+  <script src="js/chay-tay/do-thi.js?v=4"></script>
+  <script src="js/chay-tay/bang.js?v=2"></script>
+  <script src="js/chay-tay/trang.js?v=5"></script>
 </body>
 </html>

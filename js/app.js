@@ -266,8 +266,8 @@
     chay();
   };
 
-  // Nút "Tự làm step by step" của năm bài đồ thị: mang theo đồ thị mẫu, hoặc đồ thị tự nhập
-  if (["bfs", "dfs", "prim", "kruskal", "dijkstra"].indexOf(id) >= 0) {
+  // Nút "Tự làm step by step" của sáu bài đồ thị: mang theo đồ thị mẫu, hoặc đồ thị tự nhập
+  if (["bfs", "dfs", "prim", "kruskal", "dijkstra", "luong-cuc-dai"].indexOf(id) >= 0) {
     $("nut-step").hidden = false;
     $("nut-step").onclick = function () {
       var duoi = "&mau=" + $("chon-mau").value;

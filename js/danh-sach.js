@@ -82,17 +82,20 @@ window.AlgoViet.hinhNhom = {
 // Vẽ thanh bên trái (dùng chung cho trang học): từng nhóm, trong mỗi nhóm là các thuật toán.
 //   khung        : thẻ HTML sẽ chứa thanh bên
 //   idDangChon   : thuật toán đang học (được tô xanh)
-window.AlgoViet.veThanhBen = function (khung, idDangChon) {
-  var html = "";
+//   tc           : trang khác trang học thì đưa { duong: đầu địa chỉ, co: hàm cho biết bài nào có ở trang đó }
+window.AlgoViet.veThanhBen = function (khung, idDangChon, tc) {
+  var html = "", duong = tc ? tc.duong : "hoc.html?thuat-toan=";
   for (var g = 0; g < window.AlgoViet.danhSach.length; g++) {
     var nhom = window.AlgoViet.danhSach[g];
+    if (tc && !nhom.muc.some(function (m) { return tc.co(m.id); })) continue;
     html += '<div class="nhom-ben"><h3>' + window.AlgoViet.hinhNhom[nhom.hinh] + "<span>" + nhom.nhom + "</span></h3>";
     for (var m = 0; m < nhom.muc.length; m++) {
       var muc = nhom.muc[m];
+      if (tc && !tc.co(muc.id)) continue;
       if (muc.co) {
         var lop = (muc.id === idDangChon) ? "dang-chon" : "";
         var tenNgan = muc.ten.split(" (")[0];   // "Kruskal (cây khung nhỏ nhất)" -> "Kruskal", tên đủ hiện khi rê chuột
-        html += '<a href="' + "hoc.html?thuat-toan=" + muc.id + '" class="' + lop + '" title="' + muc.ten + '">' + tenNgan + "</a>";
+        html += '<a href="' + duong + muc.id + '" data-id="' + muc.id + '" class="' + lop + '" title="' + muc.ten + '">' + tenNgan + "</a>";
       } else {
         html += '<a class="sap-co" aria-disabled="true">' + muc.ten + " <small>sắp có</small></a>";
       }
