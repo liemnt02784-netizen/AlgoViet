@@ -324,6 +324,31 @@
   // ==================================================================
   // 4. GIAO DIỆN
   // ==================================================================
+  // Phím tắt khi soạn code (dùng chung với trang kiểm tra)
+  function phimSoanCode(o, chay) {
+    // Tab = 4 dấu cách, Enter = giữ thụt lề dòng trên, Ctrl + Enter = chạy
+    o.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        chay();
+        return;
+      }
+      var dau = o.selectionStart;
+      if (e.key === "Tab") {
+        e.preventDefault();
+        o.setRangeText("    ", dau, o.selectionEnd, "end");
+        o.dispatchEvent(new Event("input"));
+      } else if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        var dongTruoc = o.value.slice(0, dau).split("\n").pop();
+        var thutLe = dongTruoc.match(/^\s*/)[0];
+        if (/\{\s*$/.test(dongTruoc)) thutLe += "    ";
+        o.setRangeText("\n" + thutLe, dau, o.selectionEnd, "end");
+        o.dispatchEvent(new Event("input"));
+      }
+    });
+  }
+
   function khoiTao() {
     var thamSo = new URLSearchParams(location.search);
     var id = thamSo.get("thuat-toan") || thamSo.get("tt");
@@ -360,27 +385,7 @@
       cotSoDong.scrollTop = o.scrollTop;
     });
 
-    // Tab = 4 dấu cách, Enter = giữ thụt lề dòng trên, Ctrl + Enter = chạy
-    o.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        chay();
-        return;
-      }
-      var dau = o.selectionStart;
-      if (e.key === "Tab") {
-        e.preventDefault();
-        o.setRangeText("    ", dau, o.selectionEnd, "end");
-        o.dispatchEvent(new Event("input"));
-      } else if (e.key === "Enter" && !e.isComposing) {
-        e.preventDefault();
-        var dongTruoc = o.value.slice(0, dau).split("\n").pop();
-        var thutLe = dongTruoc.match(/^\s*/)[0];
-        if (/\{\s*$/.test(dongTruoc)) thutLe += "    ";
-        o.setRangeText("\n" + thutLe, dau, o.selectionEnd, "end");
-        o.dispatchEvent(new Event("input"));
-      }
-    });
+    phimSoanCode(o, chay);
 
     function chay() {
       var kq = chayVaCham(o.value, cauHinh);
@@ -450,5 +455,5 @@
     return true;
   }
 
-  window.AlgoViet.tuViet = { khoiTao: khoiTao, doiSangJs: doiSangJs };
+  window.AlgoViet.tuViet = { khoiTao: khoiTao, doiSangJs: doiSangJs, CAU_HINH: CAU_HINH, chayVaCham: chayVaCham, phimSoanCode: phimSoanCode };
 })();

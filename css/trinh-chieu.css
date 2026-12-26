@@ -6,7 +6,7 @@
 /* 1. Ẩn những thứ không cần khi chiếu */
 .trinh-chieu .thanh-tren, .trinh-chieu .thanh-ben, .trinh-chieu .tab,
 .trinh-chieu #tab-chay > .the:first-child, .trinh-chieu .goi-y-phim,
-.trinh-chieu #nut-ai-code, .trinh-chieu #khu-bien .ghi-chu-nho,
+.trinh-chieu #nut-ai-code, .trinh-chieu #khu-y-nghia, .trinh-chieu #khu-bien .ghi-chu-nho,
 .trinh-chieu #ai-chat-khung, .trinh-chieu #ai-chat-nut-mo, .trinh-chieu #ai-chat-goi-y { display: none !important; }
 body.trinh-chieu { padding-right: 0 !important; }
 

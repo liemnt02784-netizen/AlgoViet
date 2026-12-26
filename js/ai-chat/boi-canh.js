@@ -140,7 +140,7 @@
 
     var ketQua = {
       cachLam: nutCach ? nutCach.textContent.trim() : "",
-      duLieuNhap: lay("du-lieu") ? lay("du-lieu").value : "",
+      duLieuNhap: lay("du-lieu") ? lay("du-lieu").value + (TP.cach && TP.cach.nhapThem ? " | " + TP.cach.nhapThem.nhan + ": " + lay("du-lieu-them").value : "") : "",
       buoc: "Bước " + (TP.vt + 1) + "/" + TP.buoc.length,
       giaiThich: b.giaiThich,
       duLieuHinh: taHinh(hinh),

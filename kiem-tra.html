@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoViet - Kiểm tra tự luận</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/giao-dien.css?v=31">
+  <link rel="stylesheet" href="css/do-hoa.css?v=3">
+  <link rel="stylesheet" href="css/kiem-tra.css?v=4">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="index.html">Algo<span>Viet</span></a>
+    <nav class="dieu-huong" style="display:flex">
+      <a href="index.html">Trang chủ</a>
+      <a href="so-sanh.html">So sánh</a>
+      <a href="kiem-tra.html" class="dang-chon">Kiểm tra</a>
+      <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
+    </nav>
+  </header>
+
+  <main class="kt-trang">
+    <div class="kt-dau">
+      <h1>Kiểm tra tự luận</h1>
+      <span class="kt-tong" id="kt-tong" aria-live="polite"></span>
+      <button class="nut nut-chinh" id="kt-nop">Chấm cả bài</button>
+      <button class="nut" id="kt-de-moi">Đề mới</button>
+    </div>
+    <div class="kt-cau" id="kt-cau" role="group" aria-label="Chọn câu"></div>
+
+    <section id="cau-1"></section>
+    <section id="cau-2" hidden></section>
+    <section id="cau-3" hidden></section>
+  </main>
+
+  <script src="js/icon.js?v=2"></script>
+  <script src="js/do-hoa.js?v=1"></script>
+  <script src="js/tu-viet.js?v=6"></script>
+  <script src="js/kiem-tra/de.js?v=1"></script>
+  <script src="js/kiem-tra/cau-sap-xep.js?v=1"></script>
+  <script src="js/kiem-tra/cau-avl.js?v=4"></script>
+  <script src="js/kiem-tra/cau-hungarian.js?v=1"></script>
+  <script src="js/kiem-tra/trang.js?v=1"></script>
+</body>
+</html>

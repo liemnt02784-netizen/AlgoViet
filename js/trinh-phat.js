@@ -38,9 +38,10 @@
 
     // Vẽ khung code C++ (mỗi dòng một thẻ div, có đánh số dòng)
     veCode: function () {
-      var html = "";
+      var html = "", GT = window.AlgoViet.GiaiThichBien;
+      GT.nap(TrinhPhat.cach);                                        // khung "Ý nghĩa các biến"
       for (var k = 0; k < TrinhPhat.cach.code.length; k++) {
-        var dong = TrinhPhat.cach.code[k].replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        var dong = GT.dongCode(TrinhPhat.cach.code[k], k + 1);
         html += '<div data-dong="' + (k + 1) + '"><span class="so-dong">' + (k + 1) + "</span><span>" + dong + "</span></div>";
       }
       $("code").innerHTML = html;
@@ -59,6 +60,7 @@
       for (var i = 0; i < cacDong.length; i++) {
         cacDong[i].classList.toggle("dang-chay", Number(cacDong[i].dataset.dong) === b.dong);
       }
+      window.AlgoViet.GiaiThichBien.toDong(b.dong);
 
       // Bảng giá trị các biến (biến vừa đổi được đánh dấu)
       var htmlBien = "";

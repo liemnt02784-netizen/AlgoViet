@@ -6,10 +6,10 @@
   <title>AlgoViet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/giao-dien.css?v=27">
+  <link rel="stylesheet" href="css/giao-dien.css?v=31">
   <link rel="stylesheet" href="css/do-hoa.css?v=3">
   <link rel="stylesheet" href="css/ai-chat.css?v=11">
-  <link rel="stylesheet" href="css/trinh-chieu.css?v=1">
+  <link rel="stylesheet" href="css/trinh-chieu.css?v=2">
 </head>
 <body>
   <header class="thanh-tren">
@@ -17,6 +17,7 @@
     <nav class="dieu-huong">
       <a href="index.html">Trang chủ</a>
       <a href="so-sanh.html">So sánh</a>
+      <a href="kiem-tra.html">Kiểm tra</a>
       <a href="tro-choi.html" class="tab-tro-choi" aria-label="Trò chơi"><svg class="icon-tro-choi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="12" rx="6"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15" cy="14" r=".9"/><circle cx="18" cy="11" r=".9"/></svg> <span>Trò chơi</span></a>
     </nav>
     <button class="nut-huong-dan" id="nut-huong-dan" title="Xem hướng dẫn sử dụng" aria-label="Hướng dẫn">? <span>Hướng dẫn</span></button>
@@ -49,6 +50,10 @@
             <div class="nhom">
               <label for="du-lieu">Dãy số (1 đến 99, tối đa 16 số)</label>
               <input class="o-nhap" id="du-lieu" type="text" autocomplete="off">
+            </div>
+            <div class="nhom" id="nhom-them" hidden>
+              <label for="du-lieu-them" id="nhan-them"></label>
+              <input class="o-nhap" id="du-lieu-them" type="text" autocomplete="off">
             </div>
             <div class="nhom" id="nhom-mau" hidden>
               <label for="chon-mau" id="nhan-mau">Dữ liệu mẫu</label>
@@ -119,6 +124,7 @@
             </div>
             <pre class="code" id="code"></pre>
           </div>
+          <div class="cot-bien">
           <div class="the" id="khu-bien">
             <h2>Giá trị các biến</h2>
             <table class="bang-bien"><tbody id="bang-bien"></tbody></table>
@@ -127,6 +133,12 @@
               <div><b id="dem-gan">0</b><span>phép gán</span></div>
             </div>
             <p class="ghi-chu-nho">Chỉ đếm so sánh giữa các phần tử (không đếm điều kiện của vòng lặp), giống cách đếm trong bài học.</p>
+          </div>
+          <div class="the" id="khu-y-nghia" hidden>
+            <h2>Ý nghĩa các biến</h2>
+            <p class="ghi-chu-nho">Bấm vào một biến, ở đây hoặc trong code, để thấy nó nằm ở đâu.</p>
+            <div id="y-nghia-bien"></div>
+          </div>
           </div>
         </div>
       </section>
@@ -207,21 +219,22 @@
   <script src="js/thuat-toan/dijkstra.js?v=2"></script>
   <script src="js/thuat-toan/floyd.js?v=2"></script>
   <script src="js/thuat-toan/luong-cuc-dai.js"></script>
-  <script src="js/thuat-toan/avl.js"></script>
+  <script src="js/thuat-toan/avl.js?v=3"></script>
   <script src="js/thuat-toan/cay-do-den.js"></script>
   <script src="js/thuat-toan/hungarian.js"></script>
   <script src="js/thuat-toan/tham-lam.js"></script>
-  <script src="js/trinh-phat.js?v=2"></script>
+  <script src="js/giai-thich-bien.js?v=2"></script>
+  <script src="js/trinh-phat.js?v=3"></script>
   <script src="js/luyen-tap.js?v=3"></script>
-  <script src="js/tu-viet.js?v=5"></script>
+  <script src="js/tu-viet.js?v=6"></script>
   <script src="js/dropdown.js?v=2"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
   <script src="js/trinh-chieu.js?v=1"></script>
   <script src="js/huong-dan.js?v=2"></script>
   <!-- Trợ lý AI: mỗi file 1 component, khoi-dong.js phải nạp cuối -->
   <script src="js/ai-chat/mascot.js?v=7"></script>
   <script src="js/ai-chat/dinh-dang.js?v=9"></script>
-  <script src="js/ai-chat/boi-canh.js?v=8"></script>
+  <script src="js/ai-chat/boi-canh.js?v=9"></script>
   <script src="js/ai-chat/goi-server.js?v=7"></script>
   <script src="js/ai-chat/ngoai-tuyen.js?v=7"></script>
   <script src="js/ai-chat/giao-dien.js?v=9"></script>

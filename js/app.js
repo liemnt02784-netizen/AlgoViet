@@ -74,8 +74,23 @@
     return TT.cachLam[cachDangChon].dauVao || TT.dauVao || null;
   }
 
+  // Ô nhập thứ hai, chỉ hiện khi cách làm khai "nhapThem" (Xóa node: các node cần xóa).
+  // Cách làm cũng có thể khai viDu riêng.
+  function layViDu() { return TT.cachLam[cachDangChon].viDu || TT.viDu; }
+  function dienThem(so) {
+    var them = TT.cachLam[cachDangChon].nhapThem;
+    if (!them) return;
+    if (so) {                              // dãy khác ví dụ: chọn ngẫu nhiên vài số có trong dãy
+      var con = so.filter(function (v, i) { return so.indexOf(v) === i; }), ra = [];
+      while (con.length && ra.length < 3) ra.push(con.splice(Math.floor(Math.random() * con.length), 1)[0]);
+      $("du-lieu-them").value = ra.join(" ");
+    } else $("du-lieu-them").value = them.viDu.join(" ");
+  }
+
   function capNhatDauVao() {
-    var dv = layDauVao();
+    var dv = layDauVao(), them = TT.cachLam[cachDangChon].nhapThem;
+    $("nhom-them").hidden = !them;
+    if (them) $("nhan-them").textContent = them.nhan;
     $("du-lieu").closest(".nhom").hidden = !!dv;
     $("nut-ngau-nhien").hidden = !!dv;
     $("nhom-mau").hidden = !dv;
@@ -143,8 +158,16 @@
     var dv = layDauVao();
     if (dv && $("chon-mau").value === "tuy") return docTuNhap(dv);
     if (dv) return { so: dv.mau[Number($("chon-mau").value)].du };
-    var chu = $("du-lieu").value.trim();
-    if (!chu) return { loi: "Hãy nhập dãy số, ví dụ: " + TT.viDu.join(" ") };
+    var kq = docDaySo($("du-lieu").value, layViDu()), them = TT.cachLam[cachDangChon].nhapThem;
+    if (kq.loi || !them) return kq;
+    var kq2 = docDaySo($("du-lieu-them").value, them.viDu);
+    if (kq2.loi) return { loi: them.nhan + ": " + kq2.loi };
+    return { so: kq.so, them: kq2.so };
+  }
+
+  function docDaySo(chu, viDu) {
+    chu = chu.trim();
+    if (!chu) return { loi: "Hãy nhập dãy số, ví dụ: " + viDu.join(" ") };
 
     var phan = chu.split(/[\s,;]+/);       // tách theo dấu cách, dấu phẩy, dấu chấm phẩy
     var so = [];
@@ -175,7 +198,7 @@
     if (kq.loi) return;
 
     var cach = TT.cachLam[cachDangChon];
-    TP.nap(cach, cach.tao(kq.so));
+    TP.nap(cach, cach.tao(kq.so, kq.them));
     TP.capNhatDiem();
 
     // Chú thích màu phía trên khung minh họa
@@ -197,8 +220,11 @@
       cacNut[k].classList.toggle("dang-chon", laNutNay);
       cacNut[k].setAttribute("aria-pressed", laNutNay);
     }
+    var viDuCu = layViDu().join(" ");
     cachDangChon = this.dataset.cach;
     capNhatDauVao();
+    if ($("du-lieu").value === viDuCu) { $("du-lieu").value = layViDu().join(" "); dienThem(); }   // chưa sửa dãy thì đổi sang ví dụ của cách mới
+    else dienThem((docDaySo($("du-lieu").value, layViDu())).so);
     chay();
   }
   var nutCach = document.querySelectorAll("#chon-cach button");
@@ -214,9 +240,13 @@
   $("du-lieu").addEventListener("keydown", function (e) {
     if (e.key === "Enter") chay();
   });
+  $("du-lieu-them").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") chay();
+  });
 
   $("nut-mau").onclick = function () {
-    $("du-lieu").value = TT.viDu.join(" ");
+    $("du-lieu").value = layViDu().join(" ");
+    dienThem();
     $("chon-mau").value = 0;
     chay();
   };
@@ -233,6 +263,7 @@
       so.push(soMin + Math.floor(Math.random() * (tranTren - soMin + 1)));
     }
     $("du-lieu").value = so.join(" ");
+    dienThem(so);
     chay();
   };
 
@@ -320,8 +351,15 @@
   // ---------------------------------------------------------------
   // Khi mở trang: điền ví dụ mẫu và chạy luôn
   // ---------------------------------------------------------------
-  $("du-lieu").value = TT.viDu.join(" ");
+  $("du-lieu").value = layViDu().join(" ");
   capNhatDauVao();
+  // Link từ trang Kiểm tra: ?cach=xoa&day=40+20+60&xoa=40 mở đúng cách làm với đúng đề đó
+  var nutMo = document.querySelector('#chon-cach [data-cach="' + (thamSo.get("cach") || "").replace(/\W/g, "") + '"]');
+  if (nutMo) nutMo.onclick();
+  if (nutMo && thamSo.get("day")) {
+    $("du-lieu").value = thamSo.get("day");
+    if (thamSo.get("xoa")) $("du-lieu-them").value = thamSo.get("xoa");
+  }
   chay();
   AV.luyenTap.khoiTao(TT);
 })();
