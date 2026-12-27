@@ -24,9 +24,9 @@
     q.hinh = function () { return { o: q.o.map(function (o, i) { return { k: o.k, v: o.v, l: q.mau[i] || "" }; }), khung: q.khung.slice(), cay: q.cay }; };
     q.hinhDau = q.hinh();
     q.ghi = function (ten, them, giai) { q.dong.push({ ten: ten, o: them.concat(q.o.map(function (o) { return o.v; })), giai: giai, hinh: q.hinh() }); };
-    q.xong = function (hoi, cotThem) {
+    q.xong = function (hoi, cotThem, ban) {               // ban: đổi khi cách chia bước thay đổi, để không đọc nhầm bài đã lưu kiểu cũ
       return {
-        hoi: hoi, cotDay: cotThem.length, cot: cotThem.map(function (c) { return [c, "so"]; }).concat(ds.map(function (_, i) { return [String(i), "so"]; })),
+        ban: ban, hoi: hoi, cotDay: cotThem.length, cot: cotThem.map(function (c) { return [c, "so"]; }).concat(ds.map(function (_, i) { return [String(i), "so"]; })),
         dau: cotThem.map(function () { return ""; }).concat(ds.map(String)), hinhDau: q.hinhDau, dong: q.dong, cuoi: [], ket: "Dãy đã tăng dần: " + q.doan(0, q.n - 1) + "."
       };
     };
@@ -130,23 +130,26 @@
     return q.xong("Chia đôi ở giữa, lẻ thì nửa trái nhiều hơn một số. Làm nửa trái trước, nửa phải sau, rồi trộn hai nửa. Ghi cả dãy sau mỗi lần trộn.", []);
   }
   function tronLuot(ds, chiaDoan, ten, hoi) {
-    var q = vo(ds), doan = chiaDoan(q, 0);
+    var q = vo(ds), luot = 0, doan = chiaDoan(q, 0);
     while (doan.length > 1) {
-      var ke = ten(q.dong.length) + doan.map(function (d) { return q.doan(d[0], d[1]); }).join(" | ") + ". Trộn từng cặp cạnh nhau" + (doan.length % 2 ? ", đoạn lẻ cuối cùng giữ nguyên." : ".");
-      q.khung = [];
-      for (var i = 0; i < doan.length; i += 2) { var l = doan[i][0], r = (doan[i + 1] || doan[i])[1]; q.xepDoan(day(l, r)); q.khung.push([l, r]); }
-      q.ghi("Lượt " + (q.dong.length + 1), [], ke);
-      doan = chiaDoan(q, q.dong.length);
+      var ke = "Lượt " + (luot + 1) + ". " + ten(luot) + doan.map(function (d) { return q.doan(d[0], d[1]); }).join(" | ") + ". ";
+      for (var i = 0; i + 1 < doan.length; i += 2) {       // mỗi lần trộn là một bước, đoạn lẻ cuối cùng giữ nguyên
+        var l = doan[i][0], r = doan[i + 1][1], cu = "Trộn " + q.doan(l, doan[i][1]) + " với " + q.doan(doan[i + 1][0], r);
+        q.xepDoan(day(l, r)); q.khung = [[l, r]];
+        q.ghi(l + ".." + r, [], ke + cu + " thành " + q.doan(l, r) + ". Các số khác giữ nguyên.");
+      }
+      luot++;
+      doan = chiaDoan(q, luot);
     }
-    return q.xong(hoi, []);
+    return q.xong(hoi, [], "2");
   }
   function tronKhongDeQuy(ds) {
     return tronLuot(ds, function (q, luot) { var dai = Math.pow(2, luot), r = []; for (var i = 0; i < q.n; i += dai) r.push([i, Math.min(i + dai, q.n) - 1]); return r; },
-      function (luot) { return "Các đoạn dài " + Math.pow(2, luot) + " số: "; }, "Lượt đầu mỗi đoạn dài 1 số, mỗi lượt sau dài gấp đôi. Mỗi lượt trộn từng cặp đoạn cạnh nhau rồi ghi cả dãy.");
+      function (luot) { return "Các đoạn dài " + Math.pow(2, luot) + " số: "; }, "Lượt đầu mỗi đoạn dài 1 số, mỗi lượt sau dài gấp đôi. Mỗi lượt trộn từng cặp đoạn cạnh nhau. Mỗi dòng là một lần trộn: tên dòng 0..3 nghĩa là trộn từ vị trí 0 đến 3, xếp lại các số đó rồi ghi cả dãy.");
   }
   function tronNatural(ds) {
     return tronLuot(ds, function (q) { var r = [], l = 0; for (var i = 1; i <= q.n; i++) if (i === q.n || q.v(i - 1) > q.v(i)) { r.push([l, i - 1]); l = i; } return r; },
-      function () { return "Các đoạn tăng: "; }, "Mỗi lượt tìm các đoạn đang tăng sẵn, trộn từng cặp đoạn cạnh nhau rồi ghi cả dãy. Hai số bằng nhau vẫn cùng một đoạn.");
+      function () { return "Các đoạn tăng: "; }, "Mỗi lượt tìm các đoạn đang tăng sẵn rồi trộn từng cặp cạnh nhau. Mỗi dòng là một lần trộn: tên dòng 0..3 nghĩa là trộn từ vị trí 0 đến 3, xếp lại các số đó rồi ghi cả dãy. Hai số bằng nhau vẫn cùng một đoạn.");
   }
 
   function them(id, ten, viDu, cach, gioiHan) {

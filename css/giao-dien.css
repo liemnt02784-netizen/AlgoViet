@@ -385,6 +385,15 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
 .soan-bao { flex: 1; min-width: 0; font-weight: 500; color: var(--chu-phu); }
 .soan-bao.loi { color: #B91C1C; }
 @media (max-width: 600px) { .thanh-soan { flex-wrap: wrap; justify-content: space-between; } .soan-bao { order: 3; flex: 1 1 100%; } .soan-bao:empty { display: none; } }
+/* Tô màu code: chữ trong ô gõ trong suốt, lớp .lop-mau nằm dưới hiện chữ màu */
+.vung-soan { position: relative; display: flex; flex: 1; min-width: 0; }
+.lop-mau { position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none; color: var(--chu); white-space: pre; }
+.lop-mau code { display: block; width: max-content; font: inherit; }
+.vung-soan textarea { position: relative; color: transparent !important; caret-color: var(--den, #0F172A); }
+.vung-soan textarea::selection { background: rgba(21, 101, 192, .28); color: transparent; }
+.mau-kieu { color: #1565C0; } .mau-lenh { color: #9333EA; } .mau-ham { color: #0F766E; } .mau-so { color: #B45309; }
+.mau-chuoi { color: #BE123C; } .mau-chu-thich { color: #5B7083; } .mau-dau { color: #475569; }
+@media (forced-colors: active) { .lop-mau { display: none; } .vung-soan textarea { color: CanvasText !important; } }
 /* Kết quả của lần chạy trước, code đã sửa sau đó */
 .kq-cu::before { content: "Code đã đổi. Bấm Chạy để xem kết quả mới."; display: block; margin-bottom: 8px; font-weight: 700; color: var(--xanh-dam); }
 .kq-cu > * { opacity: .45; }

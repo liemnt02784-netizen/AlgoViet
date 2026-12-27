@@ -3,7 +3,8 @@
 //   - Gõ { ( [ thì tự thêm dấu đóng. Enter giữa { } thì xuống dòng và thụt lề sẵn.
 //   - Nút Format (hoặc Shift + Alt + F): thụt lề và thêm dấu cách cho code dễ đọc.
 //   - Cột số dòng, Tab, Ctrl + Enter để chạy.
-// Cách đọc file: 1. Tách code thành từng mẩu  2. Tìm ngoặc thiếu  3. Format  4. Phím bấm  5. Gắn vào ô
+//   - Tô màu code: ô gõ có chữ trong suốt, bên dưới là một lớp chữ màu chép lại y hệt.
+// Cách đọc file: 1. Tách code thành từng mẩu  2. Tìm ngoặc thiếu  3. Format  4. Phím bấm  5. Tô màu  6. Gắn vào ô
 // =====================================================================
 (function () {
   window.AlgoViet = window.AlgoViet || {};
@@ -382,7 +383,38 @@
   }
 
   // ==================================================================
-  // 5. GẮN VÀO Ô: thêm thanh công cụ và cột số dòng quanh thẻ textarea
+  // 5. TÔ MÀU: trả về HTML, mỗi mẩu nằm trong một thẻ span có lớp màu riêng (css: .mau-...)
+  // ==================================================================
+  var LENH = /^(if|else|for|while|do|switch|case|default|break|continue|return)$/;
+  var HANG_SO = /^(true|false|NULL|nullptr|INT_MAX|INT_MIN)$/;
+
+  function thoat(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function lopMau(m, sau) {                          // m: mẩu cần tô, sau: mẩu đứng ngay sau nó
+    if (m.loai === "chu-thich" || m.loai === "chu-thich-dong") return "chu-thich";
+    if (m.loai === "tien-xu-ly") return "lenh";
+    if (m.loai === "chuoi") return "chuoi";
+    if (m.loai === "so" || HANG_SO.test(m.chu)) return "so";
+    if (m.loai === "dau") return "dau";
+    if (LENH.test(m.chu)) return "lenh";
+    if (KIEU.test(m.chu) || CO_KHUON.test(m.chu)) return "kieu";
+    if (sau && sau.chu === "(") return "ham";        // tên có ( theo sau là tên hàm
+    return "";                                       // tên biến: để màu chữ thường
+  }
+
+  function toMau(code) {
+    var ds = tachMau(code), s = "", toi = 0;         // toi: đã chép tới vị trí nào của code
+    for (var i = 0; i < ds.length; i++) {
+      var m = ds[i], lop = lopMau(m, ds[i + 1]);
+      s += code.slice(toi, m.viTri);                 // khoảng trắng và xuống dòng giữ nguyên
+      s += lop ? '<span class="mau-' + lop + '">' + thoat(m.chu) + "</span>" : thoat(m.chu);
+      toi = m.viTri + m.chu.length;
+    }
+    return s + code.slice(toi);
+  }
+
+  // ==================================================================
+  // 6. GẮN VÀO Ô: thêm thanh công cụ, cột số dòng và lớp chữ màu quanh thẻ textarea
   // ==================================================================
   function gan(o, chay) {
     var khung = o.parentNode;
@@ -396,11 +428,33 @@
     khung.insertBefore(thanh, o);
     khung.insertBefore(cot, o);
 
+    // Lớp chữ màu nằm ngay dưới ô gõ
+    var vung = document.createElement("div"), lop = document.createElement("pre"), chuMau = document.createElement("code");
+    vung.className = "vung-soan";
+    lop.className = "lop-mau";
+    lop.setAttribute("aria-hidden", "true");
+    lop.appendChild(chuMau);
+    khung.insertBefore(vung, o);
+    vung.appendChild(lop);
+    vung.appendChild(o);
+
+    // Hai lớp phải cùng cỡ chữ và lề thì chữ mới trùng khít
+    function chepKieuChu() {
+      var kieu = getComputedStyle(o), ds = ["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "fontVariantLigatures", "tabSize", "paddingTop", "paddingLeft"];
+      for (var i = 0; i < ds.length; i++) lop.style[ds[i]] = kieu[ds[i]];
+    }
+    function cuonTheo() {
+      cot.scrollTop = o.scrollTop;
+      chuMau.style.transform = "translate(" + -o.scrollLeft + "px," + -o.scrollTop + "px)";
+    }
+
     function veSoDong() {
       var n = o.value.split("\n").length, chu = "";
       for (var i = 1; i <= n; i++) chu += i + "\n";
       cot.textContent = chu;
-      cot.scrollTop = o.scrollTop;
+      chuMau.innerHTML = toMau(o.value);
+      chepKieuChu();
+      cuonTheo();
     }
     function bao(chu, loi) {
       var b = thanh.querySelector(".soan-bao");
@@ -424,11 +478,12 @@
 
     o.addEventListener("keydown", function (e) { xuLyPhim(o, e, chay, format); });
     o.addEventListener("input", function () { veSoDong(); bao(""); });
-    o.addEventListener("scroll", function () { cot.scrollTop = o.scrollTop; });
+    o.addEventListener("scroll", cuonTheo);
+    new ResizeObserver(function () { chepKieuChu(); cuonTheo(); }).observe(o);   // đổi cỡ màn hình, kéo ô to nhỏ
     if (!o.readOnly) thanh.querySelector("button").onclick = format;
     veSoDong();
     return { veLai: function () { veSoDong(); bao(""); } };      // gọi khi đổi o.value bằng code
   }
 
-  window.AlgoViet.soanCode = { gan: gan, dinhDang: dinhDang, timNgoacSai: timNgoacSai };
+  window.AlgoViet.soanCode = { gan: gan, dinhDang: dinhDang, toMau: toMau, timNgoacSai: timNgoacSai };
 })();

@@ -4,10 +4,10 @@
 // AlgoViet.tuLam.giai[id](du) làm sẵn bài, trả về cùng dạng với sap-xep.js, khác ở chỗ hình là bảng tô màu tt cho do-hoa.js:
 //   ttDau, dong[i].tt, ttCuoi; dong[i].gan = lựa chọn khác cũng nhỏ nhất; cuoi = [{ nhan, loai, o }] các ô kết luận
 //   loại ô: dinh (một đỉnh), day (nhiều đỉnh theo thứ tự), tap (nhiều đỉnh, thứ tự nào cũng được), canh (kéo cạnh vào), so, lay (nút Lấy / Bỏ), kc (số, để trống nếu là ∞ hoặc đã chốt), duong
-//   kho = "stack" hoặc "queue": vẽ thêm chồng / hàng đợi bấm được (BFS, DFS)
+//   vo = { cot, dong: [{ tu: hiện sau bước thứ mấy, o: [chữ từng cột] }] } bảng ghi vở giống file Excel trên lớp
 //   khay = [[u, v, trọng số]] các cạnh để kéo; ban = đổi khi cột thay đổi, để không đọc nhầm bài đã lưu kiểu cũ
-// Luồng cực đại có chia: true, mỗi dòng là một lần tìm đường, vẽ thành một khối riêng; hình là { g, tt } vì đồ thị đổi sau mỗi lần.
-// Việc chấm và vẽ nằm ở bang.js.
+// Luồng cực đại: mỗi dòng là một lần tìm đường; hình là { g, tt } vì đồ thị đổi sau mỗi lần.
+// Việc chấm và vẽ nằm ở bang.js, riêng BFS và DFS ở duyet.js, luồng cực đại ở luong.js.
 // Luật chọn (bằng nhau thì theo tên đỉnh) và đề mẫu giống js/thuat-toan/*.js.
 // =====================================================================
 (function () {
@@ -37,12 +37,8 @@
       }
       dong.push({ o: [u, moi.slice(), hang()], giai: loi + " Còn lại: " + ten(hang()) + ".", tt: DT.saoTT(tt) });
     }
-    var kho = laStack ? "stack" : "queue";
     return {
-      hoi: "Duyệt " + (laStack ? "DFS" : "BFS") + " từ đỉnh " + b(du.bd) + ". Mỗi bước lấy một đỉnh ra, rồi bỏ các đỉnh kề của nó vào " + kho + ". Bấm vào ô trong " + kho + " để lấy ra, bấm hoặc kéo đỉnh trên hình để bỏ vào, bảng tự ghi theo (gõ thẳng vào bảng cũng được). " +
-        (laStack ? "Bỏ đỉnh lớn vào trước. Lấy trúng đỉnh đã duyệt vẫn tính một bước." : "Bỏ đỉnh nhỏ vào trước."), ban: "2", kho: kho,
-      cot: [["Lấy ra", "dinh"], ["Bỏ vào", "tap"], [laStack ? "Stack (trên cùng trước)" : "Queue (đầu hàng trước)", "day"]], dau: ["", du.bd, du.bd], ttDau: dau, dong: dong,
-      cuoi: [{ nhan: "Thứ tự duyệt", loai: "day", o: thuTu }], ket: "Thứ tự duyệt: " + thuTu.join(" → ") + "."
+      dau: ["", du.bd, du.bd], ttDau: dau, dong: dong, ket: "Thứ tự duyệt: " + thuTu.join(" → ") + "."
     };
   }
   giai.bfs = function (du) { return duyet(du, false); };
@@ -54,8 +50,19 @@
       .sort(function (p, q) { return DT.soSanhTen(p[0], q[0]) || DT.soSanhTen(p[1], q[1]) || p[2] - q[2]; });
   }
 
+  // Bảng ghi vở của Prim và Kruskal: MST là các cạnh đã lấy, V là các đỉnh chưa nằm trong MST
+  function voCay(ds, dau) {
+    var canh = [], trong = dau ? [dau] : [], vo = { cot: ["MST", "V"], dong: [] };
+    function ghi(tu) {
+      var con = ds.filter(function (v) { return trong.indexOf(v) < 0; });
+      vo.dong.push({ tu: tu, o: [canh.length ? canh.join(", ") : "Rỗng", con.length ? con.join(", ") : "Rỗng"] });
+    }
+    ghi(0);
+    return { vo: vo, them: function (tu, u, v) { canh.push(u + v); trong.push(u, v); ghi(tu); } };
+  }
+
   giai.prim = function (du) {
-    var g = DT.mau[du.g], ds = DT.dsDinh(g), tt = DT.ttMoi(), trong = {}, tong = 0, dong = [], c;
+    var g = DT.mau[du.g], ds = DT.dsDinh(g), tt = DT.ttMoi(), trong = {}, tong = 0, dong = [], c, so = voCay(ds, du.bd);
     trong[du.bd] = true; tt.dinh[du.bd] = "nguon";
     var dau = DT.saoTT(tt);
     function ungVien() {
@@ -69,17 +76,18 @@
         o: [[m.u, m.v, m.w], tong], tt: DT.saoTT(tt), gan: c.slice(1).filter(function (e) { return e.w === m.w; }).map(function (e) { return [e.u, e.v]; }),
         giai: "Các cạnh nối cây ra ngoài: " + c.map(function (e) { return e.u + e.v + "=" + e.w; }).join(", ") + ". Nhỏ nhất là " + m.u + m.v + ", tổng = " + (tong - m.w) + " + " + m.w + " = " + tong + "."
       });
+      so.them(dong.length, m.u, m.v);
     }
     return {
       hoi: "Tìm cây khung nhỏ nhất bằng Prim, bắt đầu từ " + b(du.bd) + ". Kéo từng cạnh vào bảng theo thứ tự được lấy, rồi ghi tổng trọng số tới lúc đó. Có nhiều cạnh nhỏ nhất thì lấy cạnh có đỉnh mới đứng trước theo tên.",
       khay: khay(g), ban: "2",
-      cot: [["Cạnh lấy", "canh"], ["Tổng", "so"]], dau: ["", "0"], ttDau: dau, dong: dong, cuoi: [],
+      vo: so.vo, cot: [["Cạnh lấy", "canh"], ["Tổng", "so"]], dau: ["", "0"], ttDau: dau, dong: dong, cuoi: [],
       ket: dong.length < ds.length - 1 ? "Đồ thị không liên thông, tổng trọng số phần nối được là " + tong + "." : "Cây khung nhỏ nhất có tổng trọng số " + tong + "."
     };
   };
 
   giai.kruskal = function (du) {
-    var g = DT.mau[du.g], ds = DT.dsDinh(g), tt = DT.ttMoi(), nhom = {}, tong = 0, dem = 0, dong = [];
+    var g = DT.mau[du.g], ds = DT.dsDinh(g), tt = DT.ttMoi(), nhom = {}, tong = 0, dem = 0, dong = [], so = voCay(ds);
     ds.forEach(function (v) { nhom[v] = v; });
     var canh = g.canh.map(function (c) { var x = String(c[0]), y = String(c[1]), doi = DT.soSanhTen(x, y) > 0; return { u: doi ? y : x, v: doi ? x : y, w: c[2], k: DH.khoaCanh(g, x, y) }; });
     canh.sort(function (p, q) { return p.w - q.w || DT.soSanhTen(p.u, q.u) || DT.soSanhTen(p.v, q.v); });
@@ -91,24 +99,26 @@
         o: [[e.u, e.v, e.w], lay ? "Lấy" : "Bỏ", tong], tt: DT.saoTT(tt), gan: canh.slice(i + 1).filter(function (c) { return c.w === e.w; }).map(function (c) { return [c.u, c.v]; }),
         giai: "Cạnh nhỏ nhất chưa xét là " + e.u + e.v + " = " + e.w + ". " + (lay ? e.u + " và " + e.v + " chưa nối với nhau nên lấy, tổng = " + tong + "." : e.u + " và " + e.v + " đã nối với nhau, thêm nữa sẽ tạo chu trình nên bỏ. Tổng vẫn là " + tong + ".")
       });
+      if (lay) so.them(dong.length, e.u, e.v);
     }
     return {
       hoi: "Tìm cây khung nhỏ nhất bằng Kruskal. Kéo từng cạnh vào bảng theo thứ tự xét, chọn lấy hay bỏ, rồi ghi tổng tới lúc đó. Các cạnh bằng nhau thì xét theo thứ tự tên đỉnh. Đủ " + (ds.length - 1) + " cạnh thì dừng.",
       khay: khay(g), ban: "2",
-      cot: [["Cạnh xét", "canh"], ["Lấy hay bỏ", "lay"], ["Tổng", "so"]], dau: ["", "", "0"], ttDau: DT.ttMoi(), dong: dong, cuoi: [],
+      vo: so.vo, cot: [["Cạnh xét", "canh"], ["Lấy hay bỏ", "lay"], ["Tổng", "so"]], dau: ["", "", "0"], ttDau: DT.ttMoi(), dong: dong, cuoi: [],
       ket: dem < ds.length - 1 ? "Đồ thị không liên thông, tổng trọng số phần nối được là " + tong + "." : "Cây khung nhỏ nhất có tổng trọng số " + tong + "."
     };
   };
 
   giai.dijkstra = function (du) {
-    var g = DT.mau[du.g], ds = DT.dsDinh(g), s = du.bd, dich = du.dich, tt = DT.ttMoi(), dist = {}, truoc = {}, xong = {}, dong = [], u;
+    var g = DT.mau[du.g], ds = DT.dsDinh(g), s = du.bd, dich = du.dich, tt = DT.ttMoi(), dist = {}, truoc = {}, xong = {}, dong = [], u, vo = { cot: ["Đỉnh chọn", "distance", "pred"], dong: [] };
     ds.forEach(function (v) { dist[v] = Infinity; tt.phu[v] = "∞"; }); dist[s] = 0; tt.phu[s] = "0"; tt.dinh[s] = "nguon"; if (dich) tt.dinh[dich] = "dich";
     var dau = DT.saoTT(tt);
     while (true) {
       u = null;
       ds.forEach(function (v) { if (!xong[v] && dist[v] < Infinity && (u === null || dist[v] < dist[u])) u = v; });
       if (u === null) break;
-      var gan = ds.filter(function (v) { return !xong[v] && v !== u && dist[v] === dist[u]; }), loi = [], them = {};
+      var gan = ds.filter(function (v) { return !xong[v] && v !== u && dist[v] === dist[u]; }), loi = [], them = {}, cu0 = {}, pred = [];
+      ds.forEach(function (v) { cu0[v] = dist[v]; });
       xong[u] = true; if (u !== s && u !== dich) tt.dinh[u] = "xong";
       if (truoc[u] !== undefined) tt.canh[DH.khoaCanh(g, truoc[u], u)] = "cay";
       DT.ke(g, u).forEach(function (p) {
@@ -117,9 +127,11 @@
         loi.push(v + ": " + dist[u] + " + " + p[1] + " = " + moi + (moi < dist[v] ? "" : ", không nhỏ hơn " + dist[v] + " nên giữ nguyên"));
         if (moi < dist[v]) { dist[v] = moi; truoc[v] = u; if (v !== dich) tt.dinh[v] = "cho"; }
       });
-      ds.forEach(function (v) { tt.phu[v] = dist[v] === Infinity ? "∞" : String(dist[v]); });
+      ds.forEach(function (v) { tt.phu[v] = dist[v] === Infinity ? "∞" : String(dist[v]); if (dist[v] !== cu0[v]) pred.push(v + "=" + u); });
+      vo.dong.push({ tu: dong.length + 1, o: [u === s ? "Khởi tạo: " + s : u + "=" + dist[u],
+        ds.filter(function (v) { return !xong[v]; }).map(function (v) { return v + "=" + tt.phu[v]; }).join(", ") || "–", pred.length ? pred.join(", ") : "Không đổi"] });
       dong.push({
-        o: [u].concat(ds.map(function (v) { return xong[v] ? { chot: dist[v] } : dist[v] === Infinity ? { chot: null } : { so: dist[v], them: them[v] }; })), gan: gan, tt: DT.saoTT(tt),
+        o: [u].concat(ds.map(function (v) { return xong[v] ? { chot: dist[v] } : dist[v] === Infinity ? { chot: null } : { so: dist[v], them: them[v], cu: cu0[v] }; })), gan: gan, tt: DT.saoTT(tt),
         giai: "Đỉnh chưa chốt có số nhỏ nhất là " + u + " = " + dist[u] + ", chốt " + u + ". " + (u === dich ? "Đã tới đích nên dừng." : loi.length ? "Thử đi qua " + u + ": " + loi.join("; ") + "." : "Không còn đỉnh kề nào chưa chốt.")
       });
       if (u === dich) break;
@@ -133,8 +145,8 @@
       ket = "Đường ngắn nhất: " + duong.join(" → ") + ", dài " + dist[dich] + ".";
     } else if (dich) ket = "Không có đường từ " + s + " đến " + dich + ".";
     return {
-      hoi: "Tìm đường ngắn nhất từ " + b(s) + (dich ? " đến " + b(dich) : " đến mọi đỉnh") + ". Mỗi bước ghi đỉnh được chốt, rồi khoảng cách của các đỉnh còn lại sau khi thử đi qua nó. Đỉnh còn ∞ hoặc đã chốt thì để trống. Bằng nhau thì chốt theo thứ tự tên.",
-      cot: [["Chốt", "dinh"]].concat(ds.map(function (v) { return [v, "kc"]; })), dau: [""].concat(ds.map(function (v) { return v === s ? "0" : "∞"; })), ttDau: dau, dong: dong, cuoi: cuoi, ket: ket, ttCuoi: cu
+      hoi: "Tìm đường ngắn nhất từ " + b(s) + (dich ? " đến " + b(dich) : " đến mọi đỉnh") + ". Mỗi bước: ghi đỉnh chưa chốt có số nhỏ nhất vào ô <b>Chốt</b>, rồi thử đi qua nó. <b>Chỉ ghi những ô có số nhỏ hơn.</b> Số mờ là số cũ, để trống là giữ nguyên. Bằng nhau thì chốt theo thứ tự tên.",
+      vo: vo, cot: [["Chốt", "dinh"]].concat(ds.map(function (v) { return [v, "kc"]; })), dau: [""].concat(ds.map(function (v) { return v === s ? "0" : "∞"; })), ttDau: dau, dong: dong, cuoi: cuoi, ket: ket, ttCuoi: cu
     };
   };
 
@@ -182,7 +194,6 @@
       if (!toi) break;
     }
     return {
-      chia: true, hoi: "Tìm luồng cực đại từ " + b(s) + " đến " + b(t) + ". Mỗi lần: chạy BFS trên hình, ghi đường tìm được, tìm số nhỏ nhất trên đường rồi trừ cạnh. Làm đúng thì hình đổi số và mở lần tiếp theo, tới khi BFS không tới được " + b(t) + ".",
       cot: [["Dãy BFS", "bfs"], ["Đường đi", "day"], ["Số nhỏ nhất", "min"], ["Tổng luồng", "so"]].concat(cung.map(function (c) { return [c[0] + "→" + c[1], "con"]; })),
       dau: ["", "", "", "0"].concat(cung.map(function (c) { return String(goc[c[0]][c[1]]); })), veDau: dau, veCuoi: veCuoi, dong: dong, cuoi: [],
       ket: "Không còn đường nào từ " + s + " đến " + t + ". Luồng cực đại là " + tong + ". Trên hình là luồng / sức chứa, cạnh đỏ đã đầy."

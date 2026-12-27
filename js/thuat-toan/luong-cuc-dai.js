@@ -154,7 +154,7 @@
 
   function ve(sanKhau, h) {
     var d = h.dt;
-    DH.veDoThi(sanKhau, d.g, d.tt, h.phu, { rong: 720, cao: 340 });
+    DH.veMangLuong(sanKhau, d.g, d.tt, h.phu, 860, 460);
   }
 
   var lyThuyet = `

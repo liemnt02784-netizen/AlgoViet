@@ -7,10 +7,10 @@
   <title>AlgoRW - Step by step</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/giao-dien.css?v=37">
-  <link rel="stylesheet" href="css/do-hoa.css?v=4">
+  <link rel="stylesheet" href="css/giao-dien.css?v=38">
+  <link rel="stylesheet" href="css/do-hoa.css?v=5">
   <link rel="stylesheet" href="css/kiem-tra.css?v=5">
-  <link rel="stylesheet" href="css/chay-tay.css?v=7">
+  <link rel="stylesheet" href="css/chay-tay.css?v=12">
 </head>
 <body>
   <header class="thanh-tren">
@@ -47,12 +47,11 @@
     </div>
 
     <div class="st-hai st-dt" id="khu-do-thi">
-      <div class="the dt-hinh"><div class="san-khau" id="dt-san"></div><div class="dt-kho" id="dt-kho" hidden></div><div class="dt-khay" id="dt-khay" aria-label="Các cạnh, kéo hoặc bấm để đưa vào bảng" hidden></div><div class="st-san-ngoai" id="dt-day" hidden><div class="st-san" id="dt-o" role="img" aria-label="Dãy số sau những bước đã làm đúng"></div></div></div>
+      <div class="the dt-hinh"><div class="san-khau" id="dt-san"></div><div class="dt-khay" id="dt-khay" aria-label="Các cạnh, kéo hoặc bấm để đưa vào bảng" hidden></div><div class="st-san-ngoai" id="dt-day" hidden><div class="st-san" id="dt-o" role="img" aria-label="Dãy số sau những bước đã làm đúng"></div></div></div>
       <div class="the">
         <div class="tha-dau" style="padding:0 0 10px"><h2>Tự điền từng bước</h2><a class="nut nut-nho" id="dt-code" href="hoc.html">Xem kèm code</a></div>
         <p class="st-y" id="dt-hoi"></p>
         <table id="dt-bang" class="dt-bang"></table>
-        <div id="dt-lan" hidden></div>
         <div class="dt-cuoi" id="dt-cuoi"></div>
         <div class="st-nut">
           <button class="nut nut-chinh" id="dt-kiem-tra">Kiểm tra</button>
@@ -62,6 +61,49 @@
           <button class="nut" id="dt-lam-lai">Làm lại từ đầu</button>
         </div>
         <div class="st-bao" id="dt-kq" aria-live="polite"></div>
+        <div class="dt-vo" id="dt-vo" hidden></div>
+      </div>
+    </div>
+
+    <!-- BFS và DFS: bảng cột dọc giống Excel (js/chay-tay/duyet.js) -->
+    <div class="st-hai st-dt" id="khu-duyet" hidden>
+      <div class="the dt-hinh"><div class="san-khau" id="du-san"></div></div>
+      <div class="the">
+        <div class="tha-dau" style="padding:0 0 10px"><h2>Tự làm từng bước</h2><a class="nut nut-nho" id="du-code" href="hoc.html">Xem kèm code</a></div>
+        <ol class="st-y du-luat" id="du-luat"></ol>
+        <div class="du-kho" id="du-kho"></div>
+        <div class="st-nut">
+          <button class="nut nut-chinh" id="du-kiem-tra">Kiểm tra</button>
+          <button class="nut" id="du-goi-y">Gợi ý</button>
+          <button class="nut" id="du-lui">Hoàn tác</button>
+          <button class="nut" id="du-dap-an">Xem đáp án</button>
+          <button class="nut" id="du-lam-lai">Làm lại từ đầu</button>
+        </div>
+        <div class="st-bao" id="du-kq" aria-live="polite"></div>
+        <h3 class="du-ghi" id="du-ghi"></h3>
+        <div class="du-cuon" id="du-cuon"><table class="du-bang" id="du-bang"></table></div>
+        <p class="du-thu-tu-chu" id="du-thu-tu"></p>
+      </div>
+    </div>
+
+    <!-- Luồng cực đại: mỗi lần lặp 4 việc nhỏ (js/chay-tay/luong.js) -->
+    <div class="st-hai st-dt" id="khu-luong" hidden>
+      <div class="the dt-hinh"><div class="san-khau" id="lu-san"></div></div>
+      <div class="the">
+        <div class="tha-dau" style="padding:0 0 10px"><h2 id="lu-ten"></h2><a class="nut nut-nho" id="lu-code" href="hoc.html">Xem kèm code</a></div>
+        <ol class="lu-buoc" id="lu-buoc"></ol>
+        <div class="lu-viec" id="lu-viec"></div>
+        <div class="st-nut">
+          <button class="nut nut-chinh" id="lu-kiem-tra">Kiểm tra</button>
+          <button class="nut" id="lu-het">Hết đường</button>
+          <button class="nut" id="lu-goi-y">Gợi ý</button>
+          <button class="nut" id="lu-lui">Hoàn tác</button>
+          <button class="nut" id="lu-dap-an">Xem đáp án</button>
+          <button class="nut" id="lu-lam-lai">Làm lại từ đầu</button>
+        </div>
+        <div class="st-bao" id="lu-kq" aria-live="polite"></div>
+        <h3 class="du-ghi" id="lu-ghi">Ghi vào vở</h3>
+        <div class="dt-vo-cuon dt-vo"><table id="lu-vo"></table></div>
       </div>
     </div>
   </main>
@@ -69,18 +111,20 @@
 
   <script src="js/menu.js?v=1"></script>
   <script src="js/danh-sach.js?v=10"></script>
-  <script src="js/do-hoa.js?v=2"></script>
+  <script src="js/do-hoa.js?v=3"></script>
   <script src="js/do-thi-mau.js?v=3"></script>
   <script src="js/thuat-toan/bfs.js"></script>
   <script src="js/thuat-toan/dfs.js"></script>
   <script src="js/thuat-toan/prim.js"></script>
   <script src="js/thuat-toan/kruskal.js"></script>
   <script src="js/thuat-toan/dijkstra.js?v=2"></script>
-  <script src="js/thuat-toan/luong-cuc-dai.js"></script>
+  <script src="js/thuat-toan/luong-cuc-dai.js?v=2"></script>
   <script src="js/dropdown.js?v=2"></script>
-  <script src="js/chay-tay/sap-xep.js?v=1"></script>
-  <script src="js/chay-tay/do-thi.js?v=5"></script>
-  <script src="js/chay-tay/bang.js?v=4"></script>
-  <script src="js/chay-tay/trang.js?v=6"></script>
+  <script src="js/chay-tay/sap-xep.js?v=2"></script>
+  <script src="js/chay-tay/do-thi.js?v=7"></script>
+  <script src="js/chay-tay/bang.js?v=6"></script>
+  <script src="js/chay-tay/duyet.js?v=4"></script>
+  <script src="js/chay-tay/luong.js?v=2"></script>
+  <script src="js/chay-tay/trang.js?v=8"></script>
 </body>
 </html>
