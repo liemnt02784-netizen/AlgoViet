@@ -363,7 +363,7 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
 
 /* Luyện tập C. Tự viết code (js/tu-viet.js) */
 .khung-viet-code {
-  display: flex; margin-bottom: 14px; border: 1px solid var(--vien); border-radius: 10px;
+  display: flex; flex-wrap: wrap; margin-bottom: 14px; border: 1px solid var(--vien); border-radius: 10px;
   background: var(--nen-phu); overflow: hidden;
 }
 .khung-viet-code:focus-within { border-color: var(--xanh); box-shadow: 0 0 0 3px var(--xanh-nhat); }
@@ -376,10 +376,18 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
   overflow: hidden; user-select: none; border-right: 1px solid var(--vien); background: #EEF3F9;
 }
 #o-viet-code {
-  flex: 1; min-height: 300px; padding-left: 12px; padding-right: 12px; border: none; outline: none; resize: vertical;
+  flex: 1; min-width: 0; min-height: 300px; padding-left: 12px; padding-right: 12px; border: none; outline: none; resize: vertical;
   background: none; color: var(--chu); white-space: pre; overflow-x: auto;
 }
 .nut.nut-nho { padding: 5px 10px; font-size: 13px; }
+/* Thanh trên ô soạn code (js/soan-code.js): nút Format và lời báo */
+.thanh-soan { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border-bottom: 1px solid var(--vien); font-size: 13px; font-weight: 600; }
+.soan-bao { flex: 1; min-width: 0; font-weight: 500; color: var(--chu-phu); }
+.soan-bao.loi { color: #B91C1C; }
+@media (max-width: 600px) { .thanh-soan { flex-wrap: wrap; justify-content: space-between; } .soan-bao { order: 3; flex: 1 1 100%; } .soan-bao:empty { display: none; } }
+/* Kết quả của lần chạy trước, code đã sửa sau đó */
+.kq-cu::before { content: "Code đã đổi. Bấm Chạy để xem kết quả mới."; display: block; margin-bottom: 8px; font-weight: 700; color: var(--xanh-dam); }
+.kq-cu > * { opacity: .45; }
 
 
 /* ---------- Làm đẹp biểu đồ cột (khung viền đậm, cột có viền + bóng + chuyển màu) ---------- */

@@ -55,5 +55,5 @@
 @media (max-width: 760px) {
   .kt-trang { padding: 14px 14px 44px; } .kt-ve { grid-template-columns: minmax(0, 1fr); } .kt-khay { order: -1; } .kt-bang { height: 380px; } .kt-min { min-width: 0; width: 60px; padding: 2px !important; } .kt-trang tr:has(> .kt-ten-min):last-child .kt-min { width: auto; } .kt-min input { width: 100%; min-width: 34px; padding: 0; } .kt-ten-min { white-space: normal; font-size: 11px !important; } .kt-dau h1 { font-size: 22px; } .kt-hai { grid-template-columns: minmax(0, 1fr); } .the { padding: 14px; }
   .kt-buoc label { grid-template-columns: minmax(0, 1fr); } .kt-dai { width: 100%; } .kt-nhan:has(.kt-dai) { flex: 1 1 100%; }
-  .kt-trang .o-nhap, .kt-code, .kt-o input { font-size: 16px; } .kt-trang table.dh-bang { width: 100%; } .kt-trang table.dh-bang th, .kt-trang table.dh-bang td.o-hung { min-width: 0; padding: 0 3px; } .kt-gach { padding: 6px 4px; font-size: 12px; }
+  .kt-trang .o-nhap, .kt-code, .kt-trang .so-dong-viet, .kt-o input { font-size: 16px; } .kt-trang table.dh-bang { width: 100%; } .kt-trang table.dh-bang th, .kt-trang table.dh-bang td.o-hung { min-width: 0; padding: 0 3px; } .kt-gach { padding: 6px 4px; font-size: 12px; }
 }

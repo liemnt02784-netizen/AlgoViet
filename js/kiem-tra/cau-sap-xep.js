@@ -5,6 +5,7 @@
   function thoat(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   window.AlgoViet.cauTuLuan.sapXep = function (khung, kho) {
+    var oSoan;   // ô soạn code (js/soan-code.js)
     var S;   // { de: {alg, a}, chon: "" (ngẫu nhiên) hoặc id, tra: [], code, kq }
 
     function deMoi(chon, mang) {
@@ -15,7 +16,7 @@
     }
     function chamCode() {
       var kq = TV.chayVaCham(S.code, TV.CAU_HINH[S.de.alg]);
-      if (kq.loiCuPhap) return { diem: 0, loi: "Code chưa chạy được, lỗi cú pháp: " + kq.loiCuPhap };
+      if (kq.loiCuPhap) return { diem: 0, loi: "Code chưa chạy được, lỗi cú pháp: " + (window.AlgoViet.soanCode.timNgoacSai(S.code) || kq.loiCuPhap) };
       if (kq.thieuHam) return { diem: 0, loi: "Không thấy hàm " + TV.CAU_HINH[S.de.alg].ham + "." };
       // bộ đã xếp sẵn thì hàm rỗng cũng "đúng", nên không tính điểm
       var ds = kq.ketQua.filter(function (d) { return d.vao !== d.mongDoi; }), dung = ds.filter(function (d) { return d.dung; }).length;
@@ -43,10 +44,10 @@
         (kq ? ketQua(kq.code.diem, 0.5, loiCode(kq.code)) : '<div class="hang-nut kt-sat"><button class="nut nut-chinh nut-nho" data-nut="thu-code">Chạy và kiểm tra</button><button class="nut nut-nho" data-nut="khung-code">Viết lại từ đầu</button></div><div data-kq="code" aria-live="polite"></div>') + "</div>";
       h += '<div class="hang-nut">' + (kq ? '<button class="nut nut-chinh" data-nut="lam-lai">Làm lại đề này</button><a class="nut" href="hoc.html?thuat-toan=' + S.de.alg + '">Xem ' + t.ten + " chạy từng bước</a>" : '<button class="nut nut-chinh" data-nut="cham">Chấm câu 1</button>') + "</div>";
       khung.innerHTML = h;
-      TV.phimSoanCode(khung.querySelector("[data-code]"), function () { if (!S.kq) thuCode(); });
+      oSoan = window.AlgoViet.soanCode.gan(khung.querySelector("[data-code]"), function () { if (!S.kq) thuCode(); });
     }
     function loiCode(c) { return c.loi ? thoat(c.loi) : "Đúng " + c.dung + "/" + c.tong + " dãy." + (c.sai ? " Ví dụ sai: [" + thoat(c.sai.vao) + "] ra [" + thoat(c.sai.nhan) + "]. " + thoat(c.sai.loi) : ""); }
-    function bao(o, dung, chu) { khung.querySelector('[data-kq="' + o + '"]').innerHTML = '<div class="kq ' + (dung ? "dung" : "sai") + '">' + chu + "</div>"; }
+    function bao(o, dung, chu) { khung.querySelector('[data-kq="' + o + '"]').classList.remove("kq-cu"); khung.querySelector('[data-kq="' + o + '"]').innerHTML = '<div class="kq ' + (dung ? "dung" : "sai") + '">' + chu + "</div>"; }
     function thuCode() { var c = chamCode(); bao("code", !c.loi && !c.sai, loiCode(c)); }
     // chỉ báo dòng nào sai, không lộ đáp án
     function thuBuoc() {
@@ -59,7 +60,11 @@
     khung.addEventListener("input", function (e) {
       var t = e.target;
       if (t.dataset.buoc !== undefined) { S.tra[+t.dataset.buoc] = t.value; t.classList.remove("kt-dung", "kt-sai"); }
-      else if (t.dataset.code !== undefined) S.code = t.value;
+      else if (t.dataset.code !== undefined) {
+        S.code = t.value;
+        var cu = khung.querySelector('[data-kq="code"]');      // kết quả lần chạy trước đã cũ
+        if (cu && cu.innerHTML) cu.classList.add("kq-cu");
+      }
       else return;
       kho.ghi(S);
     });
@@ -74,7 +79,7 @@
       if (b.dataset.nut === "cham") cham();
       if (b.dataset.nut === "thu-buoc") thuBuoc();
       if (b.dataset.nut === "thu-code") thuCode();
-      if (b.dataset.nut === "khung-code") { S.code = TV.CAU_HINH[S.de.alg].khung; khung.querySelector("[data-code]").value = S.code; khung.querySelector('[data-kq="code"]').innerHTML = ""; kho.ghi(S); }
+      if (b.dataset.nut === "khung-code") { S.code = TV.CAU_HINH[S.de.alg].khung; khung.querySelector("[data-code]").value = S.code; oSoan.veLai(); khung.querySelector('[data-kq="code"]').innerHTML = ""; kho.ghi(S); }
       if (b.dataset.nut === "de-khac") deMoi(S.chon);
       if (b.dataset.nut === "lam-lai") { S.kq = null; S.tra = []; ve(); kho.ghi(S); }
       if (b.dataset.nut === "dung-day") {
