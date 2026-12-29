@@ -19,7 +19,7 @@
   transition: left .38s cubic-bezier(.4, 0, .2, 1), top .38s cubic-bezier(.4, 0, .2, 1), background-color .25s, color .25s, opacity .25s;
 }
 .st-o.tron { width: calc(var(--u) - 10px); border-radius: 50%; }
-.st-o.xep { background: #BFDBFE; } .st-o.xong { background: #4ADE80; }
+.st-o.xep { background: #BFDBFE; } .st-o.xong { background: #4ADE80; } .st-o.doi { border-color: #EA580C; box-shadow: 0 0 0 2.5px #FED7AA; }
 .st-hop i { position: absolute; bottom: 0; height: var(--u); border: 2px dashed #64748B; border-radius: 13px; background: rgba(227, 240, 251, .55); }
 .st-bao { min-height: 62px; margin-top: 18px; } .st-bao .kq { margin: 0; } .st-nut { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 12px; }
 
@@ -127,3 +127,5 @@
 /* bước kế vừa hiện ra */
 [data-buoc].vao { animation: buoc-vao .42s cubic-bezier(.2, .8, .2, 1); } @keyframes buoc-vao { from { opacity: 0; transform: translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) { [data-buoc].vao { animation: none; } }
+/* màn hình vừa: bảng và hình đứng cạnh nhau nên ô hẹp, thu chữ để số không bị cắt */
+@media (min-width: 901px) and (max-width: 1100px) { .st-dt .dt-nhieu .o-nhap { padding: 0; font-size: 13px; letter-spacing: -.3px; } .dt-nhieu td { padding: 4px 1px; } }

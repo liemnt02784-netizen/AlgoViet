@@ -363,7 +363,8 @@
   // Chép dòng trên xuống dòng đang làm, để chỉ phải sửa những số thay đổi
   function chep() {
     var i = dongDang, c = bai.cotDay, n = bai.dong.length;
-    if (i < 0) for (i = 0; i < hien - 1 && daDien(i); i++);
+    if (xongDen >= n) return;                              // xong hết rồi thì không còn dòng nào để chép
+    if (i < xongDen) i = xongDen;                          // con trỏ còn ở bước đã đúng: chép vào bước đang làm, không đè bước cũ
     for (var j = c; j < bai.cot.length; j++) { var v = i ? (tra[i - 1] || [])[j] || "" : bai.dau[j]; o(i, j).value = v; ghi(i + ":" + j, v); }
     dongDang = i; o(i, 0).focus({ preventScroll: true });
   }

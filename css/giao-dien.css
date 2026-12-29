@@ -181,6 +181,13 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
 .ly-thuyet table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .ly-thuyet th, .ly-thuyet td { border: 1px solid var(--vien); padding: 8px 10px; text-align: left; }
 .ly-thuyet th { background: var(--xanh-nhat); color: var(--xanh-dam); }
+/* Mã giả ở cuối phần lý thuyết các bài sắp xếp (js/ma-gia.js) */
+.mg-ten { margin: 16px 0 8px; font-size: 15px; color: var(--chu); }
+.ma-gia { padding: 12px 6px; background: var(--nen-phu); border: 2px solid var(--den); border-radius: 10px; }
+.ma-gia .mg-dong { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; padding-left: calc(var(--thut) * 2em); }
+.ma-gia b { color: var(--xanh); font-weight: 600; }
+.ma-gia i { font-style: normal; font-size: .93em; color: var(--chu-phu); margin-left: 1ch; }
+@media (max-width: 600px) { .ma-gia { font-size: 13px; padding: 10px 2px; } .ma-gia div { gap: 10px; } .ma-gia .mg-dong { padding-left: calc(var(--thut) * 1.3em); } .ma-gia i { display: block; margin: 0; } }   /* điện thoại: chú thích nằm dòng riêng */
 .vi-du-doi-thuong { border-left: 4px solid var(--xanh); background: var(--nen-phu); padding: 10px 14px; border-radius: 0 10px 10px 0; }
 
 

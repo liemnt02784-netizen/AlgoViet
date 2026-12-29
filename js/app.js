@@ -24,7 +24,7 @@
   document.title = "AlgoRW - " + TT.ten;
   $("ten-thuat-toan").textContent = TT.ten;
   $("do-phuc-tap").textContent = TT.doPhucTap;
-  $("ly-thuyet").innerHTML = TT.lyThuyet;
+  $("ly-thuyet").innerHTML = TT.lyThuyet + AV.maGia.html(id);   // bài sắp xếp có thêm mã giả ở cuối (js/ma-gia.js)
   if (TT.nhanDem && TT.nhanDem.gan) {
     $("dem-gan").nextElementSibling.textContent = TT.nhanDem.gan;   // đổi nhãn bộ đếm thứ 2
   }
