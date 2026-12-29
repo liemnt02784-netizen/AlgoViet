@@ -149,12 +149,12 @@
   function tronLuot(ds, chiaDoan, ten, hoi) {
     var q = vo(ds), luot = 0, doan = chiaDoan(q, 0);
     while (doan.length > 1) {
-      var ke = ten(luot) + doan.map(function (d) { return q.doan(d[0], d[1]); }).join(" | ") + ". ";
+      var ke = "Lượt " + (luot + 1) + ". " + ten(luot) + doan.map(function (d) { return q.doan(d[0], d[1]); }).join(" | ") + ". ";
       q.khung = doan.slice();
       for (var i = 0; i + 1 < doan.length; i += 2) {       // mỗi cặp trộn xong là một bước
         var l = doan[i][0], r = doan[i + 1][1], loi = "Trộn " + q.doan(l, doan[i][1]) + " với " + q.doan(doan[i + 1][0], r);
         q.xepDoan(day(l, r)); q.khung = q.khung.filter(function (k) { return k[0] < l || k[1] > r; }).concat([[l, r]]);
-        q.ghi("Lượt " + (luot + 1), [], (i ? "" : ke) + loi + " thành " + q.doan(l, r) + "." + (i + 3 === doan.length ? " Đoạn lẻ cuối cùng giữ nguyên." : ""), day(l, r));
+        q.ghi(l + ".." + r, [], (i ? "" : ke) + loi + " thành " + q.doan(l, r) + "." + (i + 3 === doan.length ? " Đoạn lẻ cuối cùng giữ nguyên." : ""), day(l, r));
       }
       doan = chiaDoan(q, ++luot);
     }
@@ -162,11 +162,11 @@
   }
   function tronKhongDeQuy(ds) {
     return tronLuot(ds, function (q, luot) { var dai = Math.pow(2, luot), r = []; for (var i = 0; i < q.n; i += dai) r.push([i, Math.min(i + dai, q.n) - 1]); return r; },
-      function (luot) { return "Các đoạn dài " + Math.pow(2, luot) + " số: "; }, "Lượt đầu mỗi đoạn dài 1 số, mỗi lượt sau dài gấp đôi. Trộn xong <b>mỗi cặp đoạn cạnh nhau</b> là một bước, ghi lại cả mảng.");
+      function (luot) { return "Các đoạn dài " + Math.pow(2, luot) + " số: "; }, "Lượt đầu mỗi đoạn dài 1 số, mỗi lượt sau dài gấp đôi. Trộn xong <b>mỗi cặp đoạn cạnh nhau</b> là một bước, ghi lại cả mảng. Tên dòng 0..3 nghĩa là trộn từ vị trí 0 đến 3.");
   }
   function tronNatural(ds) {
     return tronLuot(ds, function (q) { var r = [], l = 0; for (var i = 1; i <= q.n; i++) if (i === q.n || q.v(i - 1) > q.v(i)) { r.push([l, i - 1]); l = i; } return r; },
-      function () { return "Các đoạn tăng: "; }, "Mỗi lượt tìm các đoạn đang tăng sẵn, rồi trộn từng cặp đoạn cạnh nhau. Trộn xong <b>mỗi cặp</b> là một bước, ghi lại cả mảng. Hai số bằng nhau vẫn cùng một đoạn.");
+      function () { return "Các đoạn tăng: "; }, "Mỗi lượt tìm các đoạn đang tăng sẵn, rồi trộn từng cặp đoạn cạnh nhau. Trộn xong <b>mỗi cặp</b> là một bước, ghi lại cả mảng. Tên dòng 0..3 nghĩa là trộn từ vị trí 0 đến 3. Hai số bằng nhau vẫn cùng một đoạn.");
   }
 
   function them(id, ten, viDu, cach, gioiHan) {

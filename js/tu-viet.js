@@ -324,31 +324,6 @@
   // ==================================================================
   // 4. GIAO DIỆN
   // ==================================================================
-  // Phím tắt khi soạn code (dùng chung với trang kiểm tra)
-  function phimSoanCode(o, chay) {
-    // Tab = 4 dấu cách, Enter = giữ thụt lề dòng trên, Ctrl + Enter = chạy
-    o.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        chay();
-        return;
-      }
-      var dau = o.selectionStart;
-      if (e.key === "Tab") {
-        e.preventDefault();
-        o.setRangeText("    ", dau, o.selectionEnd, "end");
-        o.dispatchEvent(new Event("input"));
-      } else if (e.key === "Enter" && !e.isComposing) {
-        e.preventDefault();
-        var dongTruoc = o.value.slice(0, dau).split("\n").pop();
-        var thutLe = dongTruoc.match(/^\s*/)[0];
-        if (/\{\s*$/.test(dongTruoc)) thutLe += "    ";
-        o.setRangeText("\n" + thutLe, dau, o.selectionEnd, "end");
-        o.dispatchEvent(new Event("input"));
-      }
-    });
-  }
-
   function khoiTao() {
     var thamSo = new URLSearchParams(location.search);
     var id = thamSo.get("thuat-toan") || thamSo.get("tt");
@@ -357,7 +332,6 @@
     if (!cauHinh) return false;
 
     var o = $("o-viet-code");
-    var cotSoDong = $("so-dong-viet");
     var khoaLuu = "algoviet-tu-viet-" + id;
 
     // Bản nháp được lưu trong trình duyệt, mở lại trang không mất code
@@ -369,32 +343,24 @@
       try { localStorage.setItem(khoaLuu, o.value); } catch (e) {}
     }
 
-    function veSoDong() {
-      var soDong = o.value.split("\n").length;
-      var html = "";
-      for (var i = 1; i <= soDong; i++) html += i + "\n";
-      cotSoDong.textContent = html;
-      cotSoDong.scrollTop = o.scrollTop;
-    }
-
+    // Sửa code thì kết quả lần chạy trước không còn đúng nữa: làm mờ và nhắc chạy lại
     o.addEventListener("input", function () {
-      veSoDong();
       luuNhap();
+      if ($("kq-tu-viet").innerHTML) $("kq-tu-viet").classList.add("kq-cu");
+      delete $("kq-tu-viet").dataset.tomTat;
     });
-    o.addEventListener("scroll", function () {
-      cotSoDong.scrollTop = o.scrollTop;
-    });
-
-    phimSoanCode(o, chay);
+    var oSoan = window.AlgoViet.soanCode.gan(o, chay);   // phím bấm, số dòng, nút Format (js/soan-code.js)
 
     function chay() {
       var kq = chayVaCham(o.value, cauHinh);
       var vung = $("kq-tu-viet");
+      vung.classList.remove("kq-cu");
 
       if (kq.loiCuPhap) {
-        vung.dataset.tomTat = "Lỗi cú pháp, chưa chạy được: " + kq.loiCuPhap;
-        vung.innerHTML = '<div class="kq sai"><b>Code chưa chạy được</b> (lỗi cú pháp). Thường do thiếu dấu <code>;</code>, ' +
-          "thiếu ngoặc <code>}</code> hoặc viết sai tên biến.<br><small>" + thoat(kq.loiCuPhap) + "</small></div>";
+        var ngoac = window.AlgoViet.soanCode.timNgoacSai(o.value);   // chỉ đúng dòng thiếu ngoặc nếu có
+        vung.dataset.tomTat = "Lỗi cú pháp, chưa chạy được: " + (ngoac || kq.loiCuPhap);
+        vung.innerHTML = '<div class="kq sai"><b>Code chưa chạy được</b> (lỗi cú pháp). ' +
+          (ngoac ? thoat(ngoac) + "." : "Thường do thiếu dấu <code>;</code>, thiếu ngoặc <code>}</code> hoặc viết sai tên biến.<br><small>" + thoat(kq.loiCuPhap) + "</small>") + "</div>";
         return;
       }
       if (kq.thieuHam) {
@@ -447,13 +413,13 @@
       o.value = cauHinh.khung;
       $("kq-tu-viet").innerHTML = "";
       delete $("kq-tu-viet").dataset.tomTat;
+      $("kq-tu-viet").classList.remove("kq-cu");
       luuNhap();
-      veSoDong();
+      oSoan.veLai();
     };
 
-    veSoDong();
     return true;
   }
 
-  window.AlgoViet.tuViet = { khoiTao: khoiTao, doiSangJs: doiSangJs, CAU_HINH: CAU_HINH, chayVaCham: chayVaCham, phimSoanCode: phimSoanCode };
+  window.AlgoViet.tuViet = { khoiTao: khoiTao, doiSangJs: doiSangJs, CAU_HINH: CAU_HINH, chayVaCham: chayVaCham };
 })();

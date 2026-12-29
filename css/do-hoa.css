@@ -145,3 +145,8 @@ table.dh-bang th.gach { color: var(--tt-sai); text-decoration: line-through; }
 .dh-lich-thanh.xet { background: linear-gradient(180deg, #FCD34D, #F59E0B); border-color: #B45309; }
 .dh-lich-moc { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; font-size: 11px; color: var(--chu-phu); }
 .dh-lich-moc span { display: flex; justify-content: space-between; }
+
+/* ---------- Mạng luồng: hình to, chữ to ---------- */
+.dh.thoang svg { max-height: max(460px, 66vh); }
+.thoang .dh-ten { font-size: 18px; }
+.thoang .dh-nhan text { font-size: 15px; } .thoang .dh-nhan rect { height: 22px; y: -11px; rx: 11px; }

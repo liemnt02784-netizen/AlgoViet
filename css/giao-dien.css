@@ -182,12 +182,15 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
 .ly-thuyet th, .ly-thuyet td { border: 1px solid var(--vien); padding: 8px 10px; text-align: left; }
 .ly-thuyet th { background: var(--xanh-nhat); color: var(--xanh-dam); }
 /* Mã giả ở cuối phần lý thuyết các bài sắp xếp (js/ma-gia.js) */
-.mg-ten { margin: 16px 0 8px; font-size: 15px; color: var(--chu); }
-.ma-gia { padding: 12px 6px; background: var(--nen-phu); border: 2px solid var(--den); border-radius: 10px; }
-.ma-gia .mg-dong { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; padding-left: calc(var(--thut) * 2em); }
-.ma-gia b { color: var(--xanh); font-weight: 600; }
-.ma-gia i { font-style: normal; font-size: .93em; color: var(--chu-phu); margin-left: 1ch; }
-@media (max-width: 600px) { .ma-gia { font-size: 13px; padding: 10px 2px; } .ma-gia div { gap: 10px; } .ma-gia .mg-dong { padding-left: calc(var(--thut) * 1.3em); } .ma-gia i { display: block; margin: 0; } }   /* điện thoại: chú thích nằm dòng riêng */
+.mg-ten { margin: 20px 0 8px; font-size: 15px; color: var(--chu); }
+.ma-gia { border: 2px solid var(--den); border-radius: 12px; overflow: hidden; background: #fff; } .ma-gia p { margin: 0; }
+.ma-gia code { font-family: var(--font-code); font-size: 14px; }
+.mg-dau { padding: 12px 16px; background: var(--xanh-nhat); border-bottom: 2px solid var(--den); } .mg-dau code { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--xanh-dam); overflow-wrap: anywhere; }
+.ma-gia ol { margin: 0; padding: 0; list-style: none; }
+.ma-gia li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; padding: 12px 16px; } .ma-gia li + li { border-top: 1px solid var(--vien); }
+.mg-so { align-self: start; padding: 1px 0; border-radius: 7px; background: var(--xanh); color: #fff; font-size: 14px; font-weight: 700; text-align: center; } .ma-gia li p { font-weight: 600; }
+.mg-ma { margin-top: 4px; } .mg-ma code { display: block; padding-left: calc(var(--thut) * 2em); line-height: 1.75; overflow-wrap: anywhere; } .mg-ma b { color: var(--xanh); font-weight: 600; }
+@media (max-width: 600px) { .mg-dau { padding: 10px 12px; } .ma-gia li { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; padding: 10px 12px; } .mg-ma code { font-size: 13px; padding-left: calc(var(--thut) * 1.4em); } }
 .vi-du-doi-thuong { border-left: 4px solid var(--xanh); background: var(--nen-phu); padding: 10px 14px; border-radius: 0 10px 10px 0; }
 
 
@@ -370,7 +373,7 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
 
 /* Luyện tập C. Tự viết code (js/tu-viet.js) */
 .khung-viet-code {
-  display: flex; margin-bottom: 14px; border: 1px solid var(--vien); border-radius: 10px;
+  display: flex; flex-wrap: wrap; margin-bottom: 14px; border: 1px solid var(--vien); border-radius: 10px;
   background: var(--nen-phu); overflow: hidden;
 }
 .khung-viet-code:focus-within { border-color: var(--xanh); box-shadow: 0 0 0 3px var(--xanh-nhat); }
@@ -383,10 +386,27 @@ kbd { font-family: var(--font-code); font-size: 11px; border: 1px solid var(--vi
   overflow: hidden; user-select: none; border-right: 1px solid var(--vien); background: #EEF3F9;
 }
 #o-viet-code {
-  flex: 1; min-height: 300px; padding-left: 12px; padding-right: 12px; border: none; outline: none; resize: vertical;
+  flex: 1; min-width: 0; min-height: 300px; padding-left: 12px; padding-right: 12px; border: none; outline: none; resize: vertical;
   background: none; color: var(--chu); white-space: pre; overflow-x: auto;
 }
 .nut.nut-nho { padding: 5px 10px; font-size: 13px; }
+/* Thanh trên ô soạn code (js/soan-code.js): nút Format và lời báo */
+.thanh-soan { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border-bottom: 1px solid var(--vien); font-size: 13px; font-weight: 600; }
+.soan-bao { flex: 1; min-width: 0; font-weight: 500; color: var(--chu-phu); }
+.soan-bao.loi { color: #B91C1C; }
+@media (max-width: 600px) { .thanh-soan { flex-wrap: wrap; justify-content: space-between; } .soan-bao { order: 3; flex: 1 1 100%; } .soan-bao:empty { display: none; } }
+/* Tô màu code: chữ trong ô gõ trong suốt, lớp .lop-mau nằm dưới hiện chữ màu */
+.vung-soan { position: relative; display: flex; flex: 1; min-width: 0; }
+.lop-mau { position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none; color: var(--chu); white-space: pre; }
+.lop-mau code { display: block; width: max-content; font: inherit; }
+.vung-soan textarea { position: relative; color: transparent !important; caret-color: var(--den, #0F172A); }
+.vung-soan textarea::selection { background: rgba(21, 101, 192, .28); color: transparent; }
+.mau-kieu { color: #1565C0; } .mau-lenh { color: #9333EA; } .mau-ham { color: #0F766E; } .mau-so { color: #B45309; }
+.mau-chuoi { color: #BE123C; } .mau-chu-thich { color: #5B7083; } .mau-dau { color: #475569; }
+@media (forced-colors: active) { .lop-mau { display: none; } .vung-soan textarea { color: CanvasText !important; } }
+/* Kết quả của lần chạy trước, code đã sửa sau đó */
+.kq-cu::before { content: "Code đã đổi. Bấm Chạy để xem kết quả mới."; display: block; margin-bottom: 8px; font-weight: 700; color: var(--xanh-dam); }
+.kq-cu > * { opacity: .45; }
 
 
 /* ---------- Làm đẹp biểu đồ cột (khung viền đậm, cột có viền + bóng + chuyển màu) ---------- */

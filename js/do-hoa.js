@@ -99,7 +99,9 @@
       var dd = Math.sqrt(dx * dx + dy * dy) || 1;
       var ux = dx / dd, uy = dy / dd;            // vector đơn vị theo cạnh
       var nx = -uy * c.cong, ny = ux * c.cong;   // lệch vuông góc (cho cạnh 2 chiều)
-      var dau = b.r + 1, cuoi = b.r + (c.coHuong ? 5 : 1);
+      // cạnh lệch khỏi tâm thì chạm vòng tròn sớm hơn, trừ bớt để mũi tên vẫn sát đỉnh
+      var sat = b.thoang ? Math.sqrt(b.r * b.r - c.cong * c.cong) : b.r;
+      var dau = sat + 1, cuoi = sat + (c.coHuong ? 5 : 1);
       var x1 = A.x + ux * dau + nx, y1 = A.y + uy * dau + ny;
       var x2 = B.x - ux * cuoi + nx, y2 = B.y - uy * cuoi + ny;
       c.duong.setAttribute("x1", x1.toFixed(1)); c.duong.setAttribute("y1", y1.toFixed(1));
@@ -127,6 +129,8 @@
     var cao = tuyChon.cao || 360;
     var b = layBang(sanKhau, rong, cao);
     b.r = tuyChon.r || 22;
+    b.thoang = !!tuyChon.thoang;
+    b.goc.classList.toggle("thoang", b.thoang);
 
     // 1. Nút: tạo mới nếu chưa có, ghi vị trí đích, đổi chữ và lớp màu
     var con = {};
@@ -174,7 +178,7 @@
       c.mui.style.display = c.coHuong ? "" : "none";
       if (e.nhan !== undefined && e.nhan !== "") {
         var ch = String(e.nhan);
-        var rongNhan = Math.max(22, ch.length * 8 + 12);
+        var rongNhan = b.thoang ? ch.length * 9 + 14 : Math.max(22, ch.length * 8 + 12);
         c.nhanChu.textContent = ch;
         c.nhanNen.setAttribute("width", rongNhan);
         c.nhanNen.setAttribute("x", -rongNhan / 2);
@@ -261,7 +265,7 @@
 
   function veDoThi(sanKhau, g, tt, phu, tuyChon) {
     tuyChon = tuyChon || {};
-    var rong = tuyChon.rong || 720, cao = tuyChon.cao || 380, le = 64;
+    var rong = tuyChon.rong || 720, cao = tuyChon.cao || 380, le = tuyChon.thoang ? 42 : 64;
 
     // Quy đổi toạ độ đơn vị của đồ thị mẫu sang điểm ảnh, giữ đúng tỉ lệ và căn giữa
     var maxX = 0, maxY = 0;
@@ -270,12 +274,17 @@
       if (g.dinh[v][1] > maxY) maxY = g.dinh[v][1];
     }
     var tiLe = Math.min((rong - 2 * le) / (maxX || 1), (cao - 2 * le) / (maxY || 1));
-    var lechX = (rong - maxX * tiLe) / 2, lechY = (cao - maxY * tiLe) / 2;
+    var tiLeX = tiLe, tiLeY = tiLe;
+    if (tuyChon.thoang) {   // kéo giãn cho đầy khung, các đỉnh cách xa nhau nhất có thể
+      tiLeX = (rong - 2 * le) / (maxX || 1);
+      tiLeY = (cao - 2 * le) / (maxY || 1);
+    }
+    var lechX = (rong - maxX * tiLeX) / 2, lechY = (cao - maxY * tiLeY) / 2;
 
     var nut = [];
     for (var ten in g.dinh) {
       nut.push({
-        id: ten, x: lechX + g.dinh[ten][0] * tiLe, y: lechY + g.dinh[ten][1] * tiLe,
+        id: ten, x: lechX + g.dinh[ten][0] * tiLeX, y: lechY + g.dinh[ten][1] * tiLeY,
         lop: (tt.dinh && tt.dinh[ten]) || "", phu: tt.phu ? tt.phu[ten] : undefined,
         huyHieu: tt.hh ? tt.hh[ten] : undefined
       });
@@ -287,14 +296,22 @@
       var kh = khoaCanh(g, a, b), cong = 0;
       if (g.coHuong) {   // có cạnh ngược lại thì tách ra hai bên
         for (var j = 0; j < g.canh.length; j++) {
-          if (String(g.canh[j][0]) === b && String(g.canh[j][1]) === a) cong = 7;
+          if (String(g.canh[j][0]) === b && String(g.canh[j][1]) === a) cong = tuyChon.thoang ? 13 : 7;
         }
       }
       var nhan = c.length > 2 ? c[2] : undefined;
       if (tt.nhanCanh && tt.nhanCanh[kh] !== undefined) nhan = tt.nhanCanh[kh];
-      canh.push({ id: kh, tu: a, den: b, nhan: nhan, lop: (tt.canh && tt.canh[kh]) || "", coHuong: !!g.coHuong, cong: cong, choNhan: c[3] });
+      canh.push({ id: kh, tu: a, den: b, nhan: nhan, lop: (tt.canh && tt.canh[kh]) || "", coHuong: !!g.coHuong, cong: cong,
+                  choNhan: cong && tuyChon.soLe ? tuyChon.soLe : c[3] });   // hai số của cặp cạnh ngược nhau đặt so le
     }
-    ve(sanKhau, nut, canh, { rong: rong, cao: cao, phu: phu });
+    ve(sanKhau, nut, canh, { rong: rong, cao: cao, phu: phu, r: tuyChon.r, thoang: tuyChon.thoang });
+  }
+
+  // Mạng luồng có cạnh hai chiều nên cần chỗ rộng: hình to, đỉnh cách xa, hai mũi tên ngược nhau tách hẳn ra.
+  // Điện thoại dùng khung cao, hẹp để chữ không bị nhỏ.
+  function veMangLuong(sanKhau, g, tt, phu, rong, cao) {
+    var dienThoai = window.innerWidth <= 560;
+    veDoThi(sanKhau, g, tt, phu, { rong: dienThoai ? 390 : rong, cao: dienThoai ? 440 : cao, r: dienThoai ? 21 : 25, thoang: true, soLe: dienThoai ? .42 : .38 });
   }
 
   // ---------------------------------------------------------------
@@ -321,7 +338,7 @@
   }
 
   window.AlgoViet.DoHoa = {
-    ve: ve, veDoThi: veDoThi, khoaCanh: khoaCanh,
+    ve: ve, veDoThi: veDoThi, veMangLuong: veMangLuong, khoaCanh: khoaCanh,
     bocCucCay: bocCucCay, saoCay: saoCay,
     hangO: hangO, nganXep: nganXep, hangDoi: hangDoi, khoi: khoi
   };

@@ -96,7 +96,10 @@
     while (r.length < n) r.push(1 + Math.floor(Math.random() * max));
     $("day").value = r.join(" "); batDau();
   };
-  $("dt-code").onclick = function () { this.href = "hoc.html?thuat-toan=" + bai + duoiDiaChi(); };
+  function moCode() { this.href = "hoc.html?thuat-toan=" + bai + duoiDiaChi(); }
+  $("dt-code").onclick = moCode;
+  $("du-code").onclick = moCode;
+  $("lu-code").onclick = moCode;
 
   window.AlgoViet.veThanhBen($("thanh-ben"), "", { duong: "stepbystep/index.html?thuat-toan=", co: function (id) { return CT.hasOwnProperty(id); } });
   var ts = new URLSearchParams(location.search);
